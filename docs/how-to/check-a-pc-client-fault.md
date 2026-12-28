@@ -2,7 +2,7 @@
 
 Use the matching playable executable, analysis image and IDA database for one build.
 March uses resource version `02030004` and May uses `02030010`.
-The files named here are not in the repository. [`tools/unpack-pc`](/tools/unpack-pc/README.md)
+The files named here are not in the repository. [`tools/unpack-pc`](https://github.com/ddon-research/ddon-data-s2/tree/main/tools/unpack-pc)
 makes them from your own copy of the client.
 
 1. **Check the inputs.** Compare the SHA-256 of `playtest/DDO.exe` with `source_sha256` in

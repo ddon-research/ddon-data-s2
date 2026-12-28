@@ -13,7 +13,7 @@ A page serves one need. Diátaxis's compass sorts them: does the page inform act
 | `how-to/` | steps toward one goal for a reader who knows the basics | find a class and its bodies, read an rTbl2 table, list an archive's entries | background a step does not need |
 | `tutorials/` | none | | |
 
-There is no tutorial. The nearest is the quick start of the [rebuilt project](/recompilation/README.md), which builds the code and then loads and saves one file of the game. The how-to guides say what each one needs.
+There is no tutorial. The nearest is the quick start of the [rebuilt project](https://github.com/ddon-research/ddon-data-s2/tree/main/recompilation), which builds the code and then loads and saves one file of the game. The how-to guides say what each one needs.
 
 ## The architecture (arc42)
 

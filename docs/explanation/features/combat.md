@@ -44,8 +44,12 @@ This section follows one hit from the moment it lands to the damage the player s
 --8<-- "diagrams/feature-combat-hit.mmd"
 ```
 
-1. **Prepare.** `calcDamagePrepare` takes the job's adjustment (its local `const cDmJobAdjParam* pJobAdjData`), and `calcFinalAttack(pHitInfo, isEnchant)` computes the attack twice, for the weapon and for the enchantment. DWARF's locals of `calcFinalAttack` name its inputs: `attackBaseMagic`, `attackBasePhys`, `attackBasePawnAdjPhys`, `damageEmLvAdj` (from `const cDamageSaveEmLvParam* pData`), `damageVerAdj`, `adjMagicRegion`, `adjPhysRegion` (the struck region), `actionRate`, `const cCharParamEnemy* pEnemyParam`, `damageAdjType : nObjCollision::DAMAGE_SPECIAL_ADJ`, `elementType : nDDOGame::ELEMENT_TYPE`.
-2. **The damage.** `calcDamage` (IDA; DWARF gives the locals `attackNor`, `attackEch`, `attackAdj`, `defenceAdj`, `pawnAdj`, `attackFinal`, `damage`, `damageBottom`, `damageMax`, `damageMin`):
+1. **Prepare.** `calcDamagePrepare` takes the adjustment for the attacker's job ([`cDmJobAdjParam`](../../reference/data-classes/game-data-tables/cDmJobAdjParam.md)), the one for the two levels, and a rate for the weapon's attack against the defence, once for physical and once for magick damage. The rate is a constant raised to a power that grows with the attack and falls with the defence (`calcAtdmRate`), and the job's adjustment caps it. `calcFinalAttack(pHitInfo, isEnchant)` then computes the attack twice, for the weapon and for the enchantment:
+    - the base attack, times that rate, the adjustment for the levels and the action's own rate (`mPhysAttackRate` or `mMgcAttackRate`), plus the action's fixed part (`mPhysAttack2` or `mMgcAttack2`; not for the enchantment);
+    - of the physical and the magick value, the larger one counts, and decides whether the hit is a physical one (`mIsPhysDamage`);
+    - against an enemy, a correction for its level, `mSaveParamA / (mSaveParamB × level + mSaveParamC)` ([`cDamageSaveEmLvParam`](../../reference/data-classes/game-data-tables/cDamageSaveEmLvParam.md)), and one for its kind ([`cDamageSpecialAdj`](../../reference/data-classes/game-data-tables/cDamageSpecialAdj.md));
+    - last the struck region's tolerance: for the weapon the larger of its tolerance to the kind of attack and its tolerance to the element, for the enchantment the one to the element alone.
+2. **The damage.** `calcDamage` puts the two attacks together:
     - `mNormalDamage = attackNormal × attackAdj × defenceAdj × pawnAdj` and `mEnchantDamage` the same with the enchant attack, where `attackAdj` and `defenceAdj` are `cHpDamageInfo::calcAttackAdjWithType` and `calcDefenceAdjWithType`, and `pawnAdj` is `mPawnAdjFinalDamage`;
     - the total `(attackNormal + attackEnchant) × attackAdj × defenceAdj × pawnAdj`, times the [GP](../../reference/glossary.md#gp) course's damage cut (`GP_COURSE_EFFECT_INCOMING_DAMAGE_CUT_OFF`, its parameter in percent) outside end and cycle contents;
     - at least the attack's own floor (`cAttackParam::mDamageMin2`); at or below `sObjCollision::getHpDamageMin` the hit is "no damage" (`mIsRelustNoDamage`, reaction type 4); at most `getHpDamageMax`. The result is `mDamage` and the number shown, `mDamageGui`.
@@ -120,7 +124,7 @@ Putting the pieces together, each side decides its own part of a fight, as far a
 
 - **The client decides** a hit's damage, its reaction, its conditions and catches, from its own tables and the attack's; it decides when an enemy dies and tells the server. No packet carries a damage number.
 - **The server decides** what scales the client's numbers (the enemy's level, its named rates), whether a player's death costs a point, GP or a penalty, how long the penalty and the lantern last, and how revive points refill. The export defines every death, revival and lantern packet, the requests the client sends (`C2S_CHARACTER_POINT_REVIVE_REQ`, ...) and the server's answers and notices ([the packets](../../reference/combat/packets.md)).
-- **Where the evidence stops:** the drivers' bodies were not read for this page, so the damage formula above is IDA's reading of one function, `calcDamage`; `calcFinalAttack`'s arithmetic, the order of the adjustments in `calcDamagePrepare` and the condition accumulation are named by DWARF's locals only. The banks `0x0000`, `0x2000`, `0x3000` and `0x4000` have no enum in DWARF, so their conditions are known by number.
+- **Where the evidence stops:** how a condition accumulates is named by DWARF's locals only; the bodies of `cpOcdCtrl` were not read for this page. The banks `0x0000`, `0x2000`, `0x3000` and `0x4000` have no enum in DWARF, so their conditions are known by number.
 
 ## Two hits, table by table
 

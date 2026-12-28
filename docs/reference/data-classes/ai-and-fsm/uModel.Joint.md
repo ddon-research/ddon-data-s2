@@ -14,25 +14,25 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mpConstraint` | `uModel::Constraint*` |  |  |
-| 0x10 | `mLength` | `f32` |  |  |
-| 0x14 | `mDepth` | `u32` |  |  |
-| 0x20 | `mWmat` | `MtMatrix` | 64 |  |
-| 0x60 | `mOffset` | `MtVector3` | 16 |  |
-| 0x70 | `mQuat` | `MtQuaternion` | 16 |  |
-| 0x80 | `mScale` | `MtVector3` | 16 |  |
-| 0x90 | `mTrans` | `MtVector3` | 16 |  |
-| 0xa0, bit 0 | `mAttr` | `u32 : 8` | 8 bits |  |
-| 0xa0, bit 8 | `mParentIndex` | `u32 : 8` | 8 bits |  |
-| 0xa0, bit 16 | `mType` | `u32 : 8` | 8 bits |  |
-| 0xa0, bit 24 | `mNo` | `u32 : 8` | 8 bits |  |
-| 0xa4, bit 0 | `mSymmetryIndex` | `u32 : 8` | 8 bits |  |
-| 0xa4, bit 8 | `mChildNum` | `u32 : 8` | 8 bits |  |
-| 0xa4, bit 16 | `mPreUpdate` | `u32 : 1` | 1 bits |  |
-| 0xa4, bit 17 | `mCalcFlag` | `u32 : 1` | 1 bits |  |
-| 0xa4, bit 18 | `mReserved` | `u32 : 14` | 14 bits |  |
-| 0xa8 | `mpModel` | `uModel*` |  |  |
-| 0xb0 | `mShaderAttributes` | `MtColor` | 4 |  |
+| 0x8 | `mpConstraint` | `uModel::Constraint*` |  | The constraint on the joint, if any: it adjusts the world matrix after that is computed (`uModel::updateJointWorldMatrix`). |
+| 0x10 | `mLength` | `f32` |  | The bone's length, from the model file's joint record. |
+| 0x14 | `mDepth` | `u32` |  | How many joints stand above it in the skeleton; 0 for a root (`uModel::calcJointDepth`). |
+| 0x20 | `mWmat` | `MtMatrix` | 64 | The joint's world matrix. |
+| 0x60 | `mOffset` | `MtVector3` | 16 | Its position relative to its parent at rest, from the model file. |
+| 0x70 | `mQuat` | `MtQuaternion` | 16 | Its present rotation relative to its parent; the motion layers set it (`uModel::updateMotionJointParam`). |
+| 0x80 | `mScale` | `MtVector3` | 16 | Its present scale; the motion layers set it. |
+| 0x90 | `mTrans` | `MtVector3` | 16 | Its present position relative to its parent; the motion layers set it. |
+| 0xa0, bit 0 | `mAttr` | `u32 : 8` | 8 bits | The flags of `ATTRIBUTE`, below. |
+| 0xa0, bit 8 | `mParentIndex` | `u32 : 8` | 8 bits | The index of the parent joint; 255 for none. |
+| 0xa0, bit 16 | `mType` | `u32 : 8` | 8 bits | A type; 0 when the model is set. What another value means is not read. |
+| 0xa0, bit 24 | `mNo` | `u32 : 8` | 8 bits | The joint's number, from the model file. |
+| 0xa4, bit 0 | `mSymmetryIndex` | `u32 : 8` | 8 bits | The index of the joint on the other side of the body, from the model file *(inferred: the name)*. |
+| 0xa4, bit 8 | `mChildNum` | `u32 : 8` | 8 bits | How many joints have it as their parent. |
+| 0xa4, bit 16 | `mPreUpdate` | `u32 : 1` | 1 bits | Set for a joint with a constraint and for every joint above it (`uModel::calcJointDepth`); an update can be limited to these. |
+| 0xa4, bit 17 | `mCalcFlag` | `u32 : 1` | 1 bits | A work flag of `uModel::calcJointDependency`, which clears it. |
+| 0xa4, bit 18 | `mReserved` | `u32 : 14` | 14 bits | Not used *(inferred: the name)*. |
+| 0xa8 | `mpModel` | `uModel*` |  | The model the joint belongs to. |
+| 0xb0 | `mShaderAttributes` | `MtColor` | 4 | Attributes for the shaders, one colour per joint *(inferred: the name)*. |
 
 ## Enums
 
@@ -40,12 +40,12 @@
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `A_DISABLE_MOTION` | 1 |  |
+| `A_DISABLE_MOTION` | 1 | The motion layers leave the joint as it is (`uModel::updateMotionJointParam`). |
 | `A_IK_CORRECT` | 2 |  |
 | `A_IK_TRIGGER` | 4 |  |
 | `A_INVERSE_ROTATE` | 8 |  |
 | `A_SKIN` | 16 |  |
-| `A_DISABLE_CALC_WMAT` | 32 |  |
+| `A_DISABLE_CALC_WMAT` | 32 | The joint's world matrix is not computed (`uModel::updateJointWorldMatrix`). |
 | `A_DISABLE_INTERPOLATE` | 64 |  |
 
 ## Values

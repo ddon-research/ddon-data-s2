@@ -57,6 +57,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - `rNpcCustomSkill::loadData` (`recompilation/src/DD_ONLINE/prog/rNpcCustomSkill.cpp`)
 - `sNpcManager::getNpcCustomSkill` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rNpcCustomSkill`, which the export leaves out
+- `uControlNpc::setJobParam` (`recompilation/src/DD_ONLINE/prog/uControlNpc.cpp`)
 
 ## Related
 

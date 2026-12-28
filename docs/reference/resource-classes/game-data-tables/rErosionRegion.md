@@ -105,6 +105,7 @@ No data members.
 - `cpErosionEnemy::setErosionRegionRes` (`recompilation/src/DD_ONLINE/prog/cpErosionEnemy.cpp`)
 - `rTbl2<cErosionRegionRes>::allocData` (`recompilation/src/DD_ONLINE/prog/rErosionRegion.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rErosionRegion`, which the export leaves out
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

@@ -35,6 +35,7 @@ The reconstruction's own `load` ran over 64 files of the resource classes that h
 ## Where the code reads it
 
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rWeatherParamInfoTbl`, which the export leaves out
+- `uSkyExt::updateWeather` (`recompilation/src/DD_ONLINE/prog/uSkyExt.cpp`)
 
 ## Related
 

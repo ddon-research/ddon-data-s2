@@ -365,7 +365,6 @@ A struct of 1 bytes (0x1); no base.
 ### Readers
 
 - `aBase::final` (`recompilation/src/DD_ONLINE/prog/aBase.cpp`)
-- `aGame::load` (`recompilation/src/DD_ONLINE/prog/aGame.cpp`)
 - `aInit::final` (`recompilation/src/DD_ONLINE/prog/aInit.cpp`)
 - `aInit::load` (`recompilation/src/DD_ONLINE/prog/aInit.cpp`)
 - `aLobby::final` (`recompilation/src/DD_ONLINE/prog/aLobby.cpp`)
@@ -389,7 +388,8 @@ A struct of 1 bytes (0x1); no base.
 - `cComponentManager::move` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
 - `cComponentManager::setComponent` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
 - `cComponentManager::setup` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
-- and 223 more
+- `cComponentManager::setupComponentPtr` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
+- and 249 more
 
 <!-- data-model:generated end -->
 

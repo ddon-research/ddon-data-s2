@@ -48,6 +48,7 @@ The reconstruction's own `load` ran over 154 files of the resource classes that 
 ## Where the code reads it
 
 - `aStage::getColorFogPD` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
+- `cZoneListenerLight::notified` (`recompilation/src/DD_ONLINE/prog/cZoneListenerLight.cpp`)
 - `sWeatherManager::getCustomDayNightColorFog` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
 
 ## Related

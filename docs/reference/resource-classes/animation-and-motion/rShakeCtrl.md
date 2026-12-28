@@ -101,6 +101,7 @@ No data members.
 - `rTbl2<cShakeCtrl>::allocData` (`recompilation/src/DD_ONLINE/prog/rShakeCtrl.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rShakeCtrl`, which the export leaves out
 - `uCnsShakeCtrl::shake` (`recompilation/src/DD_ONLINE/prog/uCnsShakeCtrl.cpp`)
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 - `uHuman::initShakeCtrl` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 
 <!-- data-model:generated end -->

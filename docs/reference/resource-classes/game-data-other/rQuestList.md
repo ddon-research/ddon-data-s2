@@ -91,8 +91,13 @@ No data members.
 - `cCamImpBase::calcTargetPos` (`recompilation/src/DD_ONLINE/prog/uCameraGame.cpp`)
 - `cCamImpBase::getCameraTarget` (`recompilation/src/DD_ONLINE/prog/uCameraGame.cpp`)
 - `cCamImpLock::calcTargetPos` (`recompilation/src/DD_ONLINE/prog/cCameraGameLock.cpp`)
+- `cEnemyThinkName::cEnemyThink::checkActiveEnemyCountL` (`recompilation/src/DD_ONLINE/prog/cEnemyThink.cpp`)
+- `cEnemyThinkName::cEnemyThink::checkActiveEnemyCountS` (`recompilation/src/DD_ONLINE/prog/cEnemyThink.cpp`)
+- `cEnemyThinkName::cEnemyThink::checkReminderCount` (`recompilation/src/DD_ONLINE/prog/cEnemyThink.cpp`)
+- `cFSMCamEv::stateUpdateStartQuake` (`recompilation/src/DD_ONLINE/prog/cFSMCamEv.cpp`)
 - `cFSMOrder::stateUpdateChangeBattleThink` (`recompilation/src/DD_ONLINE/prog/cFSMOrder.cpp`)
 - `cFSMOrder::stateUpdateSetEffect` (`recompilation/src/DD_ONLINE/prog/cFSMOrder.cpp`)
+- `cFSMOrder::stateUpdateStartQuake` (`recompilation/src/DD_ONLINE/prog/cFSMOrder.cpp`)
 - `cGroupParam::searchLayoutID` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
 - `cLayoutSetGeneralPoint::setLayoutUnit` (`recompilation/src/DD_ONLINE/prog/cLayoutSetGeneralPoint.cpp`)
 - `cOmControl::InputLot::InputLot` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
@@ -108,12 +113,7 @@ No data members.
 - `cQuestUnitManager::cQuestUnitManager` (`recompilation/src/DD_ONLINE/prog/cQuestUnitManager.cpp`)
 - `cQuestUnitManager::init` (`recompilation/src/DD_ONLINE/prog/cQuestUnitManager.cpp`)
 - `cSetInfoCharacter::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoCharacter.cpp`)
-- `cSetInfoCoord::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoCoord.cpp`)
-- `cSetInfoEnemy::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoEnemy.cpp`)
-- `cSetInfoGeneralPoint::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoGeneralPoint.cpp`)
-- `cSetInfoNpc::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoNpc.cpp`)
-- `cSetInfoOm::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoOm.cpp`)
-- and 42 more
+- and 50 more
 
 <!-- data-model:generated end -->
 

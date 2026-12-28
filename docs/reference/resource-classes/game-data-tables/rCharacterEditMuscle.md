@@ -89,6 +89,7 @@ No data members.
 - `cpCharacterEdit::getMuscle` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `cpCharacterEdit::getMuscleConstRes` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `cpCharacterEdit::setMuscleConstRes` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::updateBody` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditMuscle`, which the export leaves out
 
 <!-- data-model:generated end -->

@@ -21,8 +21,8 @@ Each category's classes and the resource classes whose data reaches them. *Resou
 | [Effect](effect/index.md) | 4 | 5 | The effect tables of enemies, colour and correction parameters, light influence and the effects a weather setting plays. |
 | [Event and camera](event-and-camera/index.md) | 4 | 5 | The parameters of events and their objects, the camera's settings and the curves a camera follows. |
 | [GUI and text](gui-and-text/index.md) | 15 | 46 | The objects, flows, sequences and resources of a GUI file, and the records of the menus' tables: achievements, the area master, emblems, quest history, chat macros. |
-| [AI and FSM](ai-and-fsm/index.md) | 12 | 33 | The nodes, links and processes of the state machines, the pawns' actions, orders and skills, and the bit sets they test. |
-| [Game data (other)](game-data-other/index.md) | 15 | 82 | Characters' and enemies' parameters, abilities, the material and shader data of a character's look, and the other records outside the tables. |
+| [AI and FSM](ai-and-fsm/index.md) | 12 | 35 | The nodes, links and processes of the state machines, the pawns' actions, orders and skills, and the bit sets they test. |
+| [Game data (other)](game-data-other/index.md) | 15 | 84 | Characters' and enemies' parameters, abilities, the material and shader data of a character's look, and the other records outside the tables. |
 | [Game data tables](game-data-tables/index.md) | 109 | 114 | The records of the game's parameter tables, one class per table: damage and level adjustments, crafting, character editing, enemies, jobs and items. |
 | [Shared](shared/index.md) | 28 | 12 | Classes the resources of several categories reach: grid collision, layout ids, motion parameters, bit sets and the resource tables of AI, UI, weapons and weather. |
 

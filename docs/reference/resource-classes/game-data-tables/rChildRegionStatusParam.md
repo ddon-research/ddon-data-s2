@@ -103,6 +103,7 @@ No data members.
 - `cpHpDamageCtrl::addChildRegion` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
 - `cpHpDamageCtrl::initChildRegion` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
 - `cpHpDamageCtrl::setResChildRegion` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
+- `cpRegionStatusCtrl::changeRegionStatusNo` (`recompilation/src/DD_ONLINE/prog/cpRegionStatusCtrl.cpp`)
 - `rTbl2<cChildRegionStatusParam>::allocData` (`recompilation/src/DD_ONLINE/prog/rRegionStatusParam.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rChildRegionStatusParam`, which the export leaves out
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rChildRegionStatusParamList`, which the export leaves out

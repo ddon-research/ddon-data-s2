@@ -42,7 +42,11 @@ The reconstruction's own `load` ran over 2,041 files of the resource classes tha
 - `cComponentManager::updateEfcHandle` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
 - `cComponentManager::updatePtr` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
 - `cEmActDamageBase::setRotInterFrameZero` (`recompilation/src/DD_ONLINE/prog/cEnemyAction.cpp`)
+- `cEmActFsmWait::init` (`recompilation/src/DD_ONLINE/prog/cEmActFsm.cpp`)
 - `cEmActFsmWait::move` (`recompilation/src/DD_ONLINE/prog/cEmActFsm.cpp`)
+- `cEnemyThinkName::cEnemyThink::actTraceInit` (`recompilation/src/DD_ONLINE/prog/cEnemyThink.cpp`)
+- `cEnemyThinkName::cEnemyThink::actTraceJump` (`recompilation/src/DD_ONLINE/prog/cEnemyThink.cpp`)
+- `cEnemyThinkName::cEnemyThink::checkClimb` (`recompilation/src/DD_ONLINE/prog/cEnemyThink.cpp`)
 - `cFSMUnit::callbackUpdate` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
 - `cFSMUnit::getDistanceToPlayer` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
 - `cFSMUnit::getHp` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
@@ -52,11 +56,7 @@ The reconstruction's own `load` ran over 2,041 files of the resource classes tha
 - `cFSMUnit::stateExitSetNeck` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
 - `cFSMUnit::stateExitSetWaypoint` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
 - `cFSMUnit::stateSetCallSeUnit` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
-- `cFSMUnit::stateSetWait` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
-- `cFSMUnit::stateUpdateSetDispMiniMap` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
-- `cFSMUnit::stateUpdateSetDispWeapon` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
-- `cFSMUnit::stateUpdateSetEyeClose` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
-- and 80 more
+- and 93 more
 
 ## Related
 

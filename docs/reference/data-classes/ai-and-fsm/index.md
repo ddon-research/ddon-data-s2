@@ -1,7 +1,7 @@
 # AI and FSM data classes
 
 <!-- data-model:generated begin -->
-This page lists the classes the [AI and FSM](../../resource-classes/ai-and-fsm/index.md) resource classes hold their data in: 33 classes reached from 12 resource classes. Generated from the reconstruction's layout records; do not edit by hand.
+This page lists the classes the [AI and FSM](../../resource-classes/ai-and-fsm/index.md) resource classes hold their data in: 35 classes reached from 12 resource classes. Generated from the reconstruction's layout records; do not edit by hand.
 
 | Class | Size | Fields | Reached from |
 | --- | --- | --- | --- |
@@ -38,5 +38,7 @@ This page lists the classes the [AI and FSM](../../resource-classes/ai-and-fsm/i
 | [`nDDOUtility::cBitSet<6>`](nDDOUtility.cBitSet-6.md) | 4 | 1 | [`rAIPawnActNoSwitch`](../../resource-classes/ai-and-fsm/rAIPawnActNoSwitch.md), [`rAIPawnEmParam`](../../resource-classes/ai-and-fsm/rAIPawnEmParam.md) |
 | [`nDDOUtility::cScopedPtr<cPawnActInterBase>`](nDDOUtility.cScopedPtr-cPawnActInterBase.md) | 8 | 1 | [`rPawnAIAction`](../../resource-classes/ai-and-fsm/rPawnAIAction.md) |
 | [`stSkillRangeXZY`](stSkillRangeXZY.md) | 16 | 4 | [`rAIPawnSkillParamTbl`](../../resource-classes/ai-and-fsm/rAIPawnSkillParamTbl.md) |
+| [`uModel::Constraint`](uModel.Constraint.md) | 8 | 0 | [`rAISensor`](../../resource-classes/ai-and-fsm/rAISensor.md) |
+| [`uModel::Joint`](uModel.Joint.md) | 192 | 19 | [`rAISensor`](../../resource-classes/ai-and-fsm/rAISensor.md) |
 
 <!-- data-model:generated end -->

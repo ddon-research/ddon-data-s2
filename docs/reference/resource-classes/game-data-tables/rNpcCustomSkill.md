@@ -98,8 +98,10 @@ No data members.
 
 ### Readers
 
+- `sNpcManager::createResource` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - `sNpcManager::getNpcCustomSkill` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rNpcCustomSkill`, which the export leaves out
+- `uControlNpc::setJobParam` (`recompilation/src/DD_ONLINE/prog/uControlNpc.cpp`)
 
 <!-- data-model:generated end -->
 

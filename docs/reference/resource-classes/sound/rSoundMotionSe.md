@@ -143,6 +143,7 @@ No data members.
 
 - `cOmComponent::initMotionSe` (`recompilation/src/DD_ONLINE/prog/cOmComponent.cpp`)
 - `cpMotionSe::setMotionSe` (`recompilation/src/DD_ONLINE/prog/cpMotionSe.cpp`)
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 - `uHumanEnemy::registResourceCore` (`recompilation/src/DD_ONLINE/prog/uHumanEnemy.cpp`)
 - `uSoundMotionSe::getReqId` (`recompilation/src/DD_ONLINE/prog/uSoundMotionSe.cpp`)
 - `uSoundMotionSe::getReqNo` (`recompilation/src/DD_ONLINE/prog/uSoundMotionSe.cpp`)

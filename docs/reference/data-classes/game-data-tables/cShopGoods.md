@@ -68,6 +68,7 @@ The reconstruction's own `load` ran over 7 files of the resource classes that ho
 
 - `rShopGoods::loadData` (`recompilation/src/DD_ONLINE/prog/rShopGoods.cpp`)
 - `rShopGoods::saveData` (`recompilation/src/DD_ONLINE/prog/rShopGoods.cpp`)
+- `sItemManager::buyGoodsFunc` (`recompilation/src/DD_ONLINE/prog/sItemManager.cpp`)
 
 ## Related
 

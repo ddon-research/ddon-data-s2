@@ -132,17 +132,22 @@ The reconstruction's own `load` ran over 46 files of the resource classes that h
 
 - `cCamImpAnim::initSub` (`recompilation/src/DD_ONLINE/prog/cCameraGameAnim.cpp`)
 - `cCamImpNml::initSub` (`recompilation/src/DD_ONLINE/prog/cCameraGameNml.cpp`)
+- `cCamImpTps::initSub` (`recompilation/src/DD_ONLINE/prog/cCameraGameTps.cpp`)
+- `cCycleQuestManagerBase::mainInit` (`recompilation/src/DD_ONLINE/prog/cCycleQuestManagerBase.cpp`)
 - `cCycleQuestManagerBase::moveWaitResult` (`recompilation/src/DD_ONLINE/prog/cCycleQuestManagerBase.cpp`)
 - `cCycleQuestManagerBase::routineDemo` (`recompilation/src/DD_ONLINE/prog/cCycleQuestManagerBase.cpp`)
 - `cCycleQuestManagerBase::routineResult` (`recompilation/src/DD_ONLINE/prog/cCycleQuestManagerBase.cpp`)
+- `cEndContentsManager::moveEndContentsEnd` (`recompilation/src/DD_ONLINE/prog/cEndContentsManager.cpp`)
 - `cFSMBase::isMessageEnded` (`recompilation/src/DD_ONLINE/prog/cFSMBase.cpp`)
 - `cFSMBase::stateCallMessage` (`recompilation/src/DD_ONLINE/prog/cFSMBase.cpp`)
 - `cFSMBase::stateCallMessageFortDef_BattleStart` (`recompilation/src/DD_ONLINE/prog/cFSMBase.cpp`)
 - `cFSMBase::stateCallMessageFortDef_Common` (`recompilation/src/DD_ONLINE/prog/cFSMBase.cpp`)
 - `cFSMCamEv::stateCamera` (`recompilation/src/DD_ONLINE/prog/cFSMCamEv.cpp`)
 - `cFSMCamEv::stateUpdateCamera` (`recompilation/src/DD_ONLINE/prog/cFSMCamEv.cpp`)
+- `cFSMCamEv::stateUpdateStartQuake` (`recompilation/src/DD_ONLINE/prog/cFSMCamEv.cpp`)
 - `cFSMEvent::isCancelFsmEvent` (`recompilation/src/DD_ONLINE/prog/cFSMEvent.cpp`)
 - `cFSMEvent::isEventStarted` (`recompilation/src/DD_ONLINE/prog/cFSMEvent.cpp`)
+- `cFSMEvent::stateSetCallStreamSe` (`recompilation/src/DD_ONLINE/prog/cFSMEvent.cpp`)
 - `cFSMEvent::stateStartFsmEv` (`recompilation/src/DD_ONLINE/prog/cFSMEvent.cpp`)
 - `cFSMEvent::stateUpdateFinishFsmEv` (`recompilation/src/DD_ONLINE/prog/cFSMEvent.cpp`)
 - `cFSMEvent::stateUpdateStartFsmEv` (`recompilation/src/DD_ONLINE/prog/cFSMEvent.cpp`)
@@ -150,12 +155,7 @@ The reconstruction's own `load` ran over 46 files of the resource classes that h
 - `cFSMOrder::stateCallFsmEv` (`recompilation/src/DD_ONLINE/prog/cFSMOrder.cpp`)
 - `cFSMOrder::stateCallSchdlEv` (`recompilation/src/DD_ONLINE/prog/cFSMOrder.cpp`)
 - `cFSMOrder::stateCamera` (`recompilation/src/DD_ONLINE/prog/cFSMOrder.cpp`)
-- `cFSMOrder::stateUpdateCallSchdlEv` (`recompilation/src/DD_ONLINE/prog/cFSMOrder.cpp`)
-- `cFSMOrder::stateUpdateCamera` (`recompilation/src/DD_ONLINE/prog/cFSMOrder.cpp`)
-- `cFSMOrder::stateUpdateJumpArea` (`recompilation/src/DD_ONLINE/prog/cFSMOrder.cpp`)
-- `cFSMOrder::stateUpdatePlayStageBGM` (`recompilation/src/DD_ONLINE/prog/cFSMOrder.cpp`)
-- `cFSMUnit::stateUpdateSetOpenDoor` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
-- and 166 more
+- and 235 more
 
 ## Related
 

@@ -21,7 +21,7 @@ The reconstruction's own `load` ran over 327 files of the resource classes that 
 
 ## Where the code reads it
 
-- `rStageJoint::Info::hasInfo` (`recompilation/src/DD_ONLINE/prog/rStageJoint.cpp`)
+No function outside the class's own methods names it.
 
 ## Related
 

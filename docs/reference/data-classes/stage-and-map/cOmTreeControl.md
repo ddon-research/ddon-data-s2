@@ -37,12 +37,13 @@ The reconstruction's own `load` ran over 46 files of the resource classes that h
 
 ## Where the code reads it
 
+- `aStage::initPlantTree` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
 - `sOmManager::applyWorldOffset` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
 - `sOmManager::createTreeInsCtrl` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
 - `sOmManager::moveParallel` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
 - `sOmManager::releaseTreeInsCtrl` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
 - `sOmManager::setOMPResource` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
-- `uStageJointMdl::kill` (`recompilation/src/DD_ONLINE/prog/uStageJoint.cpp`)
+- `uStageJointMdl::initPlantTree` (`recompilation/src/DD_ONLINE/prog/uStageJoint.cpp`)
 - `uStageJointMdl::movePlantTree` (`recompilation/src/DD_ONLINE/prog/uStageJoint.cpp`)
 
 ## Related

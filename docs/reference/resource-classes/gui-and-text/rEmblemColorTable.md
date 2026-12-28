@@ -88,6 +88,7 @@ No data members.
 
 - `sGUIExt::getClanEmblemColor` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmblemColorTable`, which the export leaves out
+- `uGUIBase::loadResourceBase` (`recompilation/src/DD_ONLINE/prog/uGUIBase.cpp`)
 - `uGUIEmblemEdit::evTabMove` (`recompilation/src/DD_ONLINE/prog/uGUIEmblemEdit.cpp`)
 - `uGUIEmblemEdit::updateParts` (`recompilation/src/DD_ONLINE/prog/uGUIEmblemEdit.cpp`)
 

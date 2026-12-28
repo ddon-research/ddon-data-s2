@@ -33,6 +33,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 - `cLayoutSetEnemy::createUnitEnemy` (`recompilation/src/DD_ONLINE/prog/cLayoutSetEnemy.cpp`)
 - `cLayoutSetEnemy::getEnemySetTblIndex` (`recompilation/src/DD_ONLINE/prog/cLayoutSetEnemy.cpp`)
+- `cLayoutSetEnemy::setLayoutUnitSever` (`recompilation/src/DD_ONLINE/prog/cLayoutSetEnemy.cpp`)
 - `rLayoutPreset::loadData` (`recompilation/src/DD_ONLINE/prog/rLayoutPreset.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rLayoutPreset`, which the export leaves out
 

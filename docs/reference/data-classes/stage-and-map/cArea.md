@@ -50,15 +50,15 @@ The reconstruction's own `load` ran over 46 files of the resource classes that h
 - `sAreaExt::isLobby` (`recompilation/src/DD_ONLINE/prog/sAreaExt.cpp`)
 - `sAreaExt::isSafeArea` (`recompilation/src/DD_ONLINE/prog/sAreaExt.cpp`)
 - `sAreaExt::isStage` (`recompilation/src/DD_ONLINE/prog/sAreaExt.cpp`)
+- `sAreaExt::move` (`recompilation/src/DD_ONLINE/prog/sAreaExt.cpp`)
 - `sAreaExt::reload` (`recompilation/src/DD_ONLINE/prog/sAreaExt.cpp`)
 - `sAreaExt::reloadViaMenu` (`recompilation/src/DD_ONLINE/prog/sAreaExt.cpp`)
 - `sBenchmark::isAreaInitialized` (`recompilation/src/XFramework/sBenchmark.cpp`)
 - `sEffectExt::updateZoneEffectUnit` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
+- `sGUIExt::moveMenuUIF` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
 - `sGUIExt::requestSE` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
 - `sNpcManager::isUseLiteMotionStage` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
-- `sQuestManagerExt::initStage` (`recompilation/src/DD_ONLINE/prog/sQuestManagerExt.cpp`)
-- `sQuestManagerExt::requestGetQuestCompleteList` (`recompilation/src/DD_ONLINE/prog/sQuestManagerExt.cpp`)
-- and 2 more
+- and 5 more
 
 ## Related
 

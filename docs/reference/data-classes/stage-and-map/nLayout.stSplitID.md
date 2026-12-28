@@ -28,6 +28,8 @@ The reconstruction's own `load` ran over 15,702 files of the resource classes th
 ## Where the code reads it
 
 - `cOmControl::InputLot::InputLot` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
+- `cQuestUnitGroup::createNpc` (`recompilation/src/DD_ONLINE/prog/cQuestUnitManager.cpp`)
+- `cQuestUnitGroup::createOm` (`recompilation/src/DD_ONLINE/prog/cQuestUnitManager.cpp`)
 - `cpLayout::cpLayout` (`recompilation/src/DD_ONLINE/prog/cpLayout.cpp`)
 - `rLayout::filePath2SplitID` (`recompilation/src/DD_ONLINE/prog/rLayout.cpp`)
 - `sControlManager::applyHumanEnemyInfo` (`recompilation/src/DD_ONLINE/prog/sControlManager.cpp`)

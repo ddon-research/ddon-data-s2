@@ -117,6 +117,9 @@ No data members.
 ### Readers
 
 - `aStage::loadWaypoint` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
+- `cTalkStatePartnerPawn::routineRoom` (`recompilation/src/DD_ONLINE/prog/cTalkStatePartnerPawn.cpp`)
+- `cpWaypoint::calcGotoPoint` (`recompilation/src/DD_ONLINE/prog/cpWaypoint.cpp`)
+- `cpWaypoint::calcNextPoint` (`recompilation/src/DD_ONLINE/prog/cpWaypoint.cpp`)
 - `cpWaypoint::checkGoal` (`recompilation/src/DD_ONLINE/prog/cpWaypoint.cpp`)
 - `cpWaypoint::getNextPoint` (`recompilation/src/DD_ONLINE/prog/cpWaypoint.cpp`)
 - `cpWaypoint::setGoalPointNo` (`recompilation/src/DD_ONLINE/prog/cpWaypoint.cpp`)

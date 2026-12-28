@@ -137,6 +137,7 @@ A class of 4 bytes (0x4); no base.
 
 ### Readers
 
+- `cParticleGeneratorForce::initParticle` (`recompilation/src/XFramework/cParticleGeneratorForce.cpp`)
 - `uGrassEffect::getResource` (`recompilation/src/XFramework/uGrassEffect.cpp`)
 - `uGrassEffect::setResource` (`recompilation/src/XFramework/uGrassEffect.cpp`)
 

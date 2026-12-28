@@ -63,6 +63,8 @@ The reconstruction's own `load` ran over 2,041 files of the resource classes tha
 
 ## Where the code reads it
 
+- `cpBakeJointHuman::initBake` (`recompilation/src/DD_ONLINE/prog/cpBakeJointHuman.cpp`)
+- `cpEfcWeaponAfterimage::callbackSequenceRelease` (`recompilation/src/DD_ONLINE/prog/cpEfcWeaponAfterimage.cpp`)
 - `cpEfcWeaponAfterimage::callbackSequenceTrigger` (`recompilation/src/DD_ONLINE/prog/cpEfcWeaponAfterimage.cpp`)
 
 ## Related

@@ -103,6 +103,7 @@ No data members.
 - `cpShlShotCtrl::setShotReqInfo` (`recompilation/src/DD_ONLINE/prog/cpShlShotCtrl.cpp`)
 - `rTbl2<cShotReqInfo>::allocData` (`recompilation/src/DD_ONLINE/prog/rShotReqInfo.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rShotReqInfo`, which the export leaves out
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

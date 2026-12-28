@@ -166,9 +166,13 @@ No data members.
 
 ### Readers
 
+- `aStage::initStageArchive` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
 - `aStage::loadResStageEffect` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
 - `aStage::loadResStageWeather` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
 - `aStage::loadResUnitCtrl` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
+- `aStage::loadStageResource` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
+- `cpMotionSe::calcPartsArea` (`recompilation/src/DD_ONLINE/prog/cpMotionSe.cpp`)
+- `sGUIExt::cMap::getMapFilePath` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
 
 <!-- data-model:generated end -->
 

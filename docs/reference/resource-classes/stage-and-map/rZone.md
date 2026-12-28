@@ -197,10 +197,15 @@ A class of 4 bytes (0x4); no base.
 
 ### Readers
 
+- `AreaHitShape::createShape` (`recompilation/src/DD_ONLINE/prog/cAreaHit.cpp`)
 - `AreaHitShape::getZone` (`recompilation/src/DD_ONLINE/prog/cAreaHit.cpp`)
+- `AreaHitShape::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHit.cpp`)
 - `AreaHitShape::setZone` (`recompilation/src/DD_ONLINE/prog/cAreaHit.cpp`)
 - `aStage::loadResStageEffect` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
+- `aStage::loadResStageSound` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
 - `aStage::loadResStageWeather` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
+- `cGroupParam::isLoadAreaInside` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `cOmControl::initZone` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
 - `cSoundGeneratorLayoutInfo::setContentsIndex` (`recompilation/src/DD_ONLINE/prog/uSoundGenerator.cpp`)
 - `cSoundGeneratorListener::notified` (`recompilation/src/DD_ONLINE/prog/uSoundGenerator.cpp`)
 - `cSoundLayoutInfo::getOriginalShape` (`recompilation/src/DD_ONLINE/prog/uSoundZoneBase.cpp`)
@@ -216,13 +221,8 @@ A class of 4 bytes (0x4); no base.
 - `cZoneListenerEx::getLayoutElement` (`recompilation/src/XFramework/cZoneListener.cpp`)
 - `cZoneListenerEx::notified` (`recompilation/src/XFramework/cZoneListener.cpp`)
 - `cZoneListenerEx::registerLayoutContents` (`recompilation/src/XFramework/cZoneListener.cpp`)
-- `cZoneListenerLight::notified` (`recompilation/src/DD_ONLINE/prog/cZoneListenerLight.cpp`)
-- `cZoneMultiListener::notified` (`recompilation/src/DD_ONLINE/prog/cZoneListenerMulti.cpp`)
-- `cZoneMultiStack::addZone` (`recompilation/src/DD_ONLINE/prog/cZoneListenerMulti.cpp`)
-- `cZoneMultiStack::createZoneContactInfo` (`recompilation/src/DD_ONLINE/prog/cZoneListenerMulti.cpp`)
-- `cZoneMultiStack::isContactShape` (`recompilation/src/DD_ONLINE/prog/cZoneListenerMulti.cpp`)
-- `cZoneMultiStackNode::setZone` (`recompilation/src/DD_ONLINE/prog/cZoneListenerMulti.cpp`)
-- and 154 more
+- `cZoneListenerEx::setLayoutElementMax` (`recompilation/src/XFramework/cZoneListener.cpp`)
+- and 178 more
 
 <!-- data-model:generated end -->
 

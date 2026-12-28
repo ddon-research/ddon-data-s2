@@ -24,10 +24,15 @@ The reconstruction's own `load` ran over 438 files of the resource classes that 
 
 ## Where the code reads it
 
+- `cAIQuadTree::createNode` (`recompilation/src/XFramework/cAI.cpp`)
 - `cAIQuadTree::getNode` (`recompilation/src/XFramework/cAI.cpp`)
 - `cAISvNavPathFinding::getAroundNode` (`recompilation/src/XFramework/cAISvPathFinding.cpp`)
 - `cAISvNavPathFinding::getNodeCore` (`recompilation/src/XFramework/cAISvPathFinding.cpp`)
 - `cAISvNavPathFinding::getNodeToAABB` (`recompilation/src/XFramework/cAISvPathFinding.cpp`)
+- `cAISvNavPathFinding::setTree` (`recompilation/src/XFramework/cAISvPathFinding.cpp`)
+- `cAISvWayPathFinding::getNodeToAABB` (`recompilation/src/XFramework/cAISvPathFinding.cpp`)
+- `cAISvWayPathFinding::setTree` (`recompilation/src/XFramework/cAISvPathFinding.cpp`)
+- `rAIWayPointGraph::save` (`recompilation/src/XFramework/rAIWayPointGraph.cpp`)
 - `rNavigationMesh::loadNavigation` (`recompilation/src/XFramework/rNavigationMesh.cpp`)
 - `rNavigationMesh::saveNavigation` (`recompilation/src/XFramework/rNavigationMesh.cpp`)
 

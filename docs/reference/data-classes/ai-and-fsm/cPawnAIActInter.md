@@ -24,6 +24,7 @@ The reconstruction's own `load` ran over 1 file of the resource classes that hol
 
 ## Where the code reads it
 
+- `cPawnAIAction::getEnableActInterRate` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
 - `cPawnAIAction::getPawnAIActInter` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
 
 ## Related

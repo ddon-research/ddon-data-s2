@@ -124,18 +124,18 @@ No data members.
 - `cpAIPawnEmChecker::getActiveAIPawnEmPrmNode` (`recompilation/src/DD_ONLINE/prog/cpAIPawnEmChecker.cpp`)
 - `cpAIPawnEmChecker::getActivePrmNode` (`recompilation/src/DD_ONLINE/prog/cpAIPawnEmChecker.cpp`)
 - `cpAIPawnEmChecker::setup` (`recompilation/src/DD_ONLINE/prog/cpAIPawnEmChecker.cpp`)
+- `cpAIPawnEmChecker::updateActiveAIPawnEmPrmNode` (`recompilation/src/DD_ONLINE/prog/cpAIPawnEmChecker.cpp`)
+- `cpPawnThink::isPawnOrderResetAction` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
 - `cpPawnThink::isPawnOrderTargetPowerDn` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
 - `cpPawnThink::isPawnOrderTargetPowerDnOcd` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
 - `cpPawnThink::isPawnOrderTargetPowerUp` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
 - `cpPawnThink::updateEnableActInterface` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
 - `isAIPawnOrderAttrGroupFlg` (`recompilation/src/DD_ONLINE/prog/nPawn.cpp`)
+- `isAIPawnTargetCanYusaburi` (`recompilation/src/DD_ONLINE/prog/nPawn.cpp`)
+- `isAttackChanceToTargetEnemy` (`recompilation/src/DD_ONLINE/prog/nPawn.cpp`)
 - `rAIPawnActNoSwitch::loadData` (`recompilation/src/DD_ONLINE/prog/rAIPawnActNoSwitch.cpp`)
 - `rAIPawnOrder::loadData` (`recompilation/src/DD_ONLINE/prog/rAIPawnOrder.cpp`)
-- `rTbl2<cAIPawnEmNode>::allocData` (`recompilation/src/DD_ONLINE/prog/rAIPawnEmParam.cpp`)
-- `sCaplinkManager::isContentDisp` (`recompilation/src/DD_ONLINE/prog/sCaplinkManager.cpp`)
-- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAIPawnEmParam`, which the export leaves out
-- `setTargetEnemyWeakGroupFlg` (`recompilation/src/DD_ONLINE/prog/nPawn.cpp`)
-- and 1 more
+- and 7 more
 
 <!-- data-model:generated end -->
 

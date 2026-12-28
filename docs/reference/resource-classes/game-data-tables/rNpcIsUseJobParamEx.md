@@ -95,6 +95,7 @@ No data members.
 
 ### Readers
 
+- `sNpcManager::createResource` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - `sNpcManager::isNpcUseJobParamEx` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rNpcIsUseJobParamEx`, which the export leaves out
 

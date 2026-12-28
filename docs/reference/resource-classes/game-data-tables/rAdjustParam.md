@@ -114,6 +114,7 @@ No data members.
 - `uHuman::isCanCsChangeAction` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 - `uHuman::setJobParam` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 - `uOfsMotionCamera::cAdjustParam::~cAdjustParam` (`recompilation/src/DD_ONLINE/prog/uOfsMotionCamera.cpp`)
+- `uOfsMotionCamera::calcAdjustVector` (`recompilation/src/DD_ONLINE/prog/uOfsMotionCamera.cpp`)
 
 <!-- data-model:generated end -->
 

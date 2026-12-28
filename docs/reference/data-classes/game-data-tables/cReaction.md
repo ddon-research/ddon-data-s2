@@ -40,6 +40,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - `cpReaction::checkCondition` (`recompilation/src/DD_ONLINE/prog/cpReaction.cpp`)
 - `cpReaction::isTriggerCheck` (`recompilation/src/DD_ONLINE/prog/cpReaction.cpp`)
 - `cpReaction::move` (`recompilation/src/DD_ONLINE/prog/cpReaction.cpp`)
+- `cpReaction::selectReaction` (`recompilation/src/DD_ONLINE/prog/cpReaction.cpp`)
 - `cpReaction::setTriggerFlag` (`recompilation/src/DD_ONLINE/prog/cpReaction.cpp`)
 - `rReaction::loadData` (`recompilation/src/DD_ONLINE/prog/rReaction.cpp`)
 - `rTbl2<cReaction>::allocData` (`recompilation/src/DD_ONLINE/prog/rReaction.cpp`)

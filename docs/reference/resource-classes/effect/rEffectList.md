@@ -922,16 +922,19 @@ A class of 120 bytes (0x78); no base.
 - `sEffectExt::setEffectStayDir` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
 - `sEffectExt::setEffectStayQuat` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
 - `sEffectExt::setEffectSubstance_setEffect` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
+- `sEffectExt::setSubPositionAllGene` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
+- `sEffectExt::setSubPositionTgtGene` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
 - `uBaseEffect::getName` (`recompilation/src/XFramework/uBaseEffect.cpp`)
 - `uBaseEffect::getPrimAttribute` (`recompilation/src/XFramework/uBaseEffect.cpp`)
 - `uBaseEffect::setEffectList` (`recompilation/src/XFramework/uBaseEffect.cpp`)
+- `uCameraEffect::repeatParticlePos` (`recompilation/src/XFramework/uCameraEffect.cpp`)
+- `uEfCam::repeatParticlePos` (`recompilation/src/DD_ONLINE/prog/uEfCam.cpp`)
 - `uEffect::checkEffectList` (`recompilation/src/XFramework/uEffect.cpp`)
 - `uEffect::setEffectList` (`recompilation/src/XFramework/uEffect.cpp`)
 - `uEffect::setParam` (`recompilation/src/XFramework/uEffect.cpp`)
 - `uEffect::setResourceParam` (`recompilation/src/XFramework/uEffect.cpp`)
 - `uEffectEmitter::getEffectList` (`recompilation/src/XFramework/uEffectEmitter.cpp`)
-- `uEffectEmitter::setEffectList` (`recompilation/src/XFramework/uEffectEmitter.cpp`)
-- `uSimpleEffect::setEffectList` (`recompilation/src/XFramework/uSimpleEffect.cpp`)
+- and 3 more
 
 <!-- data-model:generated end -->
 

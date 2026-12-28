@@ -107,6 +107,7 @@ No data members.
 - `cpEnemyLocalEst::setPlay` (`recompilation/src/DD_ONLINE/prog/cpEnemyLocalEst.cpp`)
 - `cpEnemyLocalEst::setResource` (`recompilation/src/DD_ONLINE/prog/cpEnemyLocalEst.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEnemyLocalEst`, which the export leaves out
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

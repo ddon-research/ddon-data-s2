@@ -90,6 +90,7 @@ The reconstruction's own `load` ran over 429 files of the resource classes that 
 - `cGUIFontFilterTextureBlend::beginDraw` (`recompilation/src/XFramework/cGUIFontFilter.cpp`)
 - `cGUIFontFilterTextureBlend::executeDrawLine` (`recompilation/src/XFramework/cGUIFontFilter.cpp`)
 - `cGUIInstMessage::executeDraw` (`recompilation/src/XFramework/cGUIInstMessage.cpp`)
+- `cGUIObjFreePolygonDDO::draw` (`recompilation/src/DD_ONLINE/prog/cGUIObjFreePolygonDDO.cpp`)
 - `cGUIObjMessage::executeDraw` (`recompilation/src/XFramework/cGUIObject.cpp`)
 - `cGUIObjTextureSet::draw` (`recompilation/src/XFramework/cGUIObject.cpp`)
 - `cInstancingCulling::begin` (`recompilation/src/XFramework/cInstancing.cpp`)
@@ -98,8 +99,7 @@ The reconstruction's own `load` ran over 429 files of the resource classes that 
 - `cInstancingCulling::drawBillboard` (`recompilation/src/XFramework/cInstancing.cpp`)
 - `cInstancingCulling::drawInstance` (`recompilation/src/XFramework/cInstancing.cpp`)
 - `cInstancingCulling::end` (`recompilation/src/XFramework/cInstancing.cpp`)
-- `cInstancingCulling::endRecord` (`recompilation/src/XFramework/cInstancing.cpp`)
-- and 666 more
+- and 676 more
 
 ## Related
 

@@ -185,9 +185,11 @@ And 35 fields more.
 
 - `cBlowShrinkDmInfo::calcBaseBlowAttack` (`recompilation/src/DD_ONLINE/prog/cBlowShrinkDmInfo.cpp`)
 - `cBlowShrinkDmInfo::calcBaseShrinkAttack` (`recompilation/src/DD_ONLINE/prog/cBlowShrinkDmInfo.cpp`)
+- `cDamageMsg::makeInfoFromHitNode` (`recompilation/src/DD_ONLINE/prog/cDamageMsg.cpp`)
 - `cHitInfo::getAttackParam` (`recompilation/src/DD_ONLINE/prog/cpObjCollision.cpp`)
 - `cHitInfo::getDefendParam` (`recompilation/src/DD_ONLINE/prog/cpObjCollision.cpp`)
 - `cHitInfo::setAttackParam` (`recompilation/src/DD_ONLINE/prog/cpObjCollision.cpp`)
+- `cHitInfoAfterCommon::makeInfoFromDmMsg` (`recompilation/src/DD_ONLINE/prog/cHitInfoAfter.cpp`)
 - `cHitNode::cHitNode` (`recompilation/src/DD_ONLINE/prog/cHitNode.cpp`)
 - `cHitNode::getAttackParamFromAttackNo` (`recompilation/src/DD_ONLINE/prog/cHitNode.cpp`)
 - `cHitNode::setAttackParam` (`recompilation/src/DD_ONLINE/prog/cHitNode.cpp`)
@@ -197,18 +199,16 @@ And 35 fields more.
 - `cpCatchCtrl::catchHitGroupOther` (`recompilation/src/DD_ONLINE/prog/cpCatchCtrl.cpp`)
 - `cpCatchCtrl::catchHitGroupPlayer` (`recompilation/src/DD_ONLINE/prog/cpCatchCtrl.cpp`)
 - `cpEnemyReact::checkCountConditions` (`recompilation/src/DD_ONLINE/prog/cpEnemyReact.cpp`)
+- `cpEnemyReact::checkPlayType` (`recompilation/src/DD_ONLINE/prog/cpEnemyReact.cpp`)
 - `cpErosionEnemy::callbackDamageAfter_apply` (`recompilation/src/DD_ONLINE/prog/cpErosionEnemy.cpp`)
 - `cpHpDamageCtrl::calcBlowShrink` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
 - `cpHpDamageCtrl::calcFinalAttack` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
+- `cpHpDamageCtrl::calcShakeDamageCore` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
+- `cpHpDamageCtrl::callbackHealedAfter_calc` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
 - `cpHpDamageCtrl::checkShrinkBlow` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
 - `cpHpDamageCtrl::makeDamageAdj` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
-- `cpHpDamageCtrl::playDamageSe` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
-- `cpJob02::callbackAttackTest` (`recompilation/src/DD_ONLINE/prog/cpJob02.cpp`)
-- `cpJob02::callbackCatch_Shl` (`recompilation/src/DD_ONLINE/prog/cpJob02.cpp`)
-- `cpJob02::callbackCatch_sub` (`recompilation/src/DD_ONLINE/prog/cpJob02.cpp`)
-- `cpJob07::replaceHitInfo_CUSTOM_14` (`recompilation/src/DD_ONLINE/prog/cpJob07.cpp`)
-- `cpJob10::callbackCaughtTest` (`recompilation/src/DD_ONLINE/prog/cpjob10.cpp`)
-- and 46 more
+- `cpHpDamageCtrl::makeDamageEffectInfo` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
+- and 63 more
 
 ## Related
 

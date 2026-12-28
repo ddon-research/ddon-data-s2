@@ -39,6 +39,7 @@ The reconstruction's own `load` ran over 1 file of the resource classes that hol
 
 - `rSoundEQ::cEQData::copy` (`recompilation/src/XFramework/rSoundEQ.cpp`)
 - `rSoundEQ::load` (`recompilation/src/XFramework/rSoundEQ.cpp`)
+- `sSound::NativeSystemPS4::EQResourceWorkPS4::move` (`recompilation/src/XFramework/sSound.cpp`)
 
 ## Related
 

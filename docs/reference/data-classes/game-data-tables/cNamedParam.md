@@ -87,10 +87,15 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 - `cCycle04QuestManager::cCycle04QuestManager` (`recompilation/src/DD_ONLINE/prog/cCycle04QuestManager.cpp`)
 - `cCycle04QuestManager::getRaidBossEnemyParam` (`recompilation/src/DD_ONLINE/prog/cCycle04QuestManager.cpp`)
+- `cpEmParamCtrl::calcDownMax` (`recompilation/src/DD_ONLINE/prog/cpEmParamCtrl.cpp`)
+- `cpEmParamCtrl::calcHpMax` (`recompilation/src/DD_ONLINE/prog/cpEmParamCtrl.cpp`)
+- `cpEmParamCtrl::calcOcdEnduranceMax` (`recompilation/src/DD_ONLINE/prog/cpEmParamCtrl.cpp`)
+- `cpEmParamCtrl::calcShakeMax` (`recompilation/src/DD_ONLINE/prog/cpEmParamCtrl.cpp`)
 - `rNamedParam::loadData` (`recompilation/src/DD_ONLINE/prog/rNamedParam.cpp`)
 - `sQuestManagerExt::getRaidBossEnemyParam` (`recompilation/src/DD_ONLINE/prog/sQuestManagerExt.cpp`)
 - `sSetManager::getNamedData` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
 - `sSetManager::getNamedMessage` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
+- `sSetManager::loadCmnResource` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rNamedParam`, which the export leaves out
 - `uCharacter::getNamedParam` (`recompilation/src/DD_ONLINE/prog/uCharacter.cpp`)
 - `uCharacter::makeOcdAttackInfoCom` (`recompilation/src/DD_ONLINE/prog/uCharacter.cpp`)

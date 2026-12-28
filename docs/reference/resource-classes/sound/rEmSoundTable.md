@@ -87,6 +87,7 @@ No data members.
 - `cpEnemySound::playSoundIdx` (`recompilation/src/DD_ONLINE/prog/cpEnemySound.cpp`)
 - `cpEnemySound::setResource` (`recompilation/src/DD_ONLINE/prog/cpEnemySound.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmSoundTable`, which the export leaves out
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

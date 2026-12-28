@@ -93,6 +93,8 @@ No data members.
 
 ### Readers
 
+- `sEventManager::setTagIdHaveOM` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
+- `sNpcManager::createResource` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - `sNpcManager::getNpcConstItem` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rNpcConstItem`, which the export leaves out
 - `uWeapon::createWeaponModel` (`recompilation/src/DD_ONLINE/prog/uWeapon.cpp`)

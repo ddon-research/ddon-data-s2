@@ -135,6 +135,7 @@ No data members.
 - `cFSMOrderParamSetEnemy::copy` (`recompilation/src/DD_ONLINE/prog/cFSMOrderParam.cpp`)
 - `cFSMRelate::getFSMResource` (`recompilation/src/DD_ONLINE/prog/cFSMRelate.cpp`)
 - `cFSMRelate::setFSMResource` (`recompilation/src/DD_ONLINE/prog/cFSMRelate.cpp`)
+- `sEventManager::setTagIdHaveOM` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rAIFSM`, which the export leaves out
 
 <!-- data-model:generated end -->

@@ -8,7 +8,7 @@
 | Base chain | `cArcLoaderBase : MtObject` |
 | Size | 48 bytes (0x30), a class |
 | Header | `recompilation/src/DD_ONLINE/prog/cArcLoader.h` |
-| Held by | `aStage::mArcTicket`, `aStage::mEvArcTicket`, `aStage::mLotArcTicket`, `aStage::mTelopArcTicket`, `cpEquip::stRequestArc::mTicket` |
+| Held by | `aStage::mArcTicket`, `aStage::mEvArcTicket`, `aStage::mLotArcTicket`, `aStage::mTelopArcTicket`, `cpCharacterEdit::mArcTicket`, `cpEquip::stRequestArc::mTicket` |
 | Reached from | [`rDDOModelMontage`](../../resource-classes/model-and-mesh/rDDOModelMontage.md), [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md), [`rStageConnect`](../../resource-classes/stage-and-map/rStageConnect.md) |
 
 ## Fields
@@ -34,7 +34,6 @@ The reconstruction's own `load` ran over 2,087 files of the resource classes tha
 ## Where the code reads it
 
 - `aBase::final` (`recompilation/src/DD_ONLINE/prog/aBase.cpp`)
-- `aGame::load` (`recompilation/src/DD_ONLINE/prog/aGame.cpp`)
 - `aInit::final` (`recompilation/src/DD_ONLINE/prog/aInit.cpp`)
 - `aInit::load` (`recompilation/src/DD_ONLINE/prog/aInit.cpp`)
 - `aLobby::final` (`recompilation/src/DD_ONLINE/prog/aLobby.cpp`)
@@ -58,7 +57,8 @@ The reconstruction's own `load` ran over 2,087 files of the resource classes tha
 - `cQuestResourceManager::cQuestResource::~cQuestResource` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
 - `cTagArcLoad::setupArcLoad` (`recompilation/src/DD_ONLINE/prog/cArcLoader.cpp`)
 - `cTalkStateClanBaseManage::finalize` (`recompilation/src/DD_ONLINE/prog/cTalkStateClanBaseManage.cpp`)
-- and 52 more
+- `cTalkStateJobMaster::~cTalkStateJobMaster` (`recompilation/src/DD_ONLINE/prog/cTalkStateJobMaster.cpp`)
+- and 48 more
 
 ## Related
 

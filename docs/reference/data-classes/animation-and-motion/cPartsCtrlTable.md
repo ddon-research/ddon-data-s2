@@ -29,6 +29,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cpPartsCtrl::setPartsBit` (`recompilation/src/DD_ONLINE/prog/cpPartsCtrl.cpp`)
 - `rPartsCtrlTable::loadData` (`recompilation/src/DD_ONLINE/prog/rPartsCtrlTable.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rPartsCtrlTable`, which the export leaves out
 

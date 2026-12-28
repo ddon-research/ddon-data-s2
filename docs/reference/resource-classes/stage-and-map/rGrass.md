@@ -227,6 +227,7 @@ No data members.
 - `cGUIFontFilterTextureBlend::beginDraw` (`recompilation/src/XFramework/cGUIFontFilter.cpp`)
 - `cGUIFontFilterTextureBlend::executeDrawLine` (`recompilation/src/XFramework/cGUIFontFilter.cpp`)
 - `cGUIInstMessage::executeDraw` (`recompilation/src/XFramework/cGUIInstMessage.cpp`)
+- `cGUIObjFreePolygonDDO::draw` (`recompilation/src/DD_ONLINE/prog/cGUIObjFreePolygonDDO.cpp`)
 - `cGUIObjMessage::executeDraw` (`recompilation/src/XFramework/cGUIObject.cpp`)
 - `cGUIObjTextureSet::draw` (`recompilation/src/XFramework/cGUIObject.cpp`)
 - `cInstancingCulling::begin` (`recompilation/src/XFramework/cInstancing.cpp`)
@@ -235,8 +236,7 @@ No data members.
 - `cInstancingCulling::drawBillboard` (`recompilation/src/XFramework/cInstancing.cpp`)
 - `cInstancingCulling::drawInstance` (`recompilation/src/XFramework/cInstancing.cpp`)
 - `cInstancingCulling::end` (`recompilation/src/XFramework/cInstancing.cpp`)
-- `cInstancingCulling::endRecord` (`recompilation/src/XFramework/cInstancing.cpp`)
-- and 668 more
+- and 678 more
 
 <!-- data-model:generated end -->
 

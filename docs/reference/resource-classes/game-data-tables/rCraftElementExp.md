@@ -101,6 +101,7 @@ No data members.
 - `sCraftManager::loadCraftResource` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCraftElementExp`, which the export leaves out
 - `uGUICharacter::loadResource` (`recompilation/src/DD_ONLINE/prog/uGUICharacter.cpp`)
+- `uGUIPopCraftDetail::setupCrestInfo` (`recompilation/src/DD_ONLINE/prog/uGUIPopCraftDetail.cpp`)
 
 <!-- data-model:generated end -->
 

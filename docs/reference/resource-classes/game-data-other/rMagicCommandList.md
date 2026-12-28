@@ -87,6 +87,7 @@ No data members.
 
 ### Readers
 
+- `cpChantCommand::getPoint` (`recompilation/src/DD_ONLINE/prog/cpChantCommand.cpp`)
 - `cpChantCommand::getPointNum` (`recompilation/src/DD_ONLINE/prog/cpChantCommand.cpp`)
 - `cpChantCommand::setChantData` (`recompilation/src/DD_ONLINE/prog/cpChantCommand.cpp`)
 

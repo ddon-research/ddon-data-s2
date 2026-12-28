@@ -88,6 +88,8 @@ No data members.
 
 - `cLayoutSetEnemy::createUnitEnemy` (`recompilation/src/DD_ONLINE/prog/cLayoutSetEnemy.cpp`)
 - `cLayoutSetEnemy::getEnemySetTblIndex` (`recompilation/src/DD_ONLINE/prog/cLayoutSetEnemy.cpp`)
+- `cLayoutSetEnemy::setLayoutUnitSever` (`recompilation/src/DD_ONLINE/prog/cLayoutSetEnemy.cpp`)
+- `sSetManager::loadCmnResource` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rLayoutPreset`, which the export leaves out
 
 <!-- data-model:generated end -->

@@ -29,6 +29,7 @@ The reconstruction's own `load` ran over 256 files of the resource classes that 
 ## Where the code reads it
 
 - `rArchiveListArray::load` (`recompilation/src/DD_ONLINE/prog/rArchiveListArray.cpp`)
+- `rArchiveListArray::searchListNode` (`recompilation/src/DD_ONLINE/prog/rArchiveListArray.cpp`)
 - `rArchiveListArray::searchListTag` (`recompilation/src/DD_ONLINE/prog/rArchiveListArray.cpp`)
 - `sArchiveManager::getArchivePath` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
 - `sArchiveManager::getTagLoadState` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)

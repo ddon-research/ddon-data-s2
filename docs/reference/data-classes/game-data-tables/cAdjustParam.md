@@ -45,6 +45,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - `uHuman::getJobAdjustParam` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 - `uHuman::isCanCsChangeAction` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 - `uOfsMotionCamera::cAdjustParam::~cAdjustParam` (`recompilation/src/DD_ONLINE/prog/uOfsMotionCamera.cpp`)
+- `uOfsMotionCamera::calcAdjustVector` (`recompilation/src/DD_ONLINE/prog/uOfsMotionCamera.cpp`)
 
 ## Related
 

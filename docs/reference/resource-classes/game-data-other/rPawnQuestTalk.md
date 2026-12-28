@@ -126,7 +126,10 @@ No data members.
 
 ### Readers
 
+- `cQuestResourceManager::cQuestResource::loadResource` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
 - `cQuestResourceManager::getPawnQuestTalk` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
+- `cTalkStatePawnQuest::getTalkData` (`recompilation/src/DD_ONLINE/prog/cTalkStatePawnQuest.cpp`)
+- `cTalkStatePawnQuest::initialize` (`recompilation/src/DD_ONLINE/prog/cTalkStatePawnQuest.cpp`)
 
 <!-- data-model:generated end -->
 

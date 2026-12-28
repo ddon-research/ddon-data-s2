@@ -115,6 +115,7 @@ No data members.
 
 ### Readers
 
+- `aStage::moveLocation` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rLocationData`, which the export leaves out
 
 <!-- data-model:generated end -->

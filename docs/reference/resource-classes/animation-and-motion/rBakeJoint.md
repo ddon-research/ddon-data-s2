@@ -88,6 +88,7 @@ No data members.
 
 - `cpBakeJoint::getResource` (`recompilation/src/DD_ONLINE/prog/cpBakeJoint.cpp`)
 - `cpBakeJoint::setResource` (`recompilation/src/DD_ONLINE/prog/cpBakeJoint.cpp`)
+- `cpBakeJointHuman::initBake` (`recompilation/src/DD_ONLINE/prog/cpBakeJointHuman.cpp`)
 - `rTbl2<cBakeJoint>::allocData` (`recompilation/src/DD_ONLINE/prog/rBakeJoint.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rBakeJoint`, which the export leaves out
 

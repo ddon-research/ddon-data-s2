@@ -26,6 +26,7 @@ The reconstruction's own `load` ran over 1 file of the resource classes that hol
 
 - `rTbl2ChatMacro::loadData` (`recompilation/src/DD_ONLINE/prog/rTbl2ChatMacro.cpp`)
 - `sGUIExt::cChatMacro::analyzeCmdPart` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
+- `sGUIExt::loadResidentResource` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rTbl2ChatMacro`, which the export leaves out
 
 ## Related

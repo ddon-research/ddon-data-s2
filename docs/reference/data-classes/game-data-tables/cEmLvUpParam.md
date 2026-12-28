@@ -67,6 +67,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cpEmLvUpCtrl::calcEmLvUpParam` (`recompilation/src/DD_ONLINE/prog/cpEmLvUpCtrl.cpp`)
 - `cpEmLvUpCtrl::cpEmLvUpCtrl` (`recompilation/src/DD_ONLINE/prog/cpEmLvUpCtrl.cpp`)
 - `rEmLvUpParam::loadData` (`recompilation/src/DD_ONLINE/prog/rEmLvUpParam.cpp`)
 - `rTbl2<cEmLvUpParam>::allocData` (`recompilation/src/DD_ONLINE/prog/rEmLvUpParam.cpp`)

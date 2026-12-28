@@ -95,28 +95,28 @@ No data members.
 - `cPawnAIAction::findActInterfaceFromGroup` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
 - `cPawnAIAction::isActInterGroup` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
 - `cPawnAIAction::load` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
+- `cPawnActInterActNo::checkEndCheckSpAttract` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
+- `cPawnActInterActNo::endWaitSpCatapultJump` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
 - `cPrioThkCmd::addEnableActID` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cPrioThkCmd::isEnableActInterSupportSameElemWithOrder` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cPrioThkCmdRetActInter::check` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdRetOrder::check` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cPrioThkCmdRetOrder::findPawnAIAction` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `convAIPawnElementGroupFlagToEnum` (`recompilation/src/DD_ONLINE/prog/nPawn.cpp`)
 - `convertAIPawnActGroupOCDToOcd` (`recompilation/src/DD_ONLINE/prog/nPawn.cpp`)
 - `convertAIPawnActGroupToOcd` (`recompilation/src/DD_ONLINE/prog/nPawn.cpp`)
+- `cpPawnThink::isPawnOrderEnd` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `cpPawnThink::isPawnOrderFailed` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `cpPawnThink::isPawnOrderResetAction` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
 - `cpPawnThink::isPawnOrderTargetOn` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
 - `cpPawnThink::isPawnOrderTargetPowerDn` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
 - `cpPawnThink::isPawnOrderTargetPowerDnOcd` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
 - `cpPawnThink::isPawnOrderTargetPowerUp` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `cpPawnThink::movePawnOrder` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `cpPawnThink::movePrioThinkErosionRescue` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
 - `cpPawnThink::updateEnableActInterface` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
-- `isAIPawnOrderAttrGroupFlg` (`recompilation/src/DD_ONLINE/prog/nPawn.cpp`)
-- `rAIPawnEmParam::loadData` (`recompilation/src/DD_ONLINE/prog/rAIPawnEmParam.cpp`)
-- `rTbl2<cAIPawnOrderParam>::allocData` (`recompilation/src/DD_ONLINE/prog/rAIPawnOrder.cpp`)
-- `sAIPawnSys::getPawnOrderFormId` (`recompilation/src/DD_ONLINE/prog/sAIPawnSys.cpp`)
-- `sAIPawnSys::initGame` (`recompilation/src/DD_ONLINE/prog/sAIPawnSys.cpp`)
-- `sAIPawnSys::reqPawnOrder` (`recompilation/src/DD_ONLINE/prog/sAIPawnSys.cpp`)
-- `sAIPawnSys::sendPawnOrder` (`recompilation/src/DD_ONLINE/prog/sAIPawnSys.cpp`)
-- `sCaplinkManager::isContentDisp` (`recompilation/src/DD_ONLINE/prog/sCaplinkManager.cpp`)
-- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAIPawnOrder`, which the export leaves out
-- and 1 more
+- `execPrioThinkCore` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- and 11 more
 
 <!-- data-model:generated end -->
 

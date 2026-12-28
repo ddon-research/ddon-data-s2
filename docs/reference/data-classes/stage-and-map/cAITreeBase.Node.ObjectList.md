@@ -24,7 +24,8 @@ The reconstruction's own `load` ran over 438 files of the resource classes that 
 
 ## Where the code reads it
 
-No function outside the class's own methods names it.
+- `cAISvNavPathFinding::setTree` (`recompilation/src/XFramework/cAISvPathFinding.cpp`)
+- `cAISvWayPathFinding::setTree` (`recompilation/src/XFramework/cAISvPathFinding.cpp`)
 
 ## Related
 

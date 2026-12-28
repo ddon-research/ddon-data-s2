@@ -49,7 +49,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - `nMenuKeyConfig::KeyListItems::getOption` (`recompilation/src/DD_ONLINE/prog/nMenuKeyConfig.cpp`)
 - `nMenuKeyConfig::KeyListItems::getOverlapSerialNumber` (`recompilation/src/DD_ONLINE/prog/nMenuKeyConfig.cpp`)
 - `nMenuKeyConfig::KeyListItems::getSerialNumber` (`recompilation/src/DD_ONLINE/prog/nMenuKeyConfig.cpp`)
-- `nMenuKeyConfig::KeyListItems::getState` (`recompilation/src/DD_ONLINE/prog/nMenuKeyConfig.cpp`)
+- `rKeyConfigTextTable::createSortedArray` (`recompilation/src/DD_ONLINE/prog/rKeyConfigTextTable.cpp`)
 - `rKeyConfigTextTable::getSortedData` (`recompilation/src/DD_ONLINE/prog/rKeyConfigTextTable.cpp`)
 - `rKeyConfigTextTable::loadData` (`recompilation/src/DD_ONLINE/prog/rKeyConfigTextTable.cpp`)
 - `rKeyConfigTextTable::setCustomSortNo` (`recompilation/src/DD_ONLINE/prog/rKeyConfigTextTable.cpp`)

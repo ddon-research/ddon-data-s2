@@ -125,7 +125,7 @@ No data members.
 - `rStageCustomParts::searchInfo` (`recompilation/src/DD_ONLINE/prog/rStageCustomParts.cpp`)
 - `rStageCustomPartsEx::getInfo` (`recompilation/src/DD_ONLINE/prog/rStageCustomPartsEx.cpp`)
 - `rStageCustomPartsEx::searchInfo` (`recompilation/src/DD_ONLINE/prog/rStageCustomPartsEx.cpp`)
-- `rStageJoint::Info::hasInfo` (`recompilation/src/DD_ONLINE/prog/rStageJoint.cpp`)
+- `uStagePartsCtrl::addAndLoadSplitArc` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
 - `uStagePartsCtrl::getAreaSize` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
 - `uStagePartsCtrl::getMdlSdlPath` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
 - `uStagePartsCtrl::getPartsEdgePos` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
@@ -133,6 +133,11 @@ No data members.
 - `uStagePartsCtrl::getSplitBgmInfo` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
 - `uStagePartsCtrl::getStartPos` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
 - `uStagePartsCtrl::setResource` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
+- `uStagePartsCtrl::uStageCustomCtrlSetup` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
+- `uStagePartsCtrl::uStageCustomCtrlUpdateLightFog` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
+- `uStagePartsCtrl::uStageCustomCtrlUpdateOccluder` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
+- `uStagePartsMdl::loadResource` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
+- `uStagePartsMdl::setup` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
 
 <!-- data-model:generated end -->
 

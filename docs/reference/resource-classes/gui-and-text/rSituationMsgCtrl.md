@@ -99,7 +99,7 @@ No data members.
 
 ### Readers
 
-No function outside these classes' own methods names them.
+- `cpTalk::loadMsgData` (`recompilation/src/DD_ONLINE/prog/cpTalk.cpp`)
 
 <!-- data-model:generated end -->
 

@@ -97,6 +97,7 @@ No data members.
 
 ### Readers
 
+- `cContextPlayerInfo::setHumanEnemyCustomSkill` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
 - `sEnemyManager::createResource` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
 - `sEnemyManager::getHumanEnemyCustomSkill` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rHumanEnemyCustomSkill`, which the export leaves out

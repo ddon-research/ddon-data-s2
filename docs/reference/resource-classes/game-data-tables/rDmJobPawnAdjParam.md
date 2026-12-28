@@ -93,6 +93,7 @@ No data members.
 
 ### Readers
 
+- `cpHpDamageCtrl::makePawnDamageAdj` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
 - `cpHpDamageCtrl::makePawnGuardAdj` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
 - `sObjCollision::createResource` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
 - `sObjCollision::getDmJobPawnAdjParam` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)

@@ -90,6 +90,7 @@ No data members.
 - `uGUICharaEditPartsWrap::cPartsRadioSlider::callbackEditDefault` (`recompilation/src/DD_ONLINE/prog/uGUICharaEditPartsWrap.cpp`)
 - `uGUICharaEditPartsWrap::cPartsRadioSlider::getSelectIdx` (`recompilation/src/DD_ONLINE/prog/uGUICharaEditPartsWrap.cpp`)
 - `uGUICharacterEdit::getSndPitchLimit` (`recompilation/src/DD_ONLINE/prog/uGUICharacterEdit.cpp`)
+- `uGUICharacterEdit::resetVoiceIdx` (`recompilation/src/DD_ONLINE/prog/uGUICharacterEdit.cpp`)
 
 <!-- data-model:generated end -->
 

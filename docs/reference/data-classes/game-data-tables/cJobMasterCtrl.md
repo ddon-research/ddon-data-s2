@@ -45,7 +45,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 ## Where the code reads it
 
 - `cQuestResourceManager::getJobMasterCtrlData` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
-- `cTalkStateJobMaster::update` (`recompilation/src/DD_ONLINE/prog/cTalkStateJobMaster.cpp`)
+- `cSeedGameSvConnection::OnPacket_S2C_AREA_RANK_UP_RES` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
 - `rJobMasterCtrl::loadData` (`recompilation/src/DD_ONLINE/prog/rJobMasterCtrl.cpp`)
 - `rJobMasterCtrl::saveData` (`recompilation/src/DD_ONLINE/prog/rJobMasterCtrl.cpp`)
 - `sNpcManager::getJobMasterState` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)

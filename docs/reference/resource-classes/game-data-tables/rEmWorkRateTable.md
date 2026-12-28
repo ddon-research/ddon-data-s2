@@ -92,8 +92,10 @@ No data members.
 
 - `cEmWorkRateCtrl::changeWorkRateNo` (`recompilation/src/DD_ONLINE/prog/cEmWorkRateCtrl.cpp`)
 - `cEmWorkRateCtrl::setEmWorkRateRes` (`recompilation/src/DD_ONLINE/prog/cEmWorkRateCtrl.cpp`)
+- `cEmWorkRateCtrl::updateEmWorkRate` (`recompilation/src/DD_ONLINE/prog/cEmWorkRateCtrl.cpp`)
 - `cpStatusChange::setWorkRateTable` (`recompilation/src/DD_ONLINE/prog/cpStatusChange.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmWorkRateTable`, which the export leaves out
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

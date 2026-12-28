@@ -96,6 +96,8 @@ No data members.
 ### Readers
 
 - `cpPawnThink::addAIPawnActNoSwitchRes` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `cpPawnThink::reqActInterIDEmActNo` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `cpPawnThink::setup` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
 - `rAIPawnEmParam::loadData` (`recompilation/src/DD_ONLINE/prog/rAIPawnEmParam.cpp`)
 - `rTbl2<cAIPawnActNoSwitch>::allocData` (`recompilation/src/DD_ONLINE/prog/rAIPawnActNoSwitch.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rAIPawnActNoSwitch`, which the export leaves out

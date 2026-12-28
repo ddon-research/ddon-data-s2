@@ -199,6 +199,7 @@ A struct of 12 bytes (0xc); no base.
 - `cGUIFontFilterGradationOverlay::updateDrawMTagChar` (`recompilation/src/XFramework/cGUIFontFilter.cpp`)
 - `cGUIFontFilterShadow::updateDrawMTagChar` (`recompilation/src/XFramework/cGUIFontFilter.cpp`)
 - `cGUIFontFilterTextureBlend::updateDrawMTagChar` (`recompilation/src/XFramework/cGUIFontFilter.cpp`)
+- `cGUIInstMessage::createDrawMTagList` (`recompilation/src/XFramework/cGUIInstMessage.cpp`)
 - `cGUIInstMessage::getFont` (`recompilation/src/XFramework/cGUIInstMessage.cpp`)
 - `cGUIInstMessage::updateDrawMTagChar` (`recompilation/src/XFramework/cGUIInstMessage.cpp`)
 - `cGUIMessageAnalyzer::addTagChar` (`recompilation/src/XFramework/cGUIMessageAnalyzer.cpp`)
@@ -206,7 +207,10 @@ A struct of 12 bytes (0xc); no base.
 - `cGUIMessageAnalyzer::addTagIcon` (`recompilation/src/XFramework/cGUIMessageAnalyzer.cpp`)
 - `cGUIMessageAnalyzer::analyzeTagFont` (`recompilation/src/XFramework/cGUIMessageAnalyzer.cpp`)
 - `cGUIMessageAnalyzer::analyzeTagRubyRT` (`recompilation/src/XFramework/cGUIMessageAnalyzer.cpp`)
+- `cGUIMessageAnalyzer::compareMTAGUnicode` (`recompilation/src/XFramework/cGUIMessageAnalyzer.cpp`)
+- `cGUIMessageAnalyzer::executeAutoWrap` (`recompilation/src/XFramework/cGUIMessageAnalyzer.cpp`)
 - `cGUIMessageAnalyzer::pushTagFont` (`recompilation/src/XFramework/cGUIMessageAnalyzer.cpp`)
+- `cGUIObjMessage::createDrawMTagList` (`recompilation/src/XFramework/cGUIObject.cpp`)
 - `cGUIObjMessage::getFont` (`recompilation/src/XFramework/cGUIObject.cpp`)
 - `cGUIObjMessage::updateDrawMTagChar` (`recompilation/src/XFramework/cGUIObject.cpp`)
 - `cGUIObjText::executeMTag` (`recompilation/src/XFramework/cGUIObject.cpp`)
@@ -216,11 +220,7 @@ A struct of 12 bytes (0xc); no base.
 - `rGUI::setData` (`recompilation/src/XFramework/rGUI.cpp`)
 - `sBrowser::loadFontData` (`recompilation/src/DD_ONLINE/prog/sBrowser.cpp`)
 - `sGUI::callbackInvalidCharacter` (`recompilation/src/XFramework/sGUI.cpp`)
-- `sGUI::getFont` (`recompilation/src/XFramework/sGUI.cpp`)
-- `sGUI::setFont` (`recompilation/src/XFramework/sGUI.cpp`)
-- `sGUI::setIconFont` (`recompilation/src/XFramework/sGUI.cpp`)
-- `sGUI::setRubyFont` (`recompilation/src/XFramework/sGUI.cpp`)
-- and 4 more
+- and 8 more
 
 <!-- data-model:generated end -->
 

@@ -91,6 +91,7 @@ No data members.
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rJointOrder`, which the export leaves out
 - `uDDOActorModelPl::updateWorldMatrix` (`recompilation/src/DD_ONLINE/prog/uDDOActorModelPl.cpp`)
 - `uEnemy::calcWorldMatrix` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 - `uHuman::calcWorldMatrix` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 
 <!-- data-model:generated end -->

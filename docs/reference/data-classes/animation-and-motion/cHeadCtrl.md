@@ -39,6 +39,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 ## Where the code reads it
 
 - `cpHeadCtrl::initHeadCtrl` (`recompilation/src/DD_ONLINE/prog/cpHeadCtrl.cpp`)
+- `cpHeadCtrl::updateHeadCtrl` (`recompilation/src/DD_ONLINE/prog/cpHeadCtrl.cpp`)
 - `rHeadCtrl::loadCore` (`recompilation/src/DD_ONLINE/prog/rHeadCtrl.cpp`)
 - `rHeadCtrl::loadData` (`recompilation/src/DD_ONLINE/prog/rHeadCtrl.cpp`)
 - `rTbl2<cHeadCtrl>::allocData` (`recompilation/src/DD_ONLINE/prog/rHeadCtrl.cpp`)

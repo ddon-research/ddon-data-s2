@@ -187,7 +187,6 @@ No data members.
 ### Readers
 
 - `aBase::final` (`recompilation/src/DD_ONLINE/prog/aBase.cpp`)
-- `aGame::load` (`recompilation/src/DD_ONLINE/prog/aGame.cpp`)
 - `aInit::final` (`recompilation/src/DD_ONLINE/prog/aInit.cpp`)
 - `aInit::load` (`recompilation/src/DD_ONLINE/prog/aInit.cpp`)
 - `aLobby::final` (`recompilation/src/DD_ONLINE/prog/aLobby.cpp`)
@@ -211,7 +210,8 @@ No data members.
 - `cComponentManager::move` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
 - `cComponentManager::setComponent` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
 - `cComponentManager::setup` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
-- and 224 more
+- `cComponentManager::setupComponentPtr` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
+- and 250 more
 
 <!-- data-model:generated end -->
 

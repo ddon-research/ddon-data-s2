@@ -31,7 +31,6 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `cpCharacterEdit::findTexturePalette` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `rCharacterEditTexturePalette::loadCore` (`recompilation/src/DD_ONLINE/prog/rCharacterEditTexturePalette.cpp`)
 - `rCharacterEditTexturePalette::loadData` (`recompilation/src/DD_ONLINE/prog/rCharacterEditTexturePalette.cpp`)
 - `rTbl2<cCharacterEditTexturePalette>::allocData` (`recompilation/src/DD_ONLINE/prog/rCharacterEditTexturePalette.cpp`)

@@ -92,6 +92,7 @@ No data members.
 
 ### Readers
 
+- `cEmActAtkJump::setSpeedParam` (`recompilation/src/DD_ONLINE/prog/cEmActAttack.cpp`)
 - `cpAltitudeFallCtrl::setCharParamEnemy` (`recompilation/src/DD_ONLINE/prog/cpAltitudeFallCtrl.cpp`)
 - `cpEmParamCtrl::update` (`recompilation/src/DD_ONLINE/prog/cpEmParamCtrl.cpp`)
 - `cpFlightCtrl::setCharParamEnemyFly` (`recompilation/src/DD_ONLINE/prog/cpFlightCtrl.cpp`)
@@ -99,9 +100,12 @@ No data members.
 - `cpJob02::checkReplaceInfo` (`recompilation/src/DD_ONLINE/prog/cpJob02.cpp`)
 - `uEnemy::callbackAttackBefore` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 - `uEnemy::callbackChanceDown` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
+- `uEnemy::callbackGuard_apply` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 - `uEnemy::getCharaParamEnemyObj` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 - `uEnemy::getEnemyGuiDispRate` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 - `uEnemy::setEmParamFromResToContext` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
+- `uEnemy::setupEnemyScale` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

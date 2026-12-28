@@ -92,6 +92,7 @@ No data members.
 
 - `cpEmDmgTimer::setResource` (`recompilation/src/DD_ONLINE/prog/cpEmDmgTimer.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmDmgTimerTbl`, which the export leaves out
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

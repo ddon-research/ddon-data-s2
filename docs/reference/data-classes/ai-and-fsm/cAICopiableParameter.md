@@ -25,6 +25,7 @@ The reconstruction's own `load` ran over 1,826 files of the resource classes tha
 - `cAIFSMNodeProcess::copy` (`recompilation/src/XFramework/rAIFSM.cpp`)
 - `cFSMOrderParamCallEvent::copy` (`recompilation/src/DD_ONLINE/prog/cFSMOrderParam.cpp`)
 - `cFSMOrderParamSetEnemy::copy` (`recompilation/src/DD_ONLINE/prog/cFSMOrderParam.cpp`)
+- `sEventManager::setTagIdHaveOM` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
 
 ## Related
 

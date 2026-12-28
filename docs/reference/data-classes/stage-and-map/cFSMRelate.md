@@ -24,6 +24,7 @@ The reconstruction's own `load` ran over 13,648 files of the resource classes th
 
 ## Where the code reads it
 
+- `cScenarioArg_BootFSM::callback` (`recompilation/src/DD_ONLINE/prog/cScenarioElement.cpp`)
 - `cScenarioArg_BootFSM::operator=` (`recompilation/src/DD_ONLINE/prog/cScenarioElement.cpp`)
 
 ## Related

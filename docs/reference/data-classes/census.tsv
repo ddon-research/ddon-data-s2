@@ -147,6 +147,7 @@ cDDMaterialCtrl::cShaderDataWetOil	docs/reference/data-classes/game-data-other/c
 cDamageSaveEmLvParam	docs/reference/data-classes/game-data-tables/cDamageSaveEmLvParam.md	1	4	24	rDamageSaveEmLvParam	load	1
 cDamageSpecialAdj	docs/reference/data-classes/game-data-tables/cDamageSpecialAdj.md	1	1	16	rDamageSpecialAdj	load	1
 cDayNightColorFogParam	docs/reference/data-classes/stage-and-map/cDayNightColorFogParam.md	1	13	112	rStageCustomPartsEx	extractor	154
+cDelegate_0<void>	docs/reference/data-classes/game-data-other/cDelegate_0-void.md	1	0	24	rPlPartsInfo	extractor	2
 cDmJobAdjParam	docs/reference/data-classes/game-data-tables/cDmJobAdjParam.md	1	16	72	rDmJobAdjParam	load	1
 cDmJobPawnAdjParam	docs/reference/data-classes/game-data-tables/cDmJobPawnAdjParam.md	1	4	24	rDmJobPawnAdjParam	load	1
 cDmLvPawnAdjParam	docs/reference/data-classes/game-data-tables/cDmLvPawnAdjParam.md	1	3	24	rDmLvPawnAdjParam	load	1
@@ -154,8 +155,8 @@ cDmVecWeightParam	docs/reference/data-classes/game-data-tables/cDmVecWeightParam
 cDraw	docs/reference/data-classes/stage-and-map/cDraw.md	1	37	601648	rGrass	none	0
 cDynamicBVHCollision	docs/reference/data-classes/stage-and-map/cDynamicBVHCollision.md	1	9	112	rZone	none	0
 cDynamicBVHCollision::Node	docs/reference/data-classes/stage-and-map/cDynamicBVHCollision.Node.md	1	6	64	rZone	none	0
-cEditParam	docs/reference/data-classes/game-data-other/cEditParam.md	1	89	2128	rCharacterEdit	none	0
-cEditValue	docs/reference/data-classes/game-data-other/cEditValue.md	1	6	32	rCharacterEdit	none	0
+cEditParam	docs/reference/data-classes/game-data-other/cEditParam.md	2	89	2128	rCharacterEdit,rPlPartsInfo	extractor	2
+cEditValue	docs/reference/data-classes/game-data-other/cEditValue.md	2	6	32	rCharacterEdit,rPlPartsInfo	extractor	2
 cEfcHandle	docs/reference/data-classes/stage-and-map/cEfcHandle.md	1	12	136	rStageConnect	extractor	46
 cEffectCorrectParam	docs/reference/data-classes/effect/cEffectCorrectParam.md	1	2	48	rWeatherEffectParam	none	0
 cEmBaseInfoSv	docs/reference/data-classes/game-data-tables/cEmBaseInfoSv.md	1	2	16	rEmBaseInfoSv	load	1
@@ -358,6 +359,7 @@ cZoneLayout::cDynamicBVHMaster	docs/reference/data-classes/stage-and-map/cZoneLa
 cZoneLayout::cInGameGroupManager	docs/reference/data-classes/stage-and-map/cZoneLayout.cInGameGroupManager.md	1	6	56	rZone	none	0
 cZoneUnitCtrl	docs/reference/data-classes/stage-and-map/cZoneUnitCtrl.md	1	6	32	rStageConnect	extractor	46
 cZoneUnitCtrl::unZoneGroup	docs/reference/data-classes/stage-and-map/cZoneUnitCtrl.unZoneGroup.md	1	4	2	rStageConnect	extractor	46
+cpCharacterEdit	docs/reference/data-classes/game-data-other/cpCharacterEdit.md	1	49	1680	rPlPartsInfo	extractor	2
 cpComponent	docs/reference/data-classes/game-data-other/cpComponent.md	3	9	80	rDDOModelMontage,rEquipPartsInfo,rPlPartsInfo	extractor	2
 cpEquip	docs/reference/data-classes/game-data-other/cpEquip.md	3	21	2536	rDDOModelMontage,rEquipPartsInfo,rPlPartsInfo	extractor	2
 cpEquip::cEquipInfo	docs/reference/data-classes/game-data-other/cpEquip.cEquipInfo.md	3	17	96	rDDOModelMontage,rEquipPartsInfo,rPlPartsInfo	extractor	2
@@ -1091,4 +1093,6 @@ sSound::ReverbParameter	docs/reference/data-classes/sound/sSound.ReverbParameter
 stEffectColorParam	docs/reference/data-classes/effect/stEffectColorParam.md	1	9	36	rWeatherEffectParam	none	0
 stSkillRangeXZY	docs/reference/data-classes/ai-and-fsm/stSkillRangeXZY.md	1	4	16	rAIPawnSkillParamTbl	none	0
 uCharacterEditCameraBase::cLimit	docs/reference/data-classes/gui-and-text/uCharacterEditCameraBase.cLimit.md	1	2	16	rCharacterEditCameraParam	none	0
+uModel::Constraint	docs/reference/data-classes/ai-and-fsm/uModel.Constraint.md	1	0	8	rAISensor	extractor	373
+uModel::Joint	docs/reference/data-classes/ai-and-fsm/uModel.Joint.md	1	19	192	rAISensor	extractor	373
 z_stream_s	docs/reference/data-classes/archive-and-container/z_stream_s.md	1	14	112	rArchive	extractor	18918

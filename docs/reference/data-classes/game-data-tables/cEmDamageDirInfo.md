@@ -50,6 +50,8 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cEmActDamageBase::isAdjustDmDir` (`recompilation/src/DD_ONLINE/prog/cEnemyAction.cpp`)
+- `cEmActDamageBase::setVelocityDefault` (`recompilation/src/DD_ONLINE/prog/cEnemyAction.cpp`)
 - `cEmActDamageBase::setVelocityFromDamageVec` (`recompilation/src/DD_ONLINE/prog/cEnemyAction.cpp`)
 - `rEmDamageDirInfo::loadData` (`recompilation/src/DD_ONLINE/prog/rEmDamageDirInfo.cpp`)
 - `sObjCollision::getEmDamageDirBlowInfo` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)

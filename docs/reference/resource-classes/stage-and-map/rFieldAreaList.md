@@ -137,6 +137,7 @@ No data members.
 - `sMarker::getFieldAreaName` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
 - `sMarker::initGame` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
 - `sMarker::isLoadFieldAreaResource` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
+- `sMarker::loadResourceFieldArea` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
 
 <!-- data-model:generated end -->
 

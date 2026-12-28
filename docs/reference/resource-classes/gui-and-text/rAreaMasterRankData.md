@@ -87,6 +87,7 @@ No data members.
 
 ### Readers
 
+- `cMenuAreaMasterRankUp::moveAreaMasterRankUp` (`recompilation/src/DD_ONLINE/prog/cMenuBase.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rAreaMasterRankData`, which the export leaves out
 - `uGUIAreaMaster::createHistoryList` (`recompilation/src/DD_ONLINE/prog/uGUIAreaMaster.cpp`)
 - `uGUIAreaMaster::loadResource` (`recompilation/src/DD_ONLINE/prog/uGUIAreaMaster.cpp`)

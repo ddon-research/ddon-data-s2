@@ -29,6 +29,7 @@ The reconstruction's own `load` ran over 46 files of the resource classes that h
 
 ## Where the code reads it
 
+- `aStage::loadStageResource` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
 - `cFSMBase::stateUpdateCallAnnounce` (`recompilation/src/DD_ONLINE/prog/cFSMBase.cpp`)
 - `cQuestResourceManager::cQuestResource::loadExmineData` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
 - `cQuestResourceManager::cQuestResource::loadMessageData` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
@@ -39,8 +40,11 @@ The reconstruction's own `load` ran over 46 files of the resource classes that h
 - `cTalkStateAppraise::routineFirstTalkInit` (`recompilation/src/DD_ONLINE/prog/cTalkStateAppraise.cpp`)
 - `cTalkStateAreaMaster::routineFirstTalkInit` (`recompilation/src/DD_ONLINE/prog/cTalkStateAreaMaster.cpp`)
 - `cTalkStateBase::routineCreate` (`recompilation/src/DD_ONLINE/prog/cTalkStateBase.cpp`)
+- `cTalkStateBeautyParlor::routineSelectInit` (`recompilation/src/DD_ONLINE/prog/cTalkStateBeautyParlor.cpp`)
 - `cTalkStateClanBaseRelease::routineCreate` (`recompilation/src/DD_ONLINE/prog/cTalkStateClanBaseRelease.cpp`)
 - `cTalkStateCreateMyPawn::routineMessage` (`recompilation/src/DD_ONLINE/prog/cTalkStateCreateMyPawn.cpp`)
+- `cTalkStateCycle::routineCreate` (`recompilation/src/DD_ONLINE/prog/cTalkStateCycle.cpp`)
+- `cTalkStateCycleSelect::routineCreate` (`recompilation/src/DD_ONLINE/prog/cTalkStateCycleSelect.cpp`)
 - `cTalkStateEndQuest::routineDisableInit` (`recompilation/src/DD_ONLINE/prog/cTalkStateEndQuest.cpp`)
 - `cTalkStateGrandMission::routineDisableInit` (`recompilation/src/DD_ONLINE/prog/cTalkStateGrandMission.cpp`)
 - `cTalkStateInn::routineCreate` (`recompilation/src/DD_ONLINE/prog/cTalkStateInn.cpp`)
@@ -48,13 +52,9 @@ The reconstruction's own `load` ran over 46 files of the resource classes that h
 - `cTalkStateJobMaster::routineJobLevelOverInit` (`recompilation/src/DD_ONLINE/prog/cTalkStateJobMaster.cpp`)
 - `cTalkStateJobMaster::routineJobReleaseTalkInit` (`recompilation/src/DD_ONLINE/prog/cTalkStateJobMaster.cpp`)
 - `cTalkStateJobMaster::routineMainStartInit` (`recompilation/src/DD_ONLINE/prog/cTalkStateJobMaster.cpp`)
+- `cTalkStateJobMaster::routineReleaseTalkInit` (`recompilation/src/DD_ONLINE/prog/cTalkStateJobMaster.cpp`)
 - `cTalkStateJobMaster::routineTraningInit` (`recompilation/src/DD_ONLINE/prog/cTalkStateJobMaster.cpp`)
-- `cTalkStatePartnerPawn::requestMessageStage` (`recompilation/src/DD_ONLINE/prog/cTalkStatePartnerPawn.cpp`)
-- `cTalkStatePawn::routineCreate` (`recompilation/src/DD_ONLINE/prog/cTalkStatePawn.cpp`)
-- `cTalkStatePawnQuest::setNpcWindow` (`recompilation/src/DD_ONLINE/prog/cTalkStatePawnQuest.cpp`)
-- `cTalkStatePawnQuest::setTalkMsg` (`recompilation/src/DD_ONLINE/prog/cTalkStatePawnQuest.cpp`)
-- `cTalkStatePawnRevive::routineCreate` (`recompilation/src/DD_ONLINE/prog/cTalkStatePawnRevive.cpp`)
-- and 26 more
+- and 40 more
 
 ## Related
 

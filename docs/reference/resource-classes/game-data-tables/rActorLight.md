@@ -84,7 +84,7 @@ No data members.
 
 ### Readers
 
-No function outside these classes' own methods names them.
+- `sLightExt::stageInit` (`recompilation/src/DD_ONLINE/prog/sLightExt.cpp`)
 
 <!-- data-model:generated end -->
 

@@ -108,6 +108,7 @@ No data members.
 - `sVibration::reqVib` (`recompilation/src/XFramework/sVibration.cpp`)
 - `sVibration::setVibration` (`recompilation/src/XFramework/sVibration.cpp`)
 - `sVibrationExt::reqVibration` (`recompilation/src/DD_ONLINE/prog/sVibrationExt.cpp`)
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

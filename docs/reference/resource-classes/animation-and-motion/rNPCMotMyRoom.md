@@ -115,6 +115,7 @@ No data members.
 
 ### Readers
 
+- `sNpcManager::getNPCMotMyRoom` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - `sNpcManager::isMotionCancelMyRoom` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - `sNpcManager::isMotionFinishMyRoom` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - `sNpcManager::isTransOffMyRoom` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)

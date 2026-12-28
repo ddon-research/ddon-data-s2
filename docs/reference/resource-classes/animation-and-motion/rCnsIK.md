@@ -129,9 +129,12 @@ No data members.
 
 ### Readers
 
+- `cpIKCtrl::init` (`recompilation/src/DD_ONLINE/prog/cpIKCtrl.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rIKCtrl`, which the export leaves out
 - `uCnsDDOIK::set` (`recompilation/src/DD_ONLINE/prog/uCnsDDOIK.cpp`)
+- `uCnsDDOIK::setResource` (`recompilation/src/DD_ONLINE/prog/uCnsDDOIK.cpp`)
 - `uCnsIK::set` (`recompilation/src/XFramework/uCnsIK.cpp`)
+- `uCnsIK::setResource` (`recompilation/src/XFramework/uCnsIK.cpp`)
 
 <!-- data-model:generated end -->
 

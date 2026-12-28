@@ -33,6 +33,8 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cpRegionStatusCtrl::changeRegionStatusNo` (`recompilation/src/DD_ONLINE/prog/cpRegionStatusCtrl.cpp`)
+- `cpRegionStatusCtrl::updateRegionStatus` (`recompilation/src/DD_ONLINE/prog/cpRegionStatusCtrl.cpp`)
 - `rChildRegionStatusParamList::loadData` (`recompilation/src/DD_ONLINE/prog/rRegionStatusParam.cpp`)
 - `rTbl2<cChildRegionStatusParamList>::allocData` (`recompilation/src/DD_ONLINE/prog/rRegionStatusParam.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rChildRegionStatusParamList`, which the export leaves out

@@ -96,6 +96,7 @@ No data members.
 ### Readers
 
 - `rTbl2<cStageMap>::deleteData` (`recompilation/src/DD_ONLINE/prog/rStageMap.cpp`)
+- `sGUIExt::loadResidentResource` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rStageMap`, which the export leaves out
 
 <!-- data-model:generated end -->

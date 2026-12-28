@@ -355,12 +355,17 @@ A class of 48 bytes (0x30); no base.
 
 ### Readers
 
+- `cParticle2DGenerator::initAnim` (`recompilation/src/XFramework/cParticle2D.cpp`)
 - `cParticle2DGenerator::initParticleModelTexScroll` (`recompilation/src/XFramework/cParticle2D.cpp`)
+- `cParticle2DGenerator::moveAnim` (`recompilation/src/XFramework/cParticle2D.cpp`)
 - `cParticle2DGenerator::moveParticleModelTexScroll` (`recompilation/src/XFramework/cParticle2D.cpp`)
+- `cParticle2DGenerator::setResourceParam` (`recompilation/src/XFramework/cParticle2D.cpp`)
 - `rEffectProvider::load` (`recompilation/src/DD_ONLINE/prog/rEffectProvider.cpp`)
 - `rEffectProvider::save` (`recompilation/src/DD_ONLINE/prog/rEffectProvider.cpp`)
+- `sEffectExt::setE2dEffectEPV` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
 - `uEffect2D::getName` (`recompilation/src/XFramework/uEffect2D.cpp`)
 - `uEffect2D::getParticlePosSize` (`recompilation/src/XFramework/uEffect2D.cpp`)
+- `uEffect2D::getParticleTotalSize` (`recompilation/src/XFramework/uEffect2D.cpp`)
 - `uEffect2D::setEffect2D` (`recompilation/src/XFramework/uEffect2D.cpp`)
 - `uEffect2D::setResourceParam` (`recompilation/src/XFramework/uEffect2D.cpp`)
 

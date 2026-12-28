@@ -157,7 +157,6 @@ No data members.
 
 - `aMenu::load` (`recompilation/src/DD_ONLINE/prog/aMenu.cpp`)
 - `aStage::getSoundAttributeRequest` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
-- `cGUIObjSoundReq::play` (`recompilation/src/DD_ONLINE/prog/cGUIObjSoundReq.cpp`)
 - `cGUIObjSoundReq::setResourceId` (`recompilation/src/DD_ONLINE/prog/cGUIObjSoundReq.cpp`)
 - `cHumanActEmotionRabbitJumpJump::init` (`recompilation/src/DD_ONLINE/prog/cHumanAction.cpp`)
 - `cJob01Custom07::move` (`recompilation/src/DD_ONLINE/prog/cJob01Action.cpp`)
@@ -166,21 +165,22 @@ No data members.
 - `cJob01GuardCounter::init` (`recompilation/src/DD_ONLINE/prog/cJob01Action.cpp`)
 - `cJob01GuardCounterAir::init` (`recompilation/src/DD_ONLINE/prog/cJob01Action.cpp`)
 - `cJob02Custom03::move` (`recompilation/src/DD_ONLINE/prog/cJob02Action.cpp`)
+- `cJob02Custom06::init` (`recompilation/src/DD_ONLINE/prog/cJob02Action.cpp`)
 - `cJob05Custom08_CatchEnd::init` (`recompilation/src/DD_ONLINE/prog/cJob05Action.cpp`)
 - `cJob05Custom10Success::init` (`recompilation/src/DD_ONLINE/prog/cJob05Action.cpp`)
-- `cJob05Custom13Attack::init` (`recompilation/src/DD_ONLINE/prog/cJob05Action.cpp`)
 - `cJob06IceSpearMode::final` (`recompilation/src/DD_ONLINE/prog/cJob06Action.cpp`)
 - `cJob06MeteorFallBegin::move` (`recompilation/src/DD_ONLINE/prog/cJob06Action.cpp`)
 - `cJob06MeteorFallNextBegin::move` (`recompilation/src/DD_ONLINE/prog/cJob06Action.cpp`)
 - `cJob07Custom06MajinBreakCharge::move` (`recompilation/src/DD_ONLINE/prog/cJob07Action.cpp`)
-- `cJob07Custom06MajinBreakRelease::init` (`recompilation/src/DD_ONLINE/prog/cJob07Action.cpp`)
 - `cJob07Custom13::final` (`recompilation/src/DD_ONLINE/prog/cJob07Action.cpp`)
 - `cJob07Custom14::move` (`recompilation/src/DD_ONLINE/prog/cJob07Action.cpp`)
-- `cJob10Custom04::moveSubCharge` (`recompilation/src/DD_ONLINE/prog/cJob10Action.cpp`)
 - `cJob10Custom08::final` (`recompilation/src/DD_ONLINE/prog/cJob10Action.cpp`)
 - `cMenuApplyClan::moveApplyClan` (`recompilation/src/DD_ONLINE/prog/cMenuBaseClan.cpp`)
 - `cMenuBreakupParty::moveBreakupParty` (`recompilation/src/DD_ONLINE/prog/cMenuBase.cpp`)
-- and 203 more
+- `cMenuDialogFlow::setDialogSE` (`recompilation/src/DD_ONLINE/prog/cMenuSupport.cpp`)
+- `cMenuServerList::moveServerList` (`recompilation/src/DD_ONLINE/prog/cMenuBase.cpp`)
+- `cOcdRageShrinkAfterChance::initCommon` (`recompilation/src/DD_ONLINE/prog/cOcdBadStatusEnemy.cpp`)
+- and 219 more
 
 <!-- data-model:generated end -->
 

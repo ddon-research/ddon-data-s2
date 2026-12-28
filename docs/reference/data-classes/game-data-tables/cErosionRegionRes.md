@@ -55,6 +55,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 ## Where the code reads it
 
 - `cErosionRegion::setErosionRes` (`recompilation/src/DD_ONLINE/prog/cErosionRegion.cpp`)
+- `cpErosionEnemy::setErosionRegionRes` (`recompilation/src/DD_ONLINE/prog/cpErosionEnemy.cpp`)
 - `rErosionRegion::loadData` (`recompilation/src/DD_ONLINE/prog/rErosionRegion.cpp`)
 - `rTbl2<cErosionRegionRes>::allocData` (`recompilation/src/DD_ONLINE/prog/rErosionRegion.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rErosionRegion`, which the export leaves out

@@ -70,7 +70,7 @@ Declared in `cFurniture.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `RESULT_NONE` | 0 | 4 | `sGUIExt::isExecuteClanQuestBoard`, `sGUIExt::isExecuteDelivery`, `sGUIExt::isExecuteDeliveryItem` |
+| `RESULT_NONE` | 0 | 6 | `cServerUIClientControl::move`, `sGUIExt::isExecuteClanQuestBoard`, `sGUIExt::isExecuteDelivery` |
 | `RESULT_LIST_GET` | 1 | 0 |  |
 | `RESULT_LIST_OK` | 2 | 0 |  |
 | `RESULT_LIST_NG` | 3 | 0 |  |
@@ -95,14 +95,14 @@ Declared in `cFurnitureMenuFlow.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `STATE_ID_INVALID` | 0 | 2 | `cFurnitureMenuFlow::end`, `cFurnitureMenuFlow::isMove` |
-| `STATE_ID_MYROOM_LOAD` | 1 | 0 |  |
-| `STATE_ID_MYROOM_INPUT` | 2 | 0 |  |
-| `STATE_ID_MYROOM_POPUP_LOAD` | 3 | 1 | `cFurnitureMenuFlow::onListInputEventDecide` |
-| `STATE_ID_MYROOM_POPUP_INPUT` | 4 | 1 | `cFurnitureMenuFlow::moveStateMyRoomPopupLoad` |
-| `STATE_ID_MYROOM_POPUP_CANCEL` | 5 | 1 | `cFurnitureMenuFlow::onPopupListInputEventCancel` |
-| `STATE_ID_MYROOM_POPUP_DECIDE` | 6 | 1 | `cFurnitureMenuFlow::onPopupListInputEventDecide` |
-| `STATE_ID_MYROOM_POPUP_WAIT` | 7 | 0 |  |
+| `STATE_ID_INVALID` | 0 | 3 | `cFurnitureMenuFlow::end`, `cFurnitureMenuFlow::isMove`, `cFurnitureMenuFlow::move` |
+| `STATE_ID_MYROOM_LOAD` | 1 | 2 | `cFurnitureMenuFlow::move`, `cFurnitureMenuFlow::start` |
+| `STATE_ID_MYROOM_INPUT` | 2 | 1 | `cFurnitureMenuFlow::move` |
+| `STATE_ID_MYROOM_POPUP_LOAD` | 3 | 2 | `cFurnitureMenuFlow::move`, `cFurnitureMenuFlow::onListInputEventDecide` |
+| `STATE_ID_MYROOM_POPUP_INPUT` | 4 | 2 | `cFurnitureMenuFlow::move`, `cFurnitureMenuFlow::moveStateMyRoomPopupLoad` |
+| `STATE_ID_MYROOM_POPUP_CANCEL` | 5 | 2 | `cFurnitureMenuFlow::move`, `cFurnitureMenuFlow::onPopupListInputEventCancel` |
+| `STATE_ID_MYROOM_POPUP_DECIDE` | 6 | 2 | `cFurnitureMenuFlow::move`, `cFurnitureMenuFlow::onPopupListInputEventDecide` |
+| `STATE_ID_MYROOM_POPUP_WAIT` | 7 | 1 | `cFurnitureMenuFlow::move` |
 
 ### `uGUIMyRoomPopup::CONTROL_ID`
 
@@ -111,9 +111,9 @@ Declared in `uGUIMyRoom.h`.
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `CONTROL_ID_BASE` | 0 | 1 | `uGUIMyRoomPopup::setupControls` |
-| `CONTROL_ID_LAYOUT` | 1 | 2 | `uGUIMyRoomPopup::evDecide`, `uGUIMyRoomPopup::setupControls` |
+| `CONTROL_ID_LAYOUT` | 1 | 3 | `uGUIMyRoomPopup::evDecide`, `uGUIMyRoomPopup::setupControls`, `uGUIMyRoomPopup::updateFocus` |
 | `CONTROL_ID_LIST` | 2 | 0 |  |
-| `CONTROL_ID_BUTTON` | 3 | 2 | `uGUIMyRoomPopup::evDecide`, `uGUIMyRoomPopup::setupControls` |
+| `CONTROL_ID_BUTTON` | 3 | 3 | `uGUIMyRoomPopup::evDecide`, `uGUIMyRoomPopup::setupControls`, `uGUIMyRoomPopup::updateFocus` |
 
 ### `uGUIMyRoomPopup::LAYOUT_ID`
 
@@ -121,8 +121,8 @@ Declared in `uGUIMyRoom.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `LAYOUT_ID_LIST` | 0 | 2 | `uGUIMyRoomPopup::evDecide`, `uGUIMyRoomPopup::setupControls` |
-| `LAYOUT_ID_BUTTON` | 1 | 2 | `uGUIMyRoomPopup::evDecide`, `uGUIMyRoomPopup::setupControls` |
+| `LAYOUT_ID_LIST` | 0 | 3 | `uGUIMyRoomPopup::evDecide`, `uGUIMyRoomPopup::setupControls`, `uGUIMyRoomPopup::updateFocus` |
+| `LAYOUT_ID_BUTTON` | 1 | 3 | `uGUIMyRoomPopup::evDecide`, `uGUIMyRoomPopup::setupControls`, `uGUIMyRoomPopup::updateFocus` |
 | `LAYOUT_NUM` | 2 | 1 | `uGUIMyRoomPopup::setupControls` |
 
 ### `uGUIMyRoomPopup::CONTROL_CATEGORY`
@@ -149,12 +149,12 @@ Declared in `uGUIMyRoom.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `INPUTEVENT_DECIDE` | 66 | 0 |  |
-| `INPUTEVENT_CANCEL` | 67 | 0 |  |
+| `INPUTEVENT_DECIDE` | 66 | 3 | `uGUIMyRoom::evCtrlDecide`, `uGUIMyRoom::onMoveEvent`, `uGUIMyRoomPopup::onMoveEvent` |
+| `INPUTEVENT_CANCEL` | 67 | 2 | `uGUIMyRoom::onMoveEvent`, `uGUIMyRoomPopup::onMoveEvent` |
 | `INPUTEVENT_MOVE_LAYOUT` | 68 | 0 |  |
 | `INPUTEVENT_MOVE_BUTTON` | 69 | 0 |  |
-| `INPUTEVENT_SELECT_LIST_TOP` | 70 | 0 |  |
-| `INPUTEVENT_SELECT_LIST_BOTTOM` | 71 | 0 |  |
+| `INPUTEVENT_SELECT_LIST_TOP` | 70 | 1 | `uGUIMyRoomPopup::onMoveEvent` |
+| `INPUTEVENT_SELECT_LIST_BOTTOM` | 71 | 1 | `uGUIMyRoomPopup::onMoveEvent` |
 
 ### `uGUIMyRoomPopup::cList::cItem::MODE`
 
@@ -162,8 +162,8 @@ Declared in `uGUIMyRoom.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `MODE_CHECKBOX` | 0 | 2 | `uGUIMyRoomPopup::cList::cInfo::addMouseTouchList`, `uGUIMyRoomPopup::cList::cItem::onDecide` |
-| `MODE_PULLDOWN` | 1 | 4 | `uGUIMyRoomPopup::cList::cInfo::addMouseTouchList`, `uGUIMyRoomPopup::cList::cItem::moveEvent`, `uGUIMyRoomPopup::cList::cItem::onDecide` |
+| `MODE_CHECKBOX` | 0 | 3 | `uGUIMyRoomPopup::cList::cInfo::addMouseTouchList`, `uGUIMyRoomPopup::cList::cItem::onDecide`, `uGUIMyRoomPopup::cList::cItem::show` |
+| `MODE_PULLDOWN` | 1 | 5 | `uGUIMyRoomPopup::cList::cInfo::addMouseTouchList`, `uGUIMyRoomPopup::cList::cItem::moveEvent`, `uGUIMyRoomPopup::cList::cItem::onDecide` |
 
 ### `uGUIMyRoom::CONTROL_ID`
 
@@ -188,8 +188,8 @@ Declared in `uGUIMyRoom.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `INPUTEVENT_DECIDE` | 66 | 0 |  |
-| `INPUTEVENT_CANCEL` | 67 | 0 |  |
+| `INPUTEVENT_DECIDE` | 66 | 3 | `uGUIMyRoom::evCtrlDecide`, `uGUIMyRoom::onMoveEvent`, `uGUIMyRoomPopup::onMoveEvent` |
+| `INPUTEVENT_CANCEL` | 67 | 2 | `uGUIMyRoom::onMoveEvent`, `uGUIMyRoomPopup::onMoveEvent` |
 
 ### `cFurnitureGroup::(unnamed)`
 
@@ -197,7 +197,7 @@ Declared in `rFurnitureItem.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `DATA_VERSION` | 1 | 9 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rEmMsgTable::loadData` |
+| `DATA_VERSION` | 1 | 8 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rEmMsgTable::loadData` |
 
 ### `cFurnitureItem::(unnamed)`
 
@@ -205,7 +205,7 @@ Declared in `rFurnitureItem.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `DATA_VERSION` | 1 | 9 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rEmMsgTable::loadData` |
+| `DATA_VERSION` | 1 | 8 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rEmMsgTable::loadData` |
 
 ### `cFurnitureLayout::(unnamed)`
 
@@ -213,7 +213,7 @@ Declared in `rFurnitureItem.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `DATA_VERSION` | 1 | 9 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rEmMsgTable::loadData` |
+| `DATA_VERSION` | 1 | 8 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rEmMsgTable::loadData` |
 
 ### `cMyRoomActParam::(unnamed)`
 
@@ -230,7 +230,7 @@ Declared in `rMyRoomActParam.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `DATA_VERSION` | 14 | 9 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rEmMsgTable::loadData` |
+| `DATA_VERSION` | 14 | 8 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rEmMsgTable::loadData` |
 
 ### `rNPCEmoMyRoom::(unnamed)`
 
@@ -269,5 +269,5 @@ Declared in `rRoomWearParam.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `DATA_VERSION` | 1 | 9 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rEmMsgTable::loadData` |
+| `DATA_VERSION` | 1 | 8 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rEmMsgTable::loadData` |
 <!-- feature:my-room-enums end -->

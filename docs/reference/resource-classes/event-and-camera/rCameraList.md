@@ -117,6 +117,7 @@ No data members.
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rMotionList`, which the export leaves out
 - `uModel::setupMotionParam` (`recompilation/src/XFramework/uModelMotion.cpp`)
 - `uMotionCamera::getFrameMax` (`recompilation/src/XFramework/uMotionCamera.cpp`)
+- `uMotionCamera::move` (`recompilation/src/XFramework/uMotionCamera.cpp`)
 - `uMotionCamera::setCameraList` (`recompilation/src/XFramework/uMotionCamera.cpp`)
 
 <!-- data-model:generated end -->

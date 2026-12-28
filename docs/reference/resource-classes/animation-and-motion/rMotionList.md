@@ -99,6 +99,7 @@ No data members.
 - `cPlActWpnBow::setLowerWaitMotion` (`recompilation/src/DD_ONLINE/prog/cHumanActBow.cpp`)
 - `cStaminaCtrl::stProcParam::convertFromSequence` (`recompilation/src/DD_ONLINE/prog/cStaminaCtrl.cpp`)
 - `cpBakeJointHuman::setBakeMotion` (`recompilation/src/DD_ONLINE/prog/cpBakeJointHuman.cpp`)
+- `cpFsmItem::setItemMyRoom` (`recompilation/src/DD_ONLINE/prog/cpFsmItem.cpp`)
 - `cpJob03::callbackUpdateAfter` (`recompilation/src/DD_ONLINE/prog/cpJob03.cpp`)
 - `cpJobBase::setJobMotion` (`recompilation/src/DD_ONLINE/prog/cpJobBase.cpp`)
 - `nMotion::setupParam` (`recompilation/src/XFramework/nMotion.cpp`)
@@ -106,9 +107,11 @@ No data members.
 - `rGeometry2::cGeometryArray::move` (`recompilation/src/XFramework/rGeometry2.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCameraList`, which the export leaves out
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rMotionList`, which the export leaves out
+- `uCharacterEdit::setModel` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
 - `uCharacterSelect::moveLoadUnit` (`recompilation/src/DD_ONLINE/prog/uCharacterSelect.cpp`)
 - `uCharacterSelect::updateModel` (`recompilation/src/DD_ONLINE/prog/uCharacterSelect.cpp`)
 - `uDDOModel::getMotionInfo` (`recompilation/src/DD_ONLINE/prog/uDDOModel.cpp`)
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 - `uHuman::setCustomSkillData` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 - `uHumanEnemy::registResourceCore` (`recompilation/src/DD_ONLINE/prog/uHumanEnemy.cpp`)
 - `uMockUpModel::getMotionMaxFrame` (`recompilation/src/DD_ONLINE/prog/uMockUpModel.cpp`)
@@ -118,10 +121,7 @@ No data members.
 - `uModel::getMotionListProp` (`recompilation/src/XFramework/uModel.cpp`)
 - `uModel::setMotionList` (`recompilation/src/XFramework/uModelMotion.cpp`)
 - `uModel::setupMotionParam` (`recompilation/src/XFramework/uModelMotion.cpp`)
-- `uUIMockUp::setupFromSaveData` (`recompilation/src/DD_ONLINE/prog/uUIMockUp.cpp`)
-- `uUIMockUp::setupModelContext` (`recompilation/src/DD_ONLINE/prog/uUIMockUp.cpp`)
-- `uUIMockUp::setupMyPlayerModel` (`recompilation/src/DD_ONLINE/prog/uUIMockUp.cpp`)
-- and 1 more
+- and 4 more
 
 <!-- data-model:generated end -->
 

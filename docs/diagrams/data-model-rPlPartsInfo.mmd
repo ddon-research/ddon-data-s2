@@ -55,38 +55,50 @@ classDiagram
     class n52["cDDMaterialCtrl::cShaderDataStone"]
     class n53["cDDMaterialCtrl::cShaderDataWaterColor"]
     class n54["cDDMaterialCtrl::cShaderDataWetOil"]
-    class n55["cWeaponResTable"]
-    class n56["cpComponent"]
-    class n57["cpEquip"]
-    class n58["cpEquip::cEquipInfo"]
-    class n59["cpEquip::stItemData"]
-    class n60["cpEquip::stRequestArc"]
-    class n61["rModel::BOUNDARY_INFO"]
-    class n62["rModel::PRIMITIVE_INFO"]
-    class n63["rPlPartsInfo::HEADER"]
-    class n64["rPlPartsInfo::MyDTI"]
-    class n65["sEffectExt::cStatusAilmentsTexture"]
-    class n66["MtDTI"]
-    class n67["MtObject"]
-    class n68["rArchive"]
-    class n69["rDDOModelMontage"]
-    class n70["rDeformWeightMap"]
-    class n71["rEffectProvider"]
-    class n72["rEquipPartsInfo"]
-    class n73["rEquipPreset"]
-    class n74["rItemList"]
-    class n75["rModel"]
-    class n76["rSoundRequest"]
-    class n77["rTexture"]
-    class n78["rWeaponResTable"]
-    n0 ..> n57 : creates
-    n0 --> n63 : mpHeader
-    n0 ..> n64 : creates
-    n1 --|> n67
-    n1 --> n68 : mppArc
-    n2 --> n62 : mpPrimitiveInfo
-    n2 --|> n67
-    n2 --> n75 : mpModel
+    class n55["cDelegate_0#lt;void#gt;"]
+    class n56["cEditParam"]
+    class n57["cEditValue"]
+    class n58["cWeaponResTable"]
+    class n59["cpCharacterEdit"]
+    class n60["cpComponent"]
+    class n61["cpEquip"]
+    class n62["cpEquip::cEquipInfo"]
+    class n63["cpEquip::stItemData"]
+    class n64["cpEquip::stRequestArc"]
+    class n65["rModel::BOUNDARY_INFO"]
+    class n66["rModel::PRIMITIVE_INFO"]
+    class n67["rPlPartsInfo::HEADER"]
+    class n68["rPlPartsInfo::MyDTI"]
+    class n69["sEffectExt::cStatusAilmentsTexture"]
+    class n70["MtDTI"]
+    class n71["MtObject"]
+    class n72["rArchive"]
+    class n73["rCharacterEdit"]
+    class n74["rCharacterEditColorDef"]
+    class n75["rCharacterEditMuscle"]
+    class n76["rDDOModelMontage"]
+    class n77["rDeformWeightMap"]
+    class n78["rEffectProvider"]
+    class n79["rEquipPartsInfo"]
+    class n80["rEquipPreset"]
+    class n81["rFacialEditJointPreset"]
+    class n82["rFatAdjust"]
+    class n83["rItemList"]
+    class n84["rModel"]
+    class n85["rSoundRequest"]
+    class n86["rSoundStreamRequest"]
+    class n87["rTexture"]
+    class n88["rWeaponResTable"]
+    n0 ..> n56 : creates
+    n0 ..> n59 : creates
+    n0 ..> n61 : creates
+    n0 --> n67 : mpHeader
+    n0 ..> n68 : creates
+    n1 --|> n71
+    n1 --> n72 : mppArc
+    n2 --> n66 : mpPrimitiveInfo
+    n2 --|> n71
+    n2 --> n84 : mpModel
     n3 --> n2 : mpBakeModel
     n3 *-- n4 : mClipData, mTexBlendData
     n3 *-- n5 : mAnimAdvData, mAnimAdvDataElement
@@ -134,13 +146,13 @@ classDiagram
     n3 *-- n52 : mShaderMode_ModeStone
     n3 *-- n53 : mMaterialMode_WaterColor
     n3 *-- n54 : mShaderMode_ModeWetOil
-    n3 --|> n67
+    n3 --|> n71
     n4 --> n2 : mpBakeModel
     n4 --> n3 : mpMaterialCtrl
-    n4 --|> n67
+    n4 --|> n71
     n5 *-- n6 : mAnimData
     n5 --|> n22
-    n6 --|> n67
+    n6 --|> n71
     n7 --|> n5
     n8 --|> n10
     n9 --|> n24
@@ -185,38 +197,53 @@ classDiagram
     n48 --|> n47
     n49 --|> n22
     n49 *-- n50 : mSdlData
-    n50 --|> n67
+    n50 --|> n71
     n51 --|> n4
-    n51 --> n65 : mpTexture
+    n51 --> n69 : mpTexture
     n52 --|> n51
     n53 --|> n22
     n54 --|> n51
-    n55 --|> n67
-    n55 *-- n69 : mpMontageRes, mpMontageRes2
-    n55 *-- n70 : mpDeformWeightMapRes
-    n55 *-- n71 : mpEffRes
-    n55 *-- n75 : mpModelRes, mpModelRes2
-    n55 *-- n76 : mpSndRes
-    n56 --> n56 : mpParent, mpChildTop, mpChildBottom +3
-    n56 --|> n67
-    n57 --> n0 : mpPartsInfo
-    n57 --|> n56
-    n57 *-- n58 : mWeapon, mArmor, mHair +6
-    n57 *-- n60 : mReqestArc
-    n57 --> n72 : mpEquipPartsInfo
-    n57 --> n73 : mpEquipPresetRes
-    n57 --> n74 : mpItemList
-    n57 --> n78 : mpWeaponResTable
-    n58 --> n3 : mpDDMrlCtrl
-    n58 --> n55 : mpWepResData
-    n58 --|> n67
-    n58 --> n69 : mpMontage
-    n58 --> n75 : mpModelRes
-    n60 *-- n1 : mTicket
-    n60 *-- n59 : mNowItem, mLoadingItem, mNextItem
-    n62 --> n61 : boundary
-    n64 --|> n66
-    n65 --> n77 : mpAlbedoMap, mpNormalMap, mpSpecularMap
-    cssClass "n0,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15,n16,n17,n18,n19,n20,n21,n22,n23,n24,n25,n26,n27,n28,n29,n30,n31,n32,n33,n34,n35,n36,n37,n38,n39,n40,n41,n42,n43,n44,n45,n46,n47,n48,n49,n50,n51,n52,n53,n54,n55,n56,n57,n58,n59,n60,n61,n62,n63,n64,n65" application
-    cssClass "n66,n67" framework
-    cssClass "n68,n69,n70,n71,n72,n73,n74,n75,n76,n77,n78" data
+    n56 *-- n57 : mSokutoubu, mHitai, mMimijyouge +60
+    n56 --|> n71
+    n57 --|> n71
+    n58 --|> n71
+    n58 *-- n76 : mpMontageRes, mpMontageRes2
+    n58 *-- n77 : mpDeformWeightMapRes
+    n58 *-- n78 : mpEffRes
+    n58 *-- n84 : mpModelRes, mpModelRes2
+    n58 *-- n85 : mpSndRes
+    n59 *-- n1 : mArcTicket
+    n59 *-- n55 : callbackSetupVoice
+    n59 --|> n60
+    n59 --> n61 : mpEquip
+    n59 --> n73 : mpResource
+    n59 --> n74 : mpColorDef
+    n59 --> n75 : mpMuscleConstRes
+    n59 --> n81 : mpOrgJointPresetRes, mpFacialEditJointPreset
+    n59 --> n82 : mpJobFatAdjust, mpCustomFatAdjust, mpEventFatAdjust
+    n59 --> n85 : mpVoice
+    n59 --> n86 : mpVoiceStream
+    n59 --> n87 : mpEyebrowTex, mpMakeupTex, mpScarTex
+    n60 --> n60 : mpParent, mpChildTop, mpChildBottom +3
+    n60 --|> n71
+    n61 --> n0 : mpPartsInfo
+    n61 --|> n60
+    n61 *-- n62 : mWeapon, mArmor, mHair +6
+    n61 *-- n64 : mReqestArc
+    n61 --> n79 : mpEquipPartsInfo
+    n61 --> n80 : mpEquipPresetRes
+    n61 --> n83 : mpItemList
+    n61 --> n88 : mpWeaponResTable
+    n62 --> n3 : mpDDMrlCtrl
+    n62 --> n58 : mpWepResData
+    n62 --|> n71
+    n62 --> n76 : mpMontage
+    n62 --> n84 : mpModelRes
+    n64 *-- n1 : mTicket
+    n64 *-- n63 : mNowItem, mLoadingItem, mNextItem
+    n66 --> n65 : boundary
+    n68 --|> n70
+    n69 --> n87 : mpAlbedoMap, mpNormalMap, mpSpecularMap
+    cssClass "n0,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15,n16,n17,n18,n19,n20,n21,n22,n23,n24,n25,n26,n27,n28,n29,n30,n31,n32,n33,n34,n35,n36,n37,n38,n39,n40,n41,n42,n43,n44,n45,n46,n47,n48,n49,n50,n51,n52,n53,n54,n55,n56,n57,n58,n59,n60,n61,n62,n63,n64,n65,n66,n67,n68,n69" application
+    cssClass "n70,n71" framework
+    cssClass "n72,n73,n74,n75,n76,n77,n78,n79,n80,n81,n82,n83,n84,n85,n86,n87,n88" data

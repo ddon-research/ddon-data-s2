@@ -102,9 +102,12 @@ No data members.
 - `sEventManager::getEventID` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
 - `sEventManager::getEventParam` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
 - `sEventManager::getEventStage` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
+- `sEventManager::isSyncEventAll` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
 - `sEventManager::loadCmnResource` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
 - `sEventManager::reqPlay` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
 - `sEventManager::requestEvent` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
+- `sEventManager::requestEventJumpStage` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
+- `sEventManager::reserveEvent` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
 - `sEventManager::reserveEventExec` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
 - `sOmManager::startCutscene` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEventParam`, which the export leaves out

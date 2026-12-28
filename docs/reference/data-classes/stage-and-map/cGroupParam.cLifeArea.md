@@ -24,6 +24,7 @@ The reconstruction's own `load` ran over 2,054 files of the resource classes tha
 ## Where the code reads it
 
 - `rLayoutGroupParamList::load` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `sSetManager::isEnemyLifeAreaInside` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rLayoutGroupParamList`, which the export leaves out
 
 ## Related

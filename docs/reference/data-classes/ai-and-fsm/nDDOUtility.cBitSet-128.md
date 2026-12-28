@@ -31,6 +31,7 @@ The reconstruction's own `load` ran over 405 files of the resource classes that 
 - `convAIPawnElementGroupFlagToEnum` (`recompilation/src/DD_ONLINE/prog/nPawn.cpp`)
 - `convertAIPawnActGroupOCDToOcd` (`recompilation/src/DD_ONLINE/prog/nPawn.cpp`)
 - `convertAIPawnActGroupToOcd` (`recompilation/src/DD_ONLINE/prog/nPawn.cpp`)
+- `cpPawnThink::isPawnOrderResetAction` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
 - `cpPawnThink::isPawnOrderTargetPowerDn` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
 - `cpPawnThink::isPawnOrderTargetPowerDnOcd` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
 - `cpPawnThink::isPawnOrderTargetPowerUp` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
@@ -39,6 +40,7 @@ The reconstruction's own `load` ran over 405 files of the resource classes that 
 - `rAIPawnEmParam::loadData` (`recompilation/src/DD_ONLINE/prog/rAIPawnEmParam.cpp`)
 - `rAIPawnOrder::loadData` (`recompilation/src/DD_ONLINE/prog/rAIPawnOrder.cpp`)
 - `sCaplinkManager::isContentDisp` (`recompilation/src/DD_ONLINE/prog/sCaplinkManager.cpp`)
+- `setTargetEnemyWeakGroupFlg` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
 - `setTargetEnemyWeakGroupFlg` (`recompilation/src/DD_ONLINE/prog/nPawn.cpp`)
 
 ## Related

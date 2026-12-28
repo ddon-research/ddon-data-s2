@@ -54,9 +54,12 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cContextPlayerInfo::calcBadStatus` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
+- `cContextPlayerInfo::calcGoodStatus` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
 - `cOcdBase::setStatusParamRes` (`recompilation/src/DD_ONLINE/prog/cOcdBase.cpp`)
 - `cOcdInfo::setStatusParamRes` (`recompilation/src/DD_ONLINE/prog/cOcdInfo.cpp`)
 - `cOcdStatusParam::setParamFromRes` (`recompilation/src/DD_ONLINE/prog/cOcdBase.cpp`)
+- `cpEmParamCtrl::calcOcdEnduranceMax` (`recompilation/src/DD_ONLINE/prog/cpEmParamCtrl.cpp`)
 - `cpOcdCtrl::getOcdStatusParamResData` (`recompilation/src/DD_ONLINE/prog/cpOcdCtrl.cpp`)
 - `cpOcdCtrl::setupStatusParam` (`recompilation/src/DD_ONLINE/prog/cpOcdCtrl.cpp`)
 - `rOcdStatusParamRes::loadData` (`recompilation/src/DD_ONLINE/prog/rOcdParam.cpp`)

@@ -340,6 +340,7 @@ A struct of 24 bytes (0x18); no base.
 - `cGUIFontFilterShadow::updateDrawMTagChar` (`recompilation/src/XFramework/cGUIFontFilter.cpp`)
 - `cGUIFontFilterTextureBlend::updateDrawMTagChar` (`recompilation/src/XFramework/cGUIFontFilter.cpp`)
 - `cGUIInstAnimation::createAnimation` (`recompilation/src/XFramework/cGUIInstance.cpp`)
+- `cGUIInstAnimation::getAnimationResource` (`recompilation/src/XFramework/cGUIInstance.cpp`)
 - `cGUIInstAnimation::setAnimationId` (`recompilation/src/XFramework/cGUIInstance.cpp`)
 - `cGUIInstMessage::allocBuffer` (`recompilation/src/XFramework/cGUIInstMessage.cpp`)
 - `cGUIInstMessage::checkFontFilter` (`recompilation/src/XFramework/cGUIInstMessage.cpp`)
@@ -349,11 +350,10 @@ A struct of 24 bytes (0x18); no base.
 - `cGUIInstRoot::triggerEvent` (`recompilation/src/XFramework/cGUIInstance.cpp`)
 - `cGUIInstance::init` (`recompilation/src/XFramework/cGUIInstance.cpp`)
 - `cGUIObjChildAnimationRoot::initProperty` (`recompilation/src/XFramework/cGUIObject.cpp`)
+- `cGUIObjFreePolygonDDO::draw` (`recompilation/src/DD_ONLINE/prog/cGUIObjFreePolygonDDO.cpp`)
 - `cGUIObjMessage::allocBuffer` (`recompilation/src/XFramework/cGUIObject.cpp`)
 - `cGUIObjMessage::checkFontFilter` (`recompilation/src/XFramework/cGUIObject.cpp`)
-- `cGUIObjMessage::getFont` (`recompilation/src/XFramework/cGUIObject.cpp`)
-- `cGUIObjMessage::getMessageResource` (`recompilation/src/XFramework/cGUIObject.cpp`)
-- and 247 more
+- and 257 more
 
 <!-- data-model:generated end -->
 

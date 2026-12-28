@@ -111,6 +111,7 @@ No data members.
 
 - `cQuestResourceManager::getTutorialQuestGroup` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
 - `cQuestResourceManager::initGame` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
+- `sQuestManagerExt::isClearedTutorialQuestGroup` (`recompilation/src/DD_ONLINE/prog/sQuestManagerExt.cpp`)
 
 <!-- data-model:generated end -->
 

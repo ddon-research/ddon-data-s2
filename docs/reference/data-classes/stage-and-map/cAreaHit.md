@@ -44,6 +44,7 @@ The reconstruction's own `load` ran over 2,054 files of the resource classes tha
 - `cGroupParam::clearWork` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
 - `cGroupParam::final` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
 - `cGroupParam::getDetectedAreaHit` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `cGroupParam::initAreaHit` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
 - `cQuestTask::cQuestProcess::checkSceHitIn` (`recompilation/src/DD_ONLINE/prog/cQuestProcess.cpp`)
 - `cQuestTask::cQuestProcess::checkSceHitInWithoutMarker` (`recompilation/src/DD_ONLINE/prog/cQuestProcess.cpp`)
 - `cQuestTask::cQuestProcess::checkSceHitOut` (`recompilation/src/DD_ONLINE/prog/cQuestProcess.cpp`)
@@ -51,8 +52,11 @@ The reconstruction's own `load` ran over 2,054 files of the resource classes tha
 - `cScenario::createArea` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
 - `cScenario::setAreaShape` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
 - `cScenarioArg_AreaJump::callback` (`recompilation/src/DD_ONLINE/prog/cScenarioElement.cpp`)
+- `cScenarioArg_BootFSM::actionMain` (`recompilation/src/DD_ONLINE/prog/cScenarioElement.cpp`)
 - `sAreaHit::applyWorldOffset` (`recompilation/src/DD_ONLINE/prog/sAreaHit.cpp`)
+- `sAreaHit::areaReset` (`recompilation/src/DD_ONLINE/prog/sAreaHit.cpp`)
 - `sAreaHit::create` (`recompilation/src/DD_ONLINE/prog/sAreaHit.cpp`)
+- `sAreaHit::move` (`recompilation/src/DD_ONLINE/prog/sAreaHit.cpp`)
 - `sAreaHit::release` (`recompilation/src/DD_ONLINE/prog/sAreaHit.cpp`)
 
 ## Related

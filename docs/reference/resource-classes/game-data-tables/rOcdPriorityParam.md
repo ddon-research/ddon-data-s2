@@ -103,6 +103,10 @@ No data members.
 ### Readers
 
 - `cOcdBase::setup` (`recompilation/src/DD_ONLINE/prog/cOcdBase.cpp`)
+- `cpOcdCtrl::checkOcdInit` (`recompilation/src/DD_ONLINE/prog/cpOcdCtrl.cpp`)
+- `cpOcdCtrl::checkResetActOcd` (`recompilation/src/DD_ONLINE/prog/cpOcdCtrl.cpp`)
+- `cpOcdCtrl::getFallReaction` (`recompilation/src/DD_ONLINE/prog/cpOcdCtrl.cpp`)
+- `cpOcdCtrl::getMainReaction` (`recompilation/src/DD_ONLINE/prog/cpOcdCtrl.cpp`)
 - `sObjCondition::checkAnnihilation` (`recompilation/src/DD_ONLINE/prog/sObjCondition.cpp`)
 - `sObjCondition::createProperty` (`recompilation/src/DD_ONLINE/prog/sObjCondition.cpp`)
 - `sObjCondition::createResource` (`recompilation/src/DD_ONLINE/prog/sObjCondition.cpp`)

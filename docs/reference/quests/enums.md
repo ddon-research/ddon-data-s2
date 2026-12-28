@@ -20,15 +20,15 @@ Generated from the client's files; do not edit by hand.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `ACTIVE_QUEST_TYPE_MYSELF` | 0 | 1 | `cActiveQuestManager::isEnableRequestNum` |
+| `ACTIVE_QUEST_TYPE_MYSELF` | 0 | 3 | `cActiveQuestManager::isEnableRequestNum`, `cActiveQuestManager::setActiveQuest`, `uGUIQuestList::setActiveQuest` |
 | `ACTIVE_QUEST_TYPE_PARTY` | 1 | 1 | `cActiveQuestManager::getActiveQuestDispType` |
-| `ACTIVE_QUEST_TYPE_NUM` | 2 | 0 |  |
+| `ACTIVE_QUEST_TYPE_NUM` | 2 | 1 | `cActiveQuestManager::isActiveQuest` |
 
 ### `nQuest::CYCLE_CONTENTS_CATEGORY`
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `CYCLE_CONTENTS_CATEGORY_NONE` | 0 | 4 | `cCycleQuestManagerBase::getCategoryInfo`, `cCycleQuestManagerBase::getCycleContentsCategory`, `nQuest::getCycleContentsCategory` |
+| `CYCLE_CONTENTS_CATEGORY_NONE` | 0 | 5 | `cCycleQuestManagerBase::getCategoryInfo`, `cCycleQuestManagerBase::getCycleContentsCategory`, `nQuest::getCycleContentsCategory` |
 | `CYCLE_CONTENTS_CATEGORY_FORT_DEFENSE` | 1 | 4 | `cCycle01QuestManager::getCycleContentsCategory`, `nQuest::getCycleContentsCategory`, `sQuestManagerExt::getCycleContentsMgr` |
 | `CYCLE_CONTENTS_CATEGORY_RAID_BOSS` | 3 | 4 | `cCycle04QuestManager::getCycleContentsCategory`, `nQuest::getCycleContentsCategory`, `sQuestManagerExt::getCycleContentsMgr` |
 
@@ -41,34 +41,34 @@ Generated from the client's files; do not edit by hand.
 | `CYCLE_CONTENTS_NOTICE_TYPE_HOLDING` | 2 | 0 |  |
 | `CYCLE_CONTENTS_NOTICE_TYPE_RANKING` | 3 | 0 |  |
 | `CYCLE_CONTENTS_NOTICE_TYPE_RECEIVING` | 4 | 0 |  |
-| `CYCLE_CONTENTS_NOTICE_TYPE_THROUGHOUT` | 5 | 2 | `cCycleQuestSubCategoryManager::registTask`, `nQuest::cCycleContentsInfo::getRankingScheduleId` |
-| `CYCLE_CONTENTS_NOTICE_TYPE_CONTENTS_01` | 6 | 0 |  |
+| `CYCLE_CONTENTS_NOTICE_TYPE_THROUGHOUT` | 5 | 4 | `cCycle01QuestManager::callbackPhase`, `cCycleQuestSubCategoryManager::registSituationInfo`, `cCycleQuestSubCategoryManager::registTask` |
+| `CYCLE_CONTENTS_NOTICE_TYPE_CONTENTS_01` | 6 | 1 | `cCycleQuestSubCategoryManager::registSituationInfo` |
 | `CYCLE_CONTENTS_NOTICE_TYPE_CONTENTS_02` | 7 | 0 |  |
 | `CYCLE_CONTENTS_NOTICE_TYPE_CONTENTS_03` | 8 | 0 |  |
 | `CYCLE_CONTENTS_NOTICE_TYPE_CONTENTS_04` | 9 | 0 |  |
 | `CYCLE_CONTENTS_NOTICE_TYPE_CONTENTS_05` | 10 | 0 |  |
 | `CYCLE_CONTENTS_NOTICE_TYPE_CONTENTS_06` | 11 | 0 |  |
-| `CYCLE_CONTENTS_NOTICE_TYPE_CONTENTS_07` | 12 | 0 |  |
+| `CYCLE_CONTENTS_NOTICE_TYPE_CONTENTS_07` | 12 | 1 | `cCycleQuestSubCategoryManager::registSituationInfo` |
 
 ### `nQuest::CYCLE_CONTENTS_PERIOD`
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `CYCLE_CONTENTS_PERIOD_NONE` | 0 | 8 | `cCycleQuestManagerBase::getCycleContentsPeriodFromQuestId`, `cCycleQuestManagerBase::getCycleContentsPeriodFromScheduleId`, `cCycleQuestManagerBase::getCycleContentsPeriodFromSubCategory` |
+| `CYCLE_CONTENTS_PERIOD_NONE` | 0 | 11 | `cCycle01QuestManager::callbackPhase`, `cCycle04QuestManager::callbackPhase`, `cCycleQuestManagerBase::getCycleContentsPeriodFromQuestId` |
 | `CYCLE_CONTENTS_PERIOD_PREPARATION` | 1 | 0 |  |
-| `CYCLE_CONTENTS_PERIOD_HOLDING` | 2 | 4 | `cCycleQuestManagerBase::getCycleContentsPeriodFromQuestId`, `sQuestManagerExt::isCycleContentsHolding`, `sQuestManagerExt::isEnableEntryBoard` |
+| `CYCLE_CONTENTS_PERIOD_HOLDING` | 2 | 7 | `cCycleQuestManagerBase::getCycleContentsPeriodFromQuestId`, `cCycleQuestSubCategoryManager::getQuestId`, `cTalkStateGreeting::createTalkSelect_PrioLow` |
 | `CYCLE_CONTENTS_PERIOD_RANKING` | 3 | 0 |  |
-| `CYCLE_CONTENTS_PERIOD_RECEIVING` | 4 | 0 |  |
+| `CYCLE_CONTENTS_PERIOD_RECEIVING` | 4 | 2 | `cCycle04QuestManager::callbackPhase`, `cTalkStateGreeting::createTalkSelect_PrioLow` |
 
 ### `nQuest::CYCLE_CONTENTS_SUB_CATEGORY`
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `CYCLE_CONTENTS_SUB_CATEGORY_NONE` | 0 | 3 | `cCycleQuestManagerBase::getCategoryInfo`, `nQuest::getCycleContentsSubCategory`, `sQuestManagerExt::setReleaseContentResouce` |
-| `CYCLE_CONTENTS_SUB_CATEGORY_FORT_DEFENSE_NORMAL` | 1001 | 1 | `nQuest::getCycleContentsSubCategory` |
-| `CYCLE_CONTENTS_SUB_CATEGORY_FORT_DEFENSE_NEST` | 1002 | 1 | `nQuest::getCycleContentsSubCategory` |
-| `CYCLE_CONTENTS_SUB_CATEGORY_FORT_DEFENSE_BORD` | 1003 | 1 | `nQuest::getCycleContentsSubCategory` |
-| `CYCLE_CONTENTS_SUB_CATEGORY_FORT_DEFENSE_SHRINE` | 1004 | 1 | `nQuest::getCycleContentsSubCategory` |
+| `CYCLE_CONTENTS_SUB_CATEGORY_NONE` | 0 | 4 | `cCycleQuestManagerBase::getCategoryInfo`, `nQuest::getCycleContentsSubCategory`, `sQuestManagerExt::setCycleContentEntryNpcId` |
+| `CYCLE_CONTENTS_SUB_CATEGORY_FORT_DEFENSE_NORMAL` | 1001 | 2 | `nQuest::getCycleContentsSubCategory`, `sGame::startFortDefense` |
+| `CYCLE_CONTENTS_SUB_CATEGORY_FORT_DEFENSE_NEST` | 1002 | 2 | `nQuest::getCycleContentsSubCategory`, `sGame::startFortDefense` |
+| `CYCLE_CONTENTS_SUB_CATEGORY_FORT_DEFENSE_BORD` | 1003 | 2 | `nQuest::getCycleContentsSubCategory`, `sGame::startFortDefense` |
+| `CYCLE_CONTENTS_SUB_CATEGORY_FORT_DEFENSE_SHRINE` | 1004 | 2 | `nQuest::getCycleContentsSubCategory`, `sGame::startFortDefense` |
 | `CYCLE_CONTENTS_SUB_CATEGORY_RAID_FOREST` | 3002 | 1 | `nQuest::getCycleContentsSubCategory` |
 | `CYCLE_CONTENTS_SUB_CATEGORY_RAID_GOLD_DRAGON` | 3003 | 1 | `nQuest::getCycleContentsSubCategory` |
 | `CYCLE_CONTENTS_SUB_CATEGORY_RAID_ZULU` | 3004 | 1 | `nQuest::getCycleContentsSubCategory` |
@@ -79,7 +79,7 @@ Generated from the client's files; do not edit by hand.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `CYCLE_CONTENTS_TYPE_NONE` | 0 | 0 |  |
+| `CYCLE_CONTENTS_TYPE_NONE` | 0 | 1 | `sQuestManagerExt::isHoldingAnyCycleContents` |
 | `CYCLE_CONTENTS_TYPE_FORT_DEFENSE` | 1 | 0 |  |
 | `CYCLE_CONTENTS_TYPE_DRAGON_NEST` | 2 | 0 |  |
 | `CYCLE_CONTENTS_TYPE_RAID_FOREST` | 3 | 0 |  |
@@ -88,7 +88,7 @@ Generated from the client's files; do not edit by hand.
 | `CYCLE_CONTENTS_TYPE_BORD_TUNNEL` | 6 | 0 |  |
 | `CYCLE_CONTENTS_TYPE_RAID_ZULU_SECOND` | 7 | 0 |  |
 | `CYCLE_CONTENTS_TYPE_SHRINE` | 8 | 0 |  |
-| `CYCLE_CONTENTS_TYPE_NUM_ALL` | 9 | 0 |  |
+| `CYCLE_CONTENTS_TYPE_NUM_ALL` | 9 | 1 | `sQuestManagerExt::isHoldingAnyCycleContents` |
 
 ### `nQuest::END_CONTENTS_GROUP`
 
@@ -140,27 +140,27 @@ Generated from the client's files; do not edit by hand.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `MARKER_DISP_TYPE_LAYOUT_NPC` | 0 | 3 | `cQuestMarkerManager::addMarkerAtArchibald`, `cQuestMarkerManager::addMarkerAtNpcPos`, `cQuestMarkerManager::addMarkerAtRenten` |
-| `MARKER_DISP_TYPE_QUEST_NPC` | 1 | 2 | `cQuestMarkerManager::addMarkerAtNpcPosQuestSet`, `cQuestMarkerManager::cMarkerTask::getTargetQuestId` |
-| `MARKER_DISP_TYPE_NPC_UNIT` | 2 | 3 | `cQuestMarkerManager::addMarkerAtNpcUnit`, `cQuestMarkerManager::cMarkerData::isDispSameStage`, `cQuestMarkerManager::cMarkerTask::getTargetQuestId` |
-| `MARKER_DISP_TYPE_ENEMY_ENCOUNT_AREA` | 3 | 1 | `cQuestMarkerManager::getQuestMarkerEm` |
-| `MARKER_DISP_TYPE_SCENARIO` | 4 | 1 | `cQuestMarkerManager::addMarkerAtScenarioPos` |
-| `MARKER_DISP_TYPE_QUEST_OM` | 5 | 2 | `cQuestMarkerManager::addMarkerAtQuestOmPos`, `cQuestMarkerManager::cMarkerTask::getTargetQuestId` |
-| `MARKER_DISP_TYPE_STAGE` | 6 | 2 | `cQuestMarkerManager::addMarkerAtStage`, `cQuestMarkerManager::cMarkerData::isDispSameStage` |
-| `MARKER_DISP_TYPE_PRT` | 7 | 1 | `cQuestMarkerManager::addMarkerAtPrt` |
-| `MARKER_DISP_TYPE_WHITE_DRAGON` | 8 | 1 | `cQuestMarkerManager::addMarkerAtWhiteDragon` |
-| `MARKER_DISP_TYPE_QUEST_BOARD` | 9 | 1 | `cQuestMarkerManager::addMarkerAtQuestBoard` |
-| `MARKER_DISP_TYPE_WARP_POINT` | 10 | 1 | `cQuestMarkerManager::addMarkerAtWarpPoint` |
-| `MARKER_DISP_TYPE_ARCHIBALD` | 11 | 0 |  |
-| `MARKER_DISP_TYPE_WAREHOUSE` | 12 | 1 | `cQuestMarkerManager::addMarkerAtWarehouse` |
-| `MARKER_DISP_TYPE_ENEMY_ENCOUNT_AREA_GM_MAIN` | 13 | 1 | `cQuestMarkerManager::getQuestMarkerEm` |
-| `MARKER_DISP_TYPE_ENEMY_ENCOUNT_AREA_GM_SUB` | 14 | 1 | `cQuestMarkerManager::getQuestMarkerEm` |
-| `MARKER_DISP_TYPE_MYROOM_RIMSTONE` | 15 | 1 | `cQuestMarkerManager::addMarkerAtMyRoomRimStone` |
-| `MARKER_DISP_TYPE_MYROOM_PARTERPAWN` | 16 | 1 | `cQuestMarkerManager::addMarkerAtMyRoomPartner` |
-| `MARKER_DISP_TYPE_LAYOUT_OM` | 17 | 1 | `cQuestMarkerManager::addMarkerAtLayoutOmPos` |
-| `MARKER_DISP_TYPE_CLAN_QUEST_BOARD` | 18 | 1 | `cQuestMarkerManager::addMarkerAtClanQuestBoard` |
-| `MARKER_DISP_TYPE_PHOTO` | 19 | 0 |  |
-| `MARKER_DISP_TYPE_RENTEN` | 20 | 0 |  |
+| `MARKER_DISP_TYPE_LAYOUT_NPC` | 0 | 6 | `cQuestMarkerManager::addMarkerAtArchibald`, `cQuestMarkerManager::addMarkerAtNpcPos`, `cQuestMarkerManager::addMarkerAtRenten` |
+| `MARKER_DISP_TYPE_QUEST_NPC` | 1 | 5 | `cQuestMarkerManager::addMarkerAtNpcPosQuestSet`, `cQuestMarkerManager::cMarkerData::setupSameStage`, `cQuestMarkerManager::cMarkerTask::getTargetQuestId` |
+| `MARKER_DISP_TYPE_NPC_UNIT` | 2 | 10 | `cQuestMarkerManager::addMarkerAtNpcUnit`, `cQuestMarkerManager::addMarkerTask`, `cQuestMarkerManager::cMarkerData::isDispSameStage` |
+| `MARKER_DISP_TYPE_ENEMY_ENCOUNT_AREA` | 3 | 4 | `cQuestMarkerManager::cMarkerData::setupSameStage`, `cQuestMarkerManager::getQuestMarkerEm`, `cQuestMarkerManager::removeMarkerAtReturnAreaPos` |
+| `MARKER_DISP_TYPE_SCENARIO` | 4 | 3 | `cQuestMarkerManager::addMarkerAtScenarioPos`, `cQuestMarkerManager::cMarkerData::setupSameStage`, `cQuestTask::cQuestProcess::addMarker` |
+| `MARKER_DISP_TYPE_QUEST_OM` | 5 | 4 | `cQuestMarkerManager::addMarkerAtQuestOmPos`, `cQuestMarkerManager::cMarkerData::setupSameStage`, `cQuestMarkerManager::cMarkerTask::getTargetQuestId` |
+| `MARKER_DISP_TYPE_STAGE` | 6 | 4 | `cQuestMarkerManager::addMarkerAtStage`, `cQuestMarkerManager::cMarkerData::isDispSameStage`, `cQuestMarkerManager::cMarkerData::setupSameStage` |
+| `MARKER_DISP_TYPE_PRT` | 7 | 3 | `cQuestMarkerManager::addMarkerAtPrt`, `cQuestMarkerManager::cMarkerData::setupSameStage`, `cQuestTask::cQuestProcess::addMarker` |
+| `MARKER_DISP_TYPE_WHITE_DRAGON` | 8 | 3 | `cQuestMarkerManager::addMarkerAtWhiteDragon`, `cQuestMarkerManager::cMarkerData::setupSameStage`, `cQuestTask::cQuestProcess::addMarker` |
+| `MARKER_DISP_TYPE_QUEST_BOARD` | 9 | 3 | `cQuestMarkerManager::addMarkerAtQuestBoard`, `cQuestMarkerManager::cMarkerData::setupSameStage`, `cQuestTask::cQuestProcess::addMarker` |
+| `MARKER_DISP_TYPE_WARP_POINT` | 10 | 3 | `cQuestMarkerManager::addMarkerAtWarpPoint`, `cQuestMarkerManager::cMarkerData::setupSameStage`, `cQuestTask::cQuestProcess::addMarker` |
+| `MARKER_DISP_TYPE_ARCHIBALD` | 11 | 1 | `cQuestTask::cQuestProcess::addMarker` |
+| `MARKER_DISP_TYPE_WAREHOUSE` | 12 | 3 | `cQuestMarkerManager::addMarkerAtWarehouse`, `cQuestMarkerManager::cMarkerData::setupSameStage`, `cQuestTask::cQuestProcess::addMarker` |
+| `MARKER_DISP_TYPE_ENEMY_ENCOUNT_AREA_GM_MAIN` | 13 | 4 | `cQuestMarkerManager::cMarkerData::setupSameStage`, `cQuestMarkerManager::getQuestMarkerEm`, `cQuestMarkerManager::removeMarkerAtReturnAreaPos` |
+| `MARKER_DISP_TYPE_ENEMY_ENCOUNT_AREA_GM_SUB` | 14 | 4 | `cQuestMarkerManager::cMarkerData::setupSameStage`, `cQuestMarkerManager::getQuestMarkerEm`, `cQuestMarkerManager::removeMarkerAtReturnAreaPos` |
+| `MARKER_DISP_TYPE_MYROOM_RIMSTONE` | 15 | 3 | `cQuestMarkerManager::addMarkerAtMyRoomRimStone`, `cQuestMarkerManager::cMarkerData::setupSameStage`, `cQuestTask::cQuestProcess::addMarker` |
+| `MARKER_DISP_TYPE_MYROOM_PARTERPAWN` | 16 | 3 | `cQuestMarkerManager::addMarkerAtMyRoomPartner`, `cQuestMarkerManager::cMarkerData::setupSameStage`, `cQuestTask::cQuestProcess::addMarker` |
+| `MARKER_DISP_TYPE_LAYOUT_OM` | 17 | 3 | `cQuestMarkerManager::addMarkerAtLayoutOmPos`, `cQuestMarkerManager::cMarkerData::setupSameStage`, `cQuestTask::cQuestProcess::addMarker` |
+| `MARKER_DISP_TYPE_CLAN_QUEST_BOARD` | 18 | 3 | `cQuestMarkerManager::addMarkerAtClanQuestBoard`, `cQuestMarkerManager::cMarkerData::setupSameStage`, `cQuestTask::cQuestProcess::addMarker` |
+| `MARKER_DISP_TYPE_PHOTO` | 19 | 2 | `cQuestMarkerManager::cMarkerData::setupSameStage`, `cQuestTask::cQuestProcess::addMarker` |
+| `MARKER_DISP_TYPE_RENTEN` | 20 | 1 | `cQuestTask::cQuestProcess::addMarker` |
 | `MARKER_DISP_TYPE_NUM` | 21 | 0 |  |
 | `MARKER_DISP_TYPE_INVALID_VALUE` | 21 | 0 |  |
 
@@ -169,12 +169,12 @@ Generated from the client's files; do not edit by hand.
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `NOTICE_TYPE_TALK_END` | 0 | 0 |  |
-| `NOTICE_TYPE_RELOAD_MASTER_DATA` | 1 | 0 |  |
+| `NOTICE_TYPE_RELOAD_MASTER_DATA` | 1 | 1 | `sQuestManagerExt::notifyReloadMasterData` |
 | `NOTICE_TYPE_ADD_ITEM` | 2 | 0 |  |
-| `NOTICE_TYPE_TOUCH_OM` | 3 | 0 |  |
+| `NOTICE_TYPE_TOUCH_OM` | 3 | 1 | `sQuestManagerExt::notifySetTouchOm` |
 | `NOTICE_TYPE_RELEASE_OM` | 4 | 0 |  |
 | `NOTICE_TYPE_CLEAR_SET_QUEST` | 5 | 0 |  |
-| `NOTICE_TYPE_ENTRY_PARTY` | 6 | 0 |  |
+| `NOTICE_TYPE_ENTRY_PARTY` | 6 | 1 | `sQuestManagerExt::notifyEntryParty` |
 | `NOTICE_TYPE_LEAVE_PARTY` | 7 | 1 | `sQuestManagerExt::notifyLeaveParty` |
 | `NOTICE_TYPE_DOGMA_ORB` | 8 | 0 |  |
 | `NOTICE_TYPE_EV_BOARD_QUEST_ACCEPTED` | 9 | 0 |  |
@@ -186,7 +186,7 @@ Generated from the client's files; do not edit by hand.
 | `NOTICE_TYPE_GET_ACHIEVEMENT` | 15 | 0 |  |
 | `NOTICE_TYPE_END_TALK_SPECIAL` | 16 | 0 |  |
 | `NOTICE_TYPE_CLEAR_QUEST` | 17 | 0 |  |
-| `NOTICE_TYPE_END_TEXT_OM` | 18 | 0 |  |
+| `NOTICE_TYPE_END_TEXT_OM` | 18 | 1 | `cQuestTask::cQuestProcess::checkQuestOmEndText` |
 | `NOTICE_TYPE_SET_SKILL` | 19 | 0 |  |
 | `NOTICE_TYPE_OPEN_AREA_MASTER` | 20 | 0 |  |
 | `NOTICE_TYPE_OPEN_NEWSPAPER` | 21 | 0 |  |
@@ -251,14 +251,14 @@ Generated from the client's files; do not edit by hand.
 | --- | --- | --- | --- |
 | `QUEST_REWARD_TYPE_UNKNOWN` | 0 | 0 |  |
 | `QUEST_REWARD_TYPE_FIXED` | 1 | 0 |  |
-| `QUEST_REWARD_TYPE_SELECT` | 2 | 0 |  |
+| `QUEST_REWARD_TYPE_SELECT` | 2 | 1 | `uGUIQuestReward::addRewardInfo` |
 | `QUEST_REWARD_TYPE_UNDISCOVERY` | 3 | 0 |  |
-| `QUEST_REWARD_TYPE_RANDOM` | 4 | 0 |  |
-| `QUEST_REWARD_TYPE_REPEAT` | 5 | 0 |  |
+| `QUEST_REWARD_TYPE_RANDOM` | 4 | 1 | `uGUIQuestReward::addRewardInfo` |
+| `QUEST_REWARD_TYPE_REPEAT` | 5 | 1 | `uGUIQuestReward::addRewardInfo` |
 | `QUEST_REWARD_TYPE_SWITCH` | 6 | 0 |  |
 | `QUEST_REWARD_TYPE_BORDER` | 7 | 0 |  |
 | `QUEST_REWARD_TYPE_RANKING` | 8 | 0 |  |
-| `QUEST_REWARD_TYPE_CHARGE` | 9 | 0 |  |
+| `QUEST_REWARD_TYPE_CHARGE` | 9 | 1 | `uGUIQuestReward::addRewardInfo` |
 | `QUEST_REWARD_TYPE_REGION_BREAK` | 10 | 0 |  |
 | `QUEST_REWARD_TYPE_FIXED_FIRST` | 11 | 1 | `uGUIPopRmcQuestInfo::setScheduleId` |
 | `QUEST_REWARD_TYPE_FIXED_SECOND` | 12 | 0 |  |
@@ -271,12 +271,12 @@ Generated from the client's files; do not edit by hand.
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `QUEST_TEXT_TYPE_NAME` | 0 | 0 |  |
-| `QUEST_TEXT_TYPE_ORDER` | 1 | 0 |  |
+| `QUEST_TEXT_TYPE_ORDER` | 1 | 1 | `cQuestResourceManager::cQuestResource::getOrderMsg` |
 | `QUEST_TEXT_TYPE_PURPOSE` | 2 | 0 |  |
 | `QUEST_TEXT_TYPE_FIND_INFO` | 3 | 0 |  |
 | `QUEST_TEXT_TYPE_FIND_INFO_DETAIL` | 4 | 0 |  |
 | `QUEST_TEXT_TYPE_CONTENTS_DETAIL` | 5 | 0 |  |
-| `QUEST_TEXT_TYPE_REWARD_NAME` | 6 | 0 |  |
+| `QUEST_TEXT_TYPE_REWARD_NAME` | 6 | 1 | `cQuestResourceManager::cQuestResource::getRewardName` |
 | `QUEST_TEXT_TYPE_GM_INFO` | 7 | 0 |  |
 | `QUEST_TEXT_TYPE_SAY_PATTERN` | 8 | 0 |  |
 | `QUEST_TEXT_TYPE_NUM` | 9 | 0 |  |
@@ -285,32 +285,32 @@ Generated from the client's files; do not edit by hand.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `QUEST_TYPE_MAIN` | 0 | 18 | `cGUIUtility::getQuestFrame`, `cQuestTask::cQuestProcess::checkIsMainQuestOrder`, `cQuestTask::cQuestProcess::resultBgmRequest` |
-| `QUEST_TYPE_SET` | 1 | 19 | `cGUIUtility::getQuestFrame`, `cQuestPartyManager::requestGetLeaderQuestInfo`, `cQuestTask::getEnableOrderList` |
-| `QUEST_TYPE_LIGHT` | 2 | 25 | `cGUIUtility::getQuestFrame`, `cQuestTask::cQuestProcess::checkEmDieLight`, `cQuestTask::cQuestProcess::checkHaveItem` |
-| `QUEST_TYPE_TUTORIAL` | 3 | 9 | `cGUIUtility::getQuestFrame`, `cQuestTask::cQuestProcess::checkIsTutorialQuestOrder`, `cQuestTask::cQuestProcess::checkTutorialTalkNpc` |
-| `QUEST_TYPE_TIME_LIMITED` | 4 | 3 | `cGUIUtility::getQuestFrame`, `sQuestManagerExt::getQuestOrderNowNum`, `uGUIContentsBoard::updateInit` |
-| `QUEST_TYPE_NUM` | 5 | 1 | `cQuestTask::cQuestProcess::checkTutorialTalkNpc` |
-| `QUEST_TYPE_WORLD_SETTING` | 5 | 11 | `cQuestTask::cQuestProcess::checkWorldManageQuestFlagOff`, `cQuestTask::cQuestProcess::checkWorldManageQuestFlagOn`, `cQuestTask::cQuestProcess::resultWorldManageLayoutFlagOff` |
-| `QUEST_TYPE_CYCLE_01` | 6 | 27 | `aStage::moveMain`, `cGUIUtility::getQuestFrame`, `cQuestTask::cQuestProcess::checkIsEndCycle` |
-| `QUEST_TYPE_CYCLE_04` | 7 | 28 | `aStage::moveMain`, `cGUIUtility::getQuestFrame`, `cQuestTask::cQuestProcess::checkIsEndCycle` |
-| `QUEST_TYPE_END_CONTENTS` | 8 | 34 | `aStage::moveMain`, `cGUIUtility::getQuestFrame`, `cMenuContentsExecutor::settingScheduleQuestID` |
+| `QUEST_TYPE_MAIN` | 0 | 40 | `cGUIUtility::getQuestFrame`, `cQuestPartyManager::callbackLeaveParty`, `cQuestResourceManager::cQuestResource::getPriority` |
+| `QUEST_TYPE_SET` | 1 | 31 | `cGUIUtility::getQuestFrame`, `cQuestPartyManager::callbackLeaveParty`, `cQuestPartyManager::requestGetLeaderQuestInfo` |
+| `QUEST_TYPE_LIGHT` | 2 | 37 | `cGUIUtility::getQuestFrame`, `cQuestTask::cQuestProcess::checkEmDieLight`, `cQuestTask::cQuestProcess::checkHaveItem` |
+| `QUEST_TYPE_TUTORIAL` | 3 | 13 | `cGUIUtility::getQuestFrame`, `cQuestTask::cQuestProcess::checkIsTutorialQuestOrder`, `cQuestTask::cQuestProcess::checkTutorialTalkNpc` |
+| `QUEST_TYPE_TIME_LIMITED` | 4 | 7 | `cGUIUtility::getQuestFrame`, `cTalkStateGreeting::createTalkSelect_PrioNormal`, `cTalkStateQuestSelect::routineCreate` |
+| `QUEST_TYPE_NUM` | 5 | 2 | `cQuestTask::cQuestProcess::checkTutorialTalkNpc`, `sQuestManagerExt::dispHelperSystemLog` |
+| `QUEST_TYPE_WORLD_SETTING` | 5 | 15 | `cQuestMarkerManager::addDispMarkerList`, `cQuestResourceManager::cQuestResource::getPriority`, `cQuestTask::cQuestProcess::checkWorldManageQuestFlagOff` |
+| `QUEST_TYPE_CYCLE_01` | 6 | 35 | `aStage::moveMain`, `cGUIUtility::getQuestFrame`, `cQuestTask::cQuestProcess::checkIsEndCycle` |
+| `QUEST_TYPE_CYCLE_04` | 7 | 36 | `aStage::moveMain`, `cGUIUtility::getQuestFrame`, `cQuestTask::cQuestProcess::checkIsEndCycle` |
+| `QUEST_TYPE_END_CONTENTS` | 8 | 42 | `aStage::moveMain`, `cGUIUtility::getQuestFrame`, `cMenuContentsExecutor::settingScheduleQuestID` |
 | `QUEST_TYPE_CCYCLE_SUB_CATEGORY` | 9 | 0 |  |
-| `QUEST_TYPE_PAWN` | 10 | 16 | `cGUIUtility::getQuestFrame`, `cQuestTask::cQuestProcess::checkEmDieLight`, `cQuestTask::cQuestProcess::checkHaveItem` |
+| `QUEST_TYPE_PAWN` | 10 | 25 | `cGUIUtility::getQuestFrame`, `cQuestTask::cQuestProcess::checkEmDieLight`, `cQuestTask::cQuestProcess::checkHaveItem` |
 | `QUEST_TYPE_DEBUG_TOOL` | 11 | 0 |  |
-| `QUEST_TYPE_MANAGER_NUM` | 12 | 12 | `cQuestTask::cQuestTask`, `cQuestTaskParam::cQuestTaskParam`, `nQuest::isDispActiveQuest` |
+| `QUEST_TYPE_MANAGER_NUM` | 12 | 14 | `cQuestDeliverManager::callbackDecideDeliveryItem`, `cQuestPartyManager::callbackLeaveParty`, `cQuestTask::cQuestTask` |
 
 ### `nQuest::QUEST_UI_DISP_TYPE`
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `QUEST_UI_DISP_TYPE_MAIN` | 0 | 2 | `nQuest::getQuestLogDispType`, `uGUIQuestInfo::setIndexData` |
-| `QUEST_UI_DISP_TYPE_SET` | 1 | 1 | `nQuest::getQuestLogDispType` |
-| `QUEST_UI_DISP_TYPE_LIGHT` | 2 | 1 | `nQuest::getQuestLogDispType` |
-| `QUEST_UI_DISP_TYPE_TUTORIAL` | 3 | 1 | `nQuest::getQuestLogDispType` |
-| `QUEST_UI_DISP_TYPE_PAWN` | 4 | 1 | `nQuest::getQuestLogDispType` |
-| `QUEST_UI_DISP_TYPE_NUM` | 5 | 0 |  |
-| `QUEST_UI_DISP_TYPE_INVALID` | 5 | 1 | `nQuest::getQuestLogDispType` |
+| `QUEST_UI_DISP_TYPE_MAIN` | 0 | 5 | `nQuest::getQuestLogDispType`, `uGUIQuestActive::getActiveQuestInfos`, `uGUIQuestInfo::setIndexData` |
+| `QUEST_UI_DISP_TYPE_SET` | 1 | 4 | `nQuest::getQuestLogDispType`, `uGUIQuestActive::getActiveQuestInfos`, `uGUIQuestList::createMyList` |
+| `QUEST_UI_DISP_TYPE_LIGHT` | 2 | 3 | `nQuest::getQuestLogDispType`, `uGUIQuestActive::getActiveQuestInfos`, `uGUIQuestList::createMyList` |
+| `QUEST_UI_DISP_TYPE_TUTORIAL` | 3 | 3 | `nQuest::getQuestLogDispType`, `uGUIQuestList::createMyList`, `uGUIQuestList::initInfo` |
+| `QUEST_UI_DISP_TYPE_PAWN` | 4 | 3 | `nQuest::getQuestLogDispType`, `uGUIQuestList::createMyList`, `uGUIQuestList::initInfo` |
+| `QUEST_UI_DISP_TYPE_NUM` | 5 | 2 | `sQuestManagerExt::isUpdateIndexListForOrder`, `uGUIQuestList::initInfo` |
+| `QUEST_UI_DISP_TYPE_INVALID` | 5 | 3 | `cActiveQuestManager::setActiveQuest`, `nQuest::getQuestLogDispType`, `uGUIQuestList::createMyList` |
 
 ### `nQuest::REPEAT_BONUS_TYPE`
 
@@ -328,16 +328,16 @@ Generated from the client's files; do not edit by hand.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `RET_DIS_ORDER_CONDITION_TYPE_NONE` | 0 | 14 | `cQuestTask::cQuestProcess::checkIsEnemyFoundForOrder`, `cQuestTask::cQuestProcess::checkWaitOrder`, `cQuestTask::callbackStartWaitOrder` |
+| `RET_DIS_ORDER_CONDITION_TYPE_NONE` | 0 | 16 | `cQuestTask::cQuestProcess::checkIsEnemyFoundForOrder`, `cQuestTask::cQuestProcess::checkWaitOrder`, `cQuestTask::callbackStartWaitOrder` |
 | `RET_DIS_ORDER_CONDITION_TYPE_QUEST_ORDER_MAX` | 1 | 0 |  |
 | `RET_DIS_ORDER_CONDITION_TYPE_MAX_LEVEL` | 2 | 1 | `nQuest::getEnableOrderList` |
 | `RET_DIS_ORDER_CONDITION_TYPE_JOB_LEVEL` | 4 | 1 | `nQuest::getEnableOrderList` |
-| `RET_DIS_ORDER_CONDITION_TYPE_SOLO` | 8 | 1 | `nQuest::getEnableOrderList` |
+| `RET_DIS_ORDER_CONDITION_TYPE_SOLO` | 8 | 2 | `nQuest::getEnableOrderList`, `sQuestManagerExt::callbackQuestProgressWorkSave` |
 | `RET_DIS_ORDER_CONDITION_TYPE_MAIN_QUEST_CLEAR` | 16 | 0 |  |
 | `RET_DIS_ORDER_CONDITION_TYPE_TUTORIAL_QUEST_CLEAR` | 32 | 0 |  |
 | `RET_DIS_ORDER_CONDITION_TYPE_END_QUEST_CLEAR` | 64 | 0 |  |
 | `RET_DIS_ORDER_CONDITION_TYPE_AREAMASTER_RANK` | 128 | 0 |  |
-| `RET_DIS_ORDER_CONDITION_TYPE_SOLO_WITH_PAWN` | 256 | 1 | `nQuest::getEnableOrderList` |
+| `RET_DIS_ORDER_CONDITION_TYPE_SOLO_WITH_PAWN` | 256 | 2 | `nQuest::getEnableOrderList`, `sQuestManagerExt::callbackQuestProgressWorkSave` |
 | `RET_DIS_ORDER_CONDITION_TYPE_TUTOR_QUEST_GROUP_01` | 512 | 0 |  |
 | `RET_DIS_ORDER_CONDITION_TYPE_TUTOR_QUEST_GROUP_02` | 1024 | 0 |  |
 | `RET_DIS_ORDER_CONDITION_TYPE_OUT_LEADER` | 2048 | 0 |  |

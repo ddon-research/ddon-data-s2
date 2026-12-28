@@ -35,6 +35,8 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `rStageMap::getPartsConnectPos` (`recompilation/src/DD_ONLINE/prog/rStageMap.cpp`)
+- `rStageMap::getPartsFileName` (`recompilation/src/DD_ONLINE/prog/rStageMap.cpp`)
 - `rStageMap::getPartsNum` (`recompilation/src/DD_ONLINE/prog/rStageMap.cpp`)
 - `rStageMap::getPartsOffsetY` (`recompilation/src/DD_ONLINE/prog/rStageMap.cpp`)
 - `rStageMap::getPartsSizeZLength` (`recompilation/src/DD_ONLINE/prog/rStageMap.cpp`)

@@ -86,8 +86,10 @@ No data members.
 
 ### Readers
 
+- `sControlManager::createNpcModel` (`recompilation/src/DD_ONLINE/prog/sControlManager.cpp`)
 - `uDDOActorModelPl::getNpcEquipRes` (`recompilation/src/DD_ONLINE/prog/uDDOActorModelPl.cpp`)
 - `uDDOActorModelPl::setNpcEquipRes` (`recompilation/src/DD_ONLINE/prog/uDDOActorModelPl.cpp`)
+- `uDDOActorModelPl::setup` (`recompilation/src/DD_ONLINE/prog/uDDOActorModelPl.cpp`)
 
 <!-- data-model:generated end -->
 

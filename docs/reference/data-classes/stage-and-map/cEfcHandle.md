@@ -49,11 +49,13 @@ The reconstruction's own `load` ran over 46 files of the resource classes that h
 ## Where the code reads it
 
 - `cFSMOrder::stateUpdateSetEffect` (`recompilation/src/DD_ONLINE/prog/cFSMOrder.cpp`)
+- `cFSMUnit::stateUpdateSetEffect` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
 - `cOcdBase::callOcdEffectFinal` (`recompilation/src/DD_ONLINE/prog/cOcdBase.cpp`)
 - `cPlActWpnBow::setEffect` (`recompilation/src/DD_ONLINE/prog/cHumanActBow.cpp`)
 - `cWSCEpv::updateCmd` (`recompilation/src/DD_ONLINE/prog/rWeatherScript.cpp`)
+- `cWeatherScript::updateScriptCore` (`recompilation/src/DD_ONLINE/prog/cWeatherScript.cpp`)
 - `cpChantCommand::setBeginCommandEffectPos` (`recompilation/src/DD_ONLINE/prog/cpChantCommand.cpp`)
-- `cpEfcFootSmoke::callbackSequenceTrigger` (`recompilation/src/DD_ONLINE/prog/cpEfcFootSmoke.cpp`)
+- `cpCorePointCtrl::getActiveCorePointPos` (`recompilation/src/DD_ONLINE/prog/cpCorePointCtrl.cpp`)
 - `cpEffectStatusManager::getEfcHandle` (`recompilation/src/DD_ONLINE/prog/cpEffectStatusManager.cpp`)
 - `cpEffectStatusManager::setSynchronizeEffect` (`recompilation/src/DD_ONLINE/prog/cpEffectStatusManager.cpp`)
 - `cpHugeble::setHugebleDeathEff` (`recompilation/src/DD_ONLINE/prog/cpHugeble.cpp`)
@@ -71,9 +73,7 @@ The reconstruction's own `load` ran over 46 files of the resource classes that h
 - `sEffectExt::epvSetTimer` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
 - `sEffectExt::epvSetTransparency` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
 - `sEffectExt::epvSetTransparencyAll` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
-- `sEffectExt::getCameraEffect` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
-- `sEffectExt::getEffect` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
-- and 41 more
+- and 43 more
 
 ## Related
 

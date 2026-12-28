@@ -37,9 +37,15 @@ The reconstruction's own `load` ran over 438 files of the resource classes that 
 ## Where the code reads it
 
 - `cAIAStar::createJobList` (`recompilation/src/XFramework/cAI.cpp`)
+- `cAIFieldPathTrace::createJobList` (`recompilation/src/XFramework/cAIPathTrace.cpp`)
+- `cAINavMultiPathTrace::createJobList` (`recompilation/src/XFramework/cAIPathTrace.cpp`)
 - `cAINavPathTrace::createJobList` (`recompilation/src/XFramework/cAIPathTrace.cpp`)
+- `cAITask::moveTask` (`recompilation/src/XFramework/cAITask.cpp`)
 - `cAITaskJobPrimList::add` (`recompilation/src/XFramework/cAITask.cpp`)
 - `cAITaskJobPrimList::destroyList` (`recompilation/src/XFramework/cAITask.cpp`)
+- `cAITaskJobPrimList::searchByType` (`recompilation/src/XFramework/cAITask.cpp`)
+- `cAIWayGraphTrace::createJobList` (`recompilation/src/XFramework/cAIPathTrace.cpp`)
+- `cAIWayPathTrace::createJobList` (`recompilation/src/XFramework/cAIPathTrace.cpp`)
 
 ## Related
 

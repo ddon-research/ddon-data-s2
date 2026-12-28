@@ -8,6 +8,7 @@
 | Base chain | `cpEquip : cpComponent : MtObject` |
 | Size | 2536 bytes (0x9e8), a class |
 | Header | `recompilation/src/DD_ONLINE/prog/cpEquip.h` |
+| Held by | `cpCharacterEdit::mpEquip` |
 | Reached from | [`rDDOModelMontage`](../../resource-classes/model-and-mesh/rDDOModelMontage.md), [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md) |
 
 ## Fields
@@ -52,10 +53,14 @@ The reconstruction's own `load` ran over 2,041 files of the resource classes tha
 
 ## Where the code reads it
 
+- `cOcdEnchant::callEnchantEffect` (`recompilation/src/DD_ONLINE/prog/cOcdEnchant.cpp`)
 - `cOcdLanthanumHuman::move` (`recompilation/src/DD_ONLINE/prog/cOcdGoodStatusHuman.cpp`)
+- `cpBakeJointHuman::initBake` (`recompilation/src/DD_ONLINE/prog/cpBakeJointHuman.cpp`)
 - `cpBakeJointHuman::setRenewalEnvelope` (`recompilation/src/DD_ONLINE/prog/cpBakeJointHuman.cpp`)
 - `cpDDMrlMgr::getTargetModelArray` (`recompilation/src/DD_ONLINE/prog/cpDDMrlMgr.cpp`)
+- `cpEfcWeaponAfterimage::callbackSequenceRelease` (`recompilation/src/DD_ONLINE/prog/cpEfcWeaponAfterimage.cpp`)
 - `cpEfcWeaponAfterimage::callbackSequenceTrigger` (`recompilation/src/DD_ONLINE/prog/cpEfcWeaponAfterimage.cpp`)
+- `cpResetCtrl::move` (`recompilation/src/DD_ONLINE/prog/cpResetCtrl.cpp`)
 - `rDDOModelMontage::applyCoreParts` (`recompilation/src/DD_ONLINE/prog/rDDOModelMontage.cpp`)
 - `rEquipPartsInfo::setEquipPartsDispFlag` (`recompilation/src/DD_ONLINE/prog/rEquipPartsInfo.cpp`)
 - `rPlPartsInfo::setParts` (`recompilation/src/DD_ONLINE/prog/rPlPartsInfo.cpp`)
@@ -65,6 +70,8 @@ The reconstruction's own `load` ran over 2,041 files of the resource classes tha
 - `uDDOActorModelPl::setWeaponDisp` (`recompilation/src/DD_ONLINE/prog/uDDOActorModelPl.cpp`)
 - `uDDOActorModelPl::uDDOActorModelPl` (`recompilation/src/DD_ONLINE/prog/uDDOActorModelPl.cpp`)
 - `uDDOModel::setupComponentPtr` (`recompilation/src/DD_ONLINE/prog/uDDOModel.cpp`)
+- `uHuman::createComponent` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
+- `uMockUpModel::createComponent` (`recompilation/src/DD_ONLINE/prog/uMockUpModel.cpp`)
 - `uMockUpModel::setupComponentPtr` (`recompilation/src/DD_ONLINE/prog/uMockUpModel.cpp`)
 
 ## Related

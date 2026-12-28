@@ -197,7 +197,6 @@ A struct of 16 bytes (0x10); no base.
 ### Readers
 
 - `cOmControl::eraseSbc` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
-- `cOmControl::hasSBC` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
 - `cOmTreeControl::eraseSbc` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
 - `cOmTreeControl::initSbc` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
 - `cpOmWall::move` (`recompilation/src/DD_ONLINE/prog/cpOmComponent.cpp`)
@@ -207,6 +206,8 @@ A struct of 16 bytes (0x10); no base.
 - `rCollisionHeightField::getGridInCellGroupIndex` (`recompilation/src/XFramework/rCollisionHeightField.cpp`)
 - `rCollisionHeightField::getGridMaterial` (`recompilation/src/XFramework/rCollisionHeightField.cpp`)
 - `rCollisionHeightField::load` (`recompilation/src/XFramework/rCollisionHeightField.cpp`)
+- `rCollisionObj::loadCore` (`recompilation/src/XFramework/rCollisionObj.cpp`)
+- `rCollisionObj::saveCore` (`recompilation/src/XFramework/rCollisionObj.cpp`)
 - `rDynamicSbc::load` (`recompilation/src/XFramework/rDynamicSbc.cpp`)
 - `rStageInfo::setEffSbc` (`recompilation/src/DD_ONLINE/prog/rStageInfo.cpp`)
 - `rStageInfo::setScrSbc` (`recompilation/src/DD_ONLINE/prog/rStageInfo.cpp`)
@@ -216,12 +217,11 @@ A struct of 16 bytes (0x10); no base.
 - `rZone::cMemoryHeader::importMemoryInfo` (`recompilation/src/XFramework/rZone.cpp`)
 - `rZone::clear` (`recompilation/src/XFramework/rZone.cpp`)
 - `rZone::divideMemory` (`recompilation/src/XFramework/rZone.cpp`)
+- `sCollision::Sbc::Parts::getPartsWorldAABB` (`recompilation/src/XFramework/sCollisionSbc.cpp`)
 - `sCollision::Sbc::releaseAllDynamicData` (`recompilation/src/XFramework/sCollisionSbc.cpp`)
 - `sCollision::Sbc::setResource` (`recompilation/src/XFramework/sCollisionSbc.cpp`)
 - `sCollision::Sbc::~Sbc` (`recompilation/src/XFramework/sCollisionSbc.cpp`)
-- `sCollision::SbcInfo::getDynamicSbcUserAttribute` (`recompilation/src/XFramework/sCollisionSbcInfo.cpp`)
-- `sCollision::SbcInfo::getTriangleW` (`recompilation/src/XFramework/sCollisionFuncGetAreaPolygons.cpp`)
-- and 45 more
+- and 55 more
 
 <!-- data-model:generated end -->
 

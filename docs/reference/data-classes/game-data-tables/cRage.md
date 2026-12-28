@@ -51,6 +51,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cpEnemyThink::setResourceRage` (`recompilation/src/DD_ONLINE/prog/cpEnemyThink.cpp`)
 - `rRageTable::loadData` (`recompilation/src/DD_ONLINE/prog/cpEnemyThink.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rRageTable`, which the export leaves out
 

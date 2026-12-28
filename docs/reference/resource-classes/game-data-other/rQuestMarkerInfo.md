@@ -112,7 +112,11 @@ No data members.
 
 - `cQuestMarkerManager::cMarkerData::setupMarkerAtEnemyEncountArea` (`recompilation/src/DD_ONLINE/prog/cQuestMarkerManager.cpp`)
 - `cQuestMarkerManager::cMarkerData::setupMarkerAtLayoutNpc` (`recompilation/src/DD_ONLINE/prog/cQuestMarkerManager.cpp`)
+- `cQuestMarkerManager::cMarkerData::setupMarkerAtLayoutOm` (`recompilation/src/DD_ONLINE/prog/cQuestMarkerManager.cpp`)
+- `cQuestMarkerManager::cMarkerData::setupMarkerAtScenario` (`recompilation/src/DD_ONLINE/prog/cQuestMarkerManager.cpp`)
+- `cQuestMarkerManager::cQuestSetMarkerInfoStage::move` (`recompilation/src/DD_ONLINE/prog/cQuestMarkerManager.cpp`)
 - `sMarker::getStageMarkerInfo` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
+- `sMarker::loadResourceStage` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
 
 <!-- data-model:generated end -->
 

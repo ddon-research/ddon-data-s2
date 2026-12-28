@@ -32,6 +32,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cpMotionFilter::update` (`recompilation/src/DD_ONLINE/prog/cpMotionFilter.cpp`)
 - `rMotionFilter::loadData` (`recompilation/src/DD_ONLINE/prog/rMotionFilter.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rMotionFilter`, which the export leaves out
 

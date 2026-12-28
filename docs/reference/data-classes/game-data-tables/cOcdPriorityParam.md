@@ -44,6 +44,10 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 ## Where the code reads it
 
 - `cOcdBase::setup` (`recompilation/src/DD_ONLINE/prog/cOcdBase.cpp`)
+- `cpOcdCtrl::checkOcdInit` (`recompilation/src/DD_ONLINE/prog/cpOcdCtrl.cpp`)
+- `cpOcdCtrl::checkResetActOcd` (`recompilation/src/DD_ONLINE/prog/cpOcdCtrl.cpp`)
+- `cpOcdCtrl::getFallReaction` (`recompilation/src/DD_ONLINE/prog/cpOcdCtrl.cpp`)
+- `cpOcdCtrl::getMainReaction` (`recompilation/src/DD_ONLINE/prog/cpOcdCtrl.cpp`)
 - `rOcdPriorityParam::loadData` (`recompilation/src/DD_ONLINE/prog/rOcdPriority.cpp`)
 - `sObjCondition::checkAnnihilation` (`recompilation/src/DD_ONLINE/prog/sObjCondition.cpp`)
 - `sObjCondition::createProperty` (`recompilation/src/DD_ONLINE/prog/sObjCondition.cpp`)

@@ -24,6 +24,7 @@ The reconstruction's own `load` ran over 3,141 files of the resource classes tha
 
 ## Where the code reads it
 
+- `cZoneLayout::repairValueFromResource` (`recompilation/src/XFramework/cZoneLayout.cpp`)
 - `nZone::cLayoutElement::copyFromSystem` (`recompilation/src/XFramework/nZone.cpp`)
 
 ## Related

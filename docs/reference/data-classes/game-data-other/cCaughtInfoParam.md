@@ -32,7 +32,10 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `cpCatchCtrl::isCatch` (`recompilation/src/DD_ONLINE/prog/cpCatchCtrl.cpp`)
+- `cpCatchCtrl::setCaught` (`recompilation/src/DD_ONLINE/prog/cpCatchCtrl.cpp`)
+- `cpCatchCtrl::setClutched` (`recompilation/src/DD_ONLINE/prog/cpCatchCtrl.cpp`)
+- `cpCatchCtrl::setConstrain` (`recompilation/src/DD_ONLINE/prog/cpCatchCtrl.cpp`)
+- `cpCatchCtrl::setEscape` (`recompilation/src/DD_ONLINE/prog/cpCatchCtrl.cpp`)
 - `rCaughtInfoParam::loadData` (`recompilation/src/DD_ONLINE/prog/rCaughtInfoParam.cpp`)
 - `rTbl2<cCaughtInfoParam>::allocData` (`recompilation/src/DD_ONLINE/prog/rCaughtInfoParam.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCaughtInfoParam`, which the export leaves out

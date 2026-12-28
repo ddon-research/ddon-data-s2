@@ -123,6 +123,7 @@ No data members.
 
 ### Readers
 
+- `sNpcManager::createResource` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - `sNpcManager::getHeadCtrl` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - `sNpcManager::getMotionListNum` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - `sNpcManager::getNPCMotion` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)

@@ -181,21 +181,27 @@ A struct of 48 bytes (0x30); no base.
 
 ### Readers
 
-- `aStage::loadResStageWeather` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
+- `aTitle::init` (`recompilation/src/DD_ONLINE/prog/aTitle.cpp`)
 - `cOpeningMovie::initMovie` (`recompilation/src/DD_ONLINE/prog/cOpeningMovie.cpp`)
 - `rStageInfo::setFltScheduler` (`recompilation/src/DD_ONLINE/prog/rStageInfo.cpp`)
 - `rStageInfo::setScrScheduler` (`recompilation/src/DD_ONLINE/prog/rStageInfo.cpp`)
 - `rWeatherStageInfo::load` (`recompilation/src/DD_ONLINE/prog/rWeatherInfo.cpp`)
+- `sEventManager::loadResource` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
+- `sEventManager::loadResourceFSM` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
+- `sGUIExt::cMap::getMapFilePath` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rScheduler`, which the export leaves out
 - `uFade::createScheduler` (`recompilation/src/DD_ONLINE/prog/uFade.cpp`)
 - `uGUIGaugeEnemyBoss::loadResource` (`recompilation/src/DD_ONLINE/prog/uGUIGaugeEnemyBoss.cpp`)
 - `uScheduler::getMarker` (`recompilation/src/XFramework/uScheduler.cpp`)
 - `uScheduler::getMarkerFrame` (`recompilation/src/XFramework/uScheduler.cpp`)
 - `uScheduler::getUnitIndex` (`recompilation/src/XFramework/uScheduler.cpp`)
+- `uScheduler::mapping` (`recompilation/src/XFramework/uScheduler.cpp`)
 - `uScheduler::setData` (`recompilation/src/XFramework/uScheduler.cpp`)
 - `uScheduler::setMarker` (`recompilation/src/XFramework/uScheduler.cpp`)
 - `uScheduler::setMarkerFrame` (`recompilation/src/XFramework/uScheduler.cpp`)
 - `uStageJointMdl::loadResource` (`recompilation/src/DD_ONLINE/prog/uStageJoint.cpp`)
+- `uStagePartsCtrl::uStageCustomCtrlSetup` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
+- `uStagePartsMdl::loadResource` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
 
 <!-- data-model:generated end -->
 

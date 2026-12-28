@@ -185,7 +185,7 @@ No data members.
 - `uSoundSubMixer::CurrentSubMixer::CurrentFader::getSustainTime` (`recompilation/src/DD_ONLINE/prog/uSoundSubMixer.cpp`)
 - `uSoundSubMixer::CurrentSubMixer::CurrentFader::getTransitionTime` (`recompilation/src/DD_ONLINE/prog/uSoundSubMixer.cpp`)
 - `uSoundSubMixer::CurrentSubMixer::CurrentFader::getVol` (`recompilation/src/DD_ONLINE/prog/uSoundSubMixer.cpp`)
-- and 33 more
+- and 34 more
 
 <!-- data-model:generated end -->
 

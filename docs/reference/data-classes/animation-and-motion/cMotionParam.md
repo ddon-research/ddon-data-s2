@@ -40,6 +40,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - `uEnemy::updateMatrix` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 - `uHuman::callbackPreSetMotion` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 - `uHuman::updateArmIK` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
+- `uMockUpModel::updateArmIK` (`recompilation/src/DD_ONLINE/prog/uMockUpModel.cpp`)
 
 ## Related
 

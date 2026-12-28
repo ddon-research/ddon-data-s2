@@ -99,6 +99,8 @@ No data members.
 
 - `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`recompilation/src/XFramework/cAIFSM.cpp`)
 - `rTbl2<cAIPawnAutoWordNode>::allocData` (`recompilation/src/DD_ONLINE/prog/rAIPawnAutoWordTbl.cpp`)
+- `sAIPawnTalkMgr::initGame` (`recompilation/src/DD_ONLINE/prog/sAIPawnTalkMgr.cpp`)
+- `sAIPawnTalkMgr::lotAIPawnTalkWord` (`recompilation/src/DD_ONLINE/prog/sAIPawnTalkMgr.cpp`)
 - `sAIPawnTalkMgr::searchAIPawnTalkWordNode` (`recompilation/src/DD_ONLINE/prog/sAIPawnTalkMgr.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rAIPawnAutoWordTbl`, which the export leaves out
 

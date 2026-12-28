@@ -83,8 +83,10 @@ No data members.
 
 ### Readers
 
+- `cpPartsCtrl::setPartsBit` (`recompilation/src/DD_ONLINE/prog/cpPartsCtrl.cpp`)
 - `cpPartsCtrl::setPartsCrtlTableRes` (`recompilation/src/DD_ONLINE/prog/cpPartsCtrl.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rPartsCtrlTable`, which the export leaves out
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

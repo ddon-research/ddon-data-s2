@@ -44,6 +44,8 @@ The reconstruction's own `load` ran over 3,141 files of the resource classes tha
 - `sCollision::cSbcArrayBP::moveSbcGroupDBVT` (`recompilation/src/XFramework/sCollisionSbc.cpp`)
 - `sCollision::cSbcArrayBP::registDBVTSbc` (`recompilation/src/XFramework/sCollisionSbc.cpp`)
 - `sCollision::cSbcArrayBP::runReserveInfoRCollisionMatrix` (`recompilation/src/XFramework/sCollisionSbc.cpp`)
+- `sCollision::cSbcArrayBP::runReserveInfoRCollisionMatrixAll` (`recompilation/src/XFramework/sCollisionSbc.cpp`)
+- `sCollision::cSbcArrayBP::runReserveInfoRCollisionMatrixIdentityAll` (`recompilation/src/XFramework/sCollisionSbc.cpp`)
 - `sCollision::cSbcArrayBP::unregistDBVTSbc` (`recompilation/src/XFramework/sCollisionSbc.cpp`)
 - `sCollision::cSbcSkinMesh::getDBVTDynamicSbc` (`recompilation/src/XFramework/sCollisionDynamicSbc.cpp`)
 - `sCollision::isEnableMoveScr` (`recompilation/src/XFramework/sCollisionFuncScrCollisionCommon.cpp`)

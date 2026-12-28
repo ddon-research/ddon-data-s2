@@ -1,7 +1,7 @@
 # Game data (other) data classes
 
 <!-- data-model:generated begin -->
-This page lists the classes the [Game data (other)](../../resource-classes/game-data-other/index.md) resource classes hold their data in: 82 classes reached from 15 resource classes. Generated from the reconstruction's layout records; do not edit by hand.
+This page lists the classes the [Game data (other)](../../resource-classes/game-data-other/index.md) resource classes hold their data in: 84 classes reached from 15 resource classes. Generated from the reconstruction's layout records; do not edit by hand.
 
 | Class | Size | Fields | Reached from |
 | --- | --- | --- | --- |
@@ -67,8 +67,9 @@ This page lists the classes the [Game data (other)](../../resource-classes/game-
 | [`cDDMaterialCtrl::cShaderDataStone`](cDDMaterialCtrl.cShaderDataStone.md) | 88 | 2 | [`rDDOModelMontage`](../../resource-classes/model-and-mesh/rDDOModelMontage.md), [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md) |
 | [`cDDMaterialCtrl::cShaderDataWaterColor`](cDDMaterialCtrl.cShaderDataWaterColor.md) | 64 | 3 | [`rDDOModelMontage`](../../resource-classes/model-and-mesh/rDDOModelMontage.md), [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md) |
 | [`cDDMaterialCtrl::cShaderDataWetOil`](cDDMaterialCtrl.cShaderDataWetOil.md) | 96 | 3 | [`rDDOModelMontage`](../../resource-classes/model-and-mesh/rDDOModelMontage.md), [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md) |
-| [`cEditParam`](cEditParam.md) | 2128 | 89 | [`rCharacterEdit`](../../resource-classes/game-data-other/rCharacterEdit.md) |
-| [`cEditValue`](cEditValue.md) | 32 | 6 | [`rCharacterEdit`](../../resource-classes/game-data-other/rCharacterEdit.md) |
+| [`cDelegate_0<void>`](cDelegate_0-void.md) | 24 | 0 | [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md) |
+| [`cEditParam`](cEditParam.md) | 2128 | 89 | [`rCharacterEdit`](../../resource-classes/game-data-other/rCharacterEdit.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md) |
+| [`cEditValue`](cEditValue.md) | 32 | 6 | [`rCharacterEdit`](../../resource-classes/game-data-other/rCharacterEdit.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md) |
 | [`cMagicCommand`](cMagicCommand.md) | 16 | 1 | [`rMagicCommandList`](../../resource-classes/game-data-other/rMagicCommandList.md) |
 | [`cMagicCommandList`](cMagicCommandList.md) | 104 | 3 | [`rMagicCommandList`](../../resource-classes/game-data-other/rMagicCommandList.md) |
 | [`cOutlineParam`](cOutlineParam.md) | 928 | 17 | [`rOutlineParamList`](../../resource-classes/game-data-other/rOutlineParamList.md) |
@@ -79,6 +80,7 @@ This page lists the classes the [Game data (other)](../../resource-classes/game-
 | [`cShlParamBase`](cShlParamBase.md) | 352 | 80 | [`rShlParamList`](../../resource-classes/game-data-other/rShlParamList.md) |
 | [`cStaminaDecList`](cStaminaDecList.md) | 56 | 5 | [`rStaminaDecTbl`](../../resource-classes/game-data-other/rStaminaDecTbl.md) |
 | [`cStaminaDecParam`](cStaminaDecParam.md) | 16 | 1 | [`rStaminaDecTbl`](../../resource-classes/game-data-other/rStaminaDecTbl.md) |
+| [`cpCharacterEdit`](cpCharacterEdit.md) | 1680 | 49 | [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md) |
 | [`cpComponent`](cpComponent.md) | 80 | 9 | [`rDDOModelMontage`](../../resource-classes/model-and-mesh/rDDOModelMontage.md), [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md) |
 | [`cpEquip`](cpEquip.md) | 2536 | 21 | [`rDDOModelMontage`](../../resource-classes/model-and-mesh/rDDOModelMontage.md), [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md) |
 | [`cpEquip::cEquipInfo`](cpEquip.cEquipInfo.md) | 96 | 17 | [`rDDOModelMontage`](../../resource-classes/model-and-mesh/rDDOModelMontage.md), [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md) |

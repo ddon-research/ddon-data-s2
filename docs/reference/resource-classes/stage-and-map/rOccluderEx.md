@@ -81,8 +81,11 @@ No data members.
 
 ### Readers
 
+- `AreaHitShape::createShape` (`recompilation/src/DD_ONLINE/prog/cAreaHit.cpp`)
 - `AreaHitShape::getZone` (`recompilation/src/DD_ONLINE/prog/cAreaHit.cpp`)
+- `AreaHitShape::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHit.cpp`)
 - `AreaHitShape::setZone` (`recompilation/src/DD_ONLINE/prog/cAreaHit.cpp`)
+- `cGroupParam::isLoadAreaInside` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
 - `cSoundLayoutInfo::getOriginalShape` (`recompilation/src/DD_ONLINE/prog/uSoundZoneBase.cpp`)
 - `cZoneLayout::cDynamicBVHMaster::update` (`recompilation/src/XFramework/cZoneLayout.cpp`)
 - `cZoneMultiStack::isContactShape` (`recompilation/src/DD_ONLINE/prog/cZoneListenerMulti.cpp`)
@@ -103,10 +106,7 @@ No data members.
 - `nZone::ShapeInfoCone::copy` (`recompilation/src/XFramework/nZone.cpp`)
 - `nZone::ShapeInfoCone::movePosition` (`recompilation/src/XFramework/nZone.cpp`)
 - `nZone::ShapeInfoCone::mulMatrix` (`recompilation/src/XFramework/nZone.cpp`)
-- `nZone::ShapeInfoCylinder::copy` (`recompilation/src/XFramework/nZone.cpp`)
-- `nZone::ShapeInfoCylinder::movePosition` (`recompilation/src/XFramework/nZone.cpp`)
-- `nZone::ShapeInfoCylinder::mulMatrix` (`recompilation/src/XFramework/nZone.cpp`)
-- and 35 more
+- and 45 more
 
 <!-- data-model:generated end -->
 

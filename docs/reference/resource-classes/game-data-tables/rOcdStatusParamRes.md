@@ -105,9 +105,12 @@ No data members.
 
 ### Readers
 
+- `cContextPlayerInfo::calcBadStatus` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
+- `cContextPlayerInfo::calcGoodStatus` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
 - `cOcdBase::setStatusParamRes` (`recompilation/src/DD_ONLINE/prog/cOcdBase.cpp`)
 - `cOcdInfo::setStatusParamRes` (`recompilation/src/DD_ONLINE/prog/cOcdInfo.cpp`)
 - `cOcdStatusParam::setParamFromRes` (`recompilation/src/DD_ONLINE/prog/cOcdBase.cpp`)
+- `cpEmParamCtrl::calcOcdEnduranceMax` (`recompilation/src/DD_ONLINE/prog/cpEmParamCtrl.cpp`)
 - `cpOcdCtrl::getOcdStatusParamResData` (`recompilation/src/DD_ONLINE/prog/cpOcdCtrl.cpp`)
 - `cpOcdCtrl::setStatusCommonParamRes` (`recompilation/src/DD_ONLINE/prog/cpOcdCtrl.cpp`)
 - `cpOcdCtrl::setStatusParamRes` (`recompilation/src/DD_ONLINE/prog/cpOcdCtrl.cpp`)
@@ -117,6 +120,7 @@ No data members.
 - `sPlayerManager::getOcdStatusParamRes` (`recompilation/src/DD_ONLINE/prog/sPlayerManager.cpp`)
 - `sPlayerManager::loadResource` (`recompilation/src/DD_ONLINE/prog/sPlayerManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rOcdStatusParamRes`, which the export leaves out
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 - `uHumanEnemy::registResourceCore` (`recompilation/src/DD_ONLINE/prog/uHumanEnemy.cpp`)
 - `uHumanEnemy::setupBeforeContext` (`recompilation/src/DD_ONLINE/prog/uHumanEnemy.cpp`)
 

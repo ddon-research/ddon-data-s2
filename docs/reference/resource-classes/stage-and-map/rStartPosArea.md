@@ -86,6 +86,8 @@ No data members.
 
 ### Readers
 
+- `sGUIExt::loadResidentResource` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
+- `sGUIExt::setLoadingAreaNo` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rStartPosArea`, which the export leaves out
 
 <!-- data-model:generated end -->

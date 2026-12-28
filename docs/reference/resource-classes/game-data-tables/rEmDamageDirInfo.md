@@ -96,6 +96,8 @@ No data members.
 
 ### Readers
 
+- `cEmActDamageBase::isAdjustDmDir` (`recompilation/src/DD_ONLINE/prog/cEnemyAction.cpp`)
+- `cEmActDamageBase::setVelocityDefault` (`recompilation/src/DD_ONLINE/prog/cEnemyAction.cpp`)
 - `cEmActDamageBase::setVelocityFromDamageVec` (`recompilation/src/DD_ONLINE/prog/cEnemyAction.cpp`)
 - `sObjCollision::createResource` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
 - `sObjCollision::getEmDamageDirBlowInfo` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)

@@ -84,7 +84,10 @@ No data members.
 ### Readers
 
 - `cpLockOn::setResource` (`recompilation/src/DD_ONLINE/prog/cpLockOn.cpp`)
+- `cpOmBadStatus::setup` (`recompilation/src/DD_ONLINE/prog/cpOmComponent.cpp`)
+- `cpOmBreakTarget::setup` (`recompilation/src/DD_ONLINE/prog/cpOmComponent.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rJointInfo`, which the export leaves out
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

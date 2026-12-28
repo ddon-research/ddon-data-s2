@@ -137,6 +137,7 @@ No data members.
 ### Readers
 
 - `aStage::getSoundAttributeRequestSeNo` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
+- `aStage::loadResStageSound` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
 - `cpMotionSe::setAttributeSe` (`recompilation/src/DD_ONLINE/prog/cpMotionSe.cpp`)
 - `sSoundExt::loadAttributeSeResource` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rSoundAttributeSe`, which the export leaves out

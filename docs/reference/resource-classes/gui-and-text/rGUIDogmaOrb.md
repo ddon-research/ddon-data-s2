@@ -87,6 +87,8 @@ No data members.
 ### Readers
 
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rGUIDogmaOrb`, which the export leaves out
+- `uGUIDogmaOrb::loadResource` (`recompilation/src/DD_ONLINE/prog/uGUIDogmaOrb.cpp`)
+- `uGUIDogmaOrb::setOrbInfo` (`recompilation/src/DD_ONLINE/prog/uGUIDogmaOrb.cpp`)
 
 <!-- data-model:generated end -->
 

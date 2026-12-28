@@ -142,6 +142,7 @@ No data members.
 - `cpEnemyReact::setResource` (`recompilation/src/DD_ONLINE/prog/cpEnemyReact.cpp`)
 - `rTbl2<cEnemyReactRes>::allocData` (`recompilation/src/DD_ONLINE/prog/rEnemyReactResEx.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEnemyReactResEx`, which the export leaves out
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

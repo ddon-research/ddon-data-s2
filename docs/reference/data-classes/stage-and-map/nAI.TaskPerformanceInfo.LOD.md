@@ -25,6 +25,7 @@ The reconstruction's own `load` ran over 438 files of the resource classes that 
 
 ## Where the code reads it
 
+- `cAITask::moveTask` (`recompilation/src/XFramework/cAITask.cpp`)
 - `nAI::TaskPerformanceInfo::destroyLODList` (`recompilation/src/XFramework/nAITaskPerformance.cpp`)
 - `nAI::TaskPerformanceInfo::getLOD` (`recompilation/src/XFramework/nAITaskPerformance.cpp`)
 - `nAI::TaskPerformanceInfo::setLOD` (`recompilation/src/XFramework/nAITaskPerformance.cpp`)

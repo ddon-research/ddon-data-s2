@@ -70,6 +70,7 @@ The reconstruction's own `load` ran over 318 files of the resource classes that 
 
 ## Where the code reads it
 
+- `cEmActAtkJump::setSpeedParam` (`recompilation/src/DD_ONLINE/prog/cEmActAttack.cpp`)
 - `cpAltitudeFallCtrl::setCharParamEnemy` (`recompilation/src/DD_ONLINE/prog/cpAltitudeFallCtrl.cpp`)
 - `cpEmParamCtrl::update` (`recompilation/src/DD_ONLINE/prog/cpEmParamCtrl.cpp`)
 - `cpFlightCtrl::setCharParamEnemyFly` (`recompilation/src/DD_ONLINE/prog/cpFlightCtrl.cpp`)
@@ -78,9 +79,12 @@ The reconstruction's own `load` ran over 318 files of the resource classes that 
 - `rCharParamEnemy::load` (`recompilation/src/DD_ONLINE/prog/rCharParamEnemy.cpp`)
 - `uEnemy::callbackAttackBefore` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 - `uEnemy::callbackChanceDown` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
+- `uEnemy::callbackGuard_apply` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 - `uEnemy::getCharaParamEnemyObj` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 - `uEnemy::getEnemyGuiDispRate` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 - `uEnemy::setEmParamFromResToContext` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
+- `uEnemy::setupEnemyScale` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 ## Related
 

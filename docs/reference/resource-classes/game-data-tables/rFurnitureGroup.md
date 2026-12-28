@@ -97,6 +97,7 @@ No data members.
 
 - `cFurnitureMenuFlow::start` (`recompilation/src/DD_ONLINE/prog/cFurnitureMenuFlow.cpp`)
 - `nFurnitureMenuFlow::cFurnitureGroupListItems::getCameraNo` (`recompilation/src/DD_ONLINE/prog/nFurnitureMenuFlow.cpp`)
+- `nFurnitureMenuFlow::cFurnitureGroupListItems::getItemString` (`recompilation/src/DD_ONLINE/prog/nFurnitureMenuFlow.cpp`)
 - `nFurnitureMenuFlow::cFurnitureGroupListItems::init` (`recompilation/src/DD_ONLINE/prog/nFurnitureMenuFlow.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rFurnitureGroup`, which the export leaves out
 - `uStageMyRoom::initFurniture` (`recompilation/src/DD_ONLINE/prog/uStageMyRoom.cpp`)

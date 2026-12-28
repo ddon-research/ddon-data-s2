@@ -93,10 +93,13 @@ No data members.
 
 ### Readers
 
+- `cpRegionStatusCtrl::changeRegionStatusNo` (`recompilation/src/DD_ONLINE/prog/cpRegionStatusCtrl.cpp`)
 - `cpRegionStatusCtrl::setRegionStatusParamListRes` (`recompilation/src/DD_ONLINE/prog/cpRegionStatusCtrl.cpp`)
+- `cpRegionStatusCtrl::updateRegionStatus` (`recompilation/src/DD_ONLINE/prog/cpRegionStatusCtrl.cpp`)
 - `rTbl2<cChildRegionStatusParamList>::allocData` (`recompilation/src/DD_ONLINE/prog/rRegionStatusParam.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rChildRegionStatusParamList`, which the export leaves out
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rChildRegionStatusParamList`, which the export leaves out
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

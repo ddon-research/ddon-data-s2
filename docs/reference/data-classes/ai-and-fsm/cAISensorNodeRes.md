@@ -30,6 +30,8 @@ The reconstruction's own `load` ran over 373 files of the resource classes that 
 
 ## Where the code reads it
 
+- `cpAISensor::searchSensor` (`recompilation/src/DD_ONLINE/prog/cpAISensor.cpp`)
+- `cpAISensor::setSensorRes` (`recompilation/src/DD_ONLINE/prog/cpAISensor.cpp`)
 - `rAISensor::calcMatrix` (`recompilation/src/DD_ONLINE/prog/rAISensor.cpp`)
 - `rAISensor::getNode` (`recompilation/src/DD_ONLINE/prog/rAISensor.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rAISensor`, which the export leaves out

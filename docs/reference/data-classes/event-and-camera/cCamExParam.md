@@ -178,7 +178,7 @@ The reconstruction's own `load` ran over 326 files of the resource classes that 
 - `cCamExParamTps::createCamImpInstance` (`recompilation/src/DD_ONLINE/prog/cCameraGameTps.cpp`)
 - `cCamImpBase::createProperty` (`recompilation/src/DD_ONLINE/prog/uCameraGame.cpp`)
 - `cCamImpBase::getCameraTarget` (`recompilation/src/DD_ONLINE/prog/uCameraGame.cpp`)
-- and 20 more
+- and 22 more
 
 ## Related
 

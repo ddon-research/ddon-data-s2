@@ -102,6 +102,7 @@ No data members.
 - `cpStatusChange::setScaleBit` (`recompilation/src/DD_ONLINE/prog/cpStatusChange.cpp`)
 - `cpStatusChange::setSyncBit` (`recompilation/src/DD_ONLINE/prog/cpStatusChange.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rBitTable`, which the export leaves out
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

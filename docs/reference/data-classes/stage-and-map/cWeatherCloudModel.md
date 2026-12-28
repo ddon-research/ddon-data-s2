@@ -30,6 +30,7 @@ The reconstruction's own `load` ran over 64 files of the resource classes that h
 
 ## Where the code reads it
 
+- `sWeatherManager::initWeatherCloudSub` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rWeatherParamInfoTbl`, which the export leaves out
 
 ## Related

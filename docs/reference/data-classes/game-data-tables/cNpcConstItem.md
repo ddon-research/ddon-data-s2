@@ -39,6 +39,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 ## Where the code reads it
 
 - `rNpcConstItem::loadData` (`recompilation/src/DD_ONLINE/prog/rNpcConstItem.cpp`)
+- `sEventManager::setTagIdHaveOM` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
 - `sNpcManager::getNpcConstItem` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rNpcConstItem`, which the export leaves out
 - `uWeapon::createWeaponModel` (`recompilation/src/DD_ONLINE/prog/uWeapon.cpp`)

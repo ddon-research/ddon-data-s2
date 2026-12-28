@@ -118,7 +118,7 @@ No data members.
 
 ### Readers
 
-No function outside these classes' own methods names them.
+- `sItemManager::buyGoodsFunc` (`recompilation/src/DD_ONLINE/prog/sItemManager.cpp`)
 
 <!-- data-model:generated end -->
 

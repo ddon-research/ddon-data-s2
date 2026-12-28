@@ -87,6 +87,7 @@ No data members.
 
 ### Readers
 
+- `cpEmParamCtrl::calcHpMax` (`recompilation/src/DD_ONLINE/prog/cpEmParamCtrl.cpp`)
 - `cpHpDamageCtrl::calcFinalAttack` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
 - `sObjCollision::createResource` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
 - `sObjCollision::getDamageSpecialAdj` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)

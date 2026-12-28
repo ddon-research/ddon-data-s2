@@ -80,6 +80,7 @@ No data members.
 
 ### Readers
 
+- `cpChantCommand::requestChantCommand` (`recompilation/src/DD_ONLINE/prog/cpChantCommand.cpp`)
 - `cpChantCommand::setChantData` (`recompilation/src/DD_ONLINE/prog/cpChantCommand.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rMagicCommandWord`, which the export leaves out
 

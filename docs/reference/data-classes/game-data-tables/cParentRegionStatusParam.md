@@ -82,8 +82,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 ## Where the code reads it
 
 - `cParentRegionStatus::setParamFromRes` (`recompilation/src/DD_ONLINE/prog/cParentRegionStatus.cpp`)
+- `cpEmParamCtrl::calcBlpMax` (`recompilation/src/DD_ONLINE/prog/cpEmParamCtrl.cpp`)
+- `cpEmParamCtrl::calcDownMax` (`recompilation/src/DD_ONLINE/prog/cpEmParamCtrl.cpp`)
+- `cpEmParamCtrl::calcHpMax` (`recompilation/src/DD_ONLINE/prog/cpEmParamCtrl.cpp`)
 - `cpEmParamCtrl::calcRageShrinkMax` (`recompilation/src/DD_ONLINE/prog/cpEmParamCtrl.cpp`)
+- `cpEmParamCtrl::calcShakeMax` (`recompilation/src/DD_ONLINE/prog/cpEmParamCtrl.cpp`)
 - `cpEmParamCtrl::calcShpMax` (`recompilation/src/DD_ONLINE/prog/cpEmParamCtrl.cpp`)
+- `cpHpDamageCtrl::initParentRegion` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
 - `rParentRegionStatusParam::loadData` (`recompilation/src/DD_ONLINE/prog/rRegionStatusParam.cpp`)
 - `rTbl2<cParentRegionStatusParam>::allocData` (`recompilation/src/DD_ONLINE/prog/rRegionStatusParam.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rParentRegionStatusParam`, which the export leaves out

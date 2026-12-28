@@ -96,6 +96,7 @@ No data members.
 
 - `cpEnemyThink::setResourceRage` (`recompilation/src/DD_ONLINE/prog/cpEnemyThink.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rRageTable`, which the export leaves out
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

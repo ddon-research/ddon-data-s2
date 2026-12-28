@@ -101,6 +101,7 @@ No data members.
 
 - `cBlowShrinkDmInfo::calcSaveShrinkBlowAttack` (`recompilation/src/DD_ONLINE/prog/cBlowShrinkDmInfo.cpp`)
 - `cpHpDamageCtrl::calcDamagePrepare` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
+- `cpHpDamageCtrl::callbackHealedAfter_calc` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
 - `rTbl2<cDmJobAdjParam>::allocData` (`recompilation/src/DD_ONLINE/prog/rCalcDamage.cpp`)
 - `sObjCollision::createResource` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
 - `sObjCollision::getDmJobAdjParam` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
@@ -108,6 +109,7 @@ No data members.
 - `uDDOModel::calcGuard` (`recompilation/src/DD_ONLINE/prog/uDDOModel.cpp`)
 - `uHuman::calcStaminaDamage` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 - `uHuman::callbackDamageAfter_calcEnd` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
+- `uHuman::makeAdjustDownChanceCommon` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 - `uHumanEnemy::makeOcdAttackInfo` (`recompilation/src/DD_ONLINE/prog/uHumanEnemy.cpp`)
 - `uHumanEnemy::makeOcdAttackInfoShl` (`recompilation/src/DD_ONLINE/prog/uHumanEnemy.cpp`)
 

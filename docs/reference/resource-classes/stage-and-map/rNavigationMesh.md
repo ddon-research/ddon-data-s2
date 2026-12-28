@@ -207,9 +207,11 @@ No data members.
 - `cAISvNavPathFinding::setNavCell` (`recompilation/src/XFramework/cAISvPathFinding.cpp`)
 - `cAISvNavPathFinding::setNavigationMesh` (`recompilation/src/XFramework/cAISvPathFinding.cpp`)
 - `cAISvNavPathFinding::setTree` (`recompilation/src/XFramework/cAISvPathFinding.cpp`)
+- `cAISvWayPathFinding::getNodeToAABB` (`recompilation/src/XFramework/cAISvPathFinding.cpp`)
 - `cAISvWayPathFinding::setTree` (`recompilation/src/XFramework/cAISvPathFinding.cpp`)
 - `cAIWayGraphTrace::createJobList` (`recompilation/src/XFramework/cAIPathTrace.cpp`)
 - `cAIWayPathTrace::createJobList` (`recompilation/src/XFramework/cAIPathTrace.cpp`)
+- `rAIWayPointGraph::save` (`recompilation/src/XFramework/rAIWayPointGraph.cpp`)
 - `rStageInfo::setNaviMesh` (`recompilation/src/DD_ONLINE/prog/rStageInfo.cpp`)
 - `sAI::createTaskPerformanceInfoList` (`recompilation/src/XFramework/sAI.cpp`)
 - `sAI::entryBackgroundTask` (`recompilation/src/XFramework/sAI.cpp`)
@@ -220,9 +222,7 @@ No data members.
 - `sAI::setTaskPerformanceInfo` (`recompilation/src/XFramework/sAI.cpp`)
 - `sAIExt::deleteSvNav` (`recompilation/src/DD_ONLINE/prog/sAIExt.cpp`)
 - `sAIExt::resetNavigationMesh` (`recompilation/src/DD_ONLINE/prog/sAIExt.cpp`)
-- `sAIExt::resetNavigationMeshAll` (`recompilation/src/DD_ONLINE/prog/sAIExt.cpp`)
-- `sAIExt::setNavigationMesh` (`recompilation/src/DD_ONLINE/prog/sAIExt.cpp`)
-- and 3 more
+- and 5 more
 
 <!-- data-model:generated end -->
 

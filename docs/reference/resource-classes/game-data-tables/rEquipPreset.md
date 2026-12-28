@@ -92,6 +92,7 @@ No data members.
 - `rTbl2<cEquipPreset>::allocData` (`recompilation/src/DD_ONLINE/prog/rEquipPreset.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEquipPreset`, which the export leaves out
 - `uCharacterEdit::changeCoordinate` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uCharacterEdit::changeEquip` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
 
 <!-- data-model:generated end -->
 

@@ -119,6 +119,7 @@ No data members.
 - `cpLegCtrl::setResource` (`recompilation/src/DD_ONLINE/prog/cpLegCtrl.cpp`)
 - `rTbl2<cLegCtrl>::allocData` (`recompilation/src/DD_ONLINE/prog/rLegCtrl.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rLegCtrl`, which the export leaves out
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 - `uHuman::initLegCtrl` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 
 <!-- data-model:generated end -->

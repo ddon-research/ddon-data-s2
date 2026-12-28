@@ -92,15 +92,15 @@ No data members.
 - `cpCharacterEdit::setResource` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `cpCharacterEdit::setupBeard` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `cpCharacterEdit::updateAll` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::updateBody` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::updateUnderwear` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `rPlPartsInfo::setScar` (`recompilation/src/DD_ONLINE/prog/rPlPartsInfo.cpp`)
+- `sContextManager::setContextCharacter` (`recompilation/src/DD_ONLINE/prog/sContextManager.cpp`)
+- `sControlManager::createNpcModel` (`recompilation/src/DD_ONLINE/prog/sControlManager.cpp`)
+- `sGame::setContextPawn` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
 - `sNpcManager::npcSyncLoad` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - `sPlayerManager::playerSyncLoadCoreSub` (`recompilation/src/DD_ONLINE/prog/sPlayerManager.cpp`)
-- `sSavedataExt::saveEditData` (`recompilation/src/DD_ONLINE/prog/sSavedataExt.cpp`)
-- `sSoundExt::requestPresetChatVoice` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
-- `uCharacterEdit::applyRedoUndo` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
-- `uCharacterEdit::checkDiffEditParam` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
-- `uCharacterEdit::checkGoldStoneSaveMove` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
-- `uCharacterEdit::getEditParam` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
-- and 26 more
+- and 44 more
 
 <!-- data-model:generated end -->
 

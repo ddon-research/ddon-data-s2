@@ -97,6 +97,7 @@ No data members.
 
 - `cCraftPlusItem::getQualityResource` (`recompilation/src/DD_ONLINE/prog/cCraftPlusItem.cpp`)
 - `cCraftPlusItem::setQualityResource` (`recompilation/src/DD_ONLINE/prog/cCraftPlusItem.cpp`)
+- `sCraftManager::createPlusItemListSub` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
 - `sCraftManager::loadCommonCraftResource` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCraftQuality`, which the export leaves out
 

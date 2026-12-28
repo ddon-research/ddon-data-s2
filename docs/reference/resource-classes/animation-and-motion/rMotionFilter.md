@@ -83,6 +83,7 @@ No data members.
 ### Readers
 
 - `cpMotionFilter::setResource` (`recompilation/src/DD_ONLINE/prog/cpMotionFilter.cpp`)
+- `cpMotionFilter::update` (`recompilation/src/DD_ONLINE/prog/cpMotionFilter.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rMotionFilter`, which the export leaves out
 - `uHuman::initCharacterEditCommon` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 - `uMockUpModel::updateBody` (`recompilation/src/DD_ONLINE/prog/uMockUpModel.cpp`)

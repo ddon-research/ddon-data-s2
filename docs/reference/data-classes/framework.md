@@ -12,7 +12,7 @@ The types the resource classes' data reaches that have no page of their own: the
 | `MtArray` | 1 | 16 |
 | `MtCipher` | 1 | 1 |
 | `MtCollisionUtil::MtArrayEx` | 1 | 1 |
-| `MtColor` | 1 | 10 |
+| `MtColor` | 1 | 11 |
 | `MtCriticalSection` | 1 | 1 |
 | `MtCylinder` | 1 | 1 |
 | `MtDTI` | 1 | 287 |
@@ -23,12 +23,12 @@ The types the resource classes' data reaches that have no page of their own: the
 | `MtFloat3x3` | 1 | 1 |
 | `MtFloat4` | 1 | 3 |
 | `MtHermiteCurve` | 1 | 3 |
-| `MtMatrix` | 1 | 5 |
+| `MtMatrix` | 1 | 6 |
 | `MtOBB` | 1 | 7 |
 | `MtObject` | 1 | 247 |
 | `MtPoint` | 1 | 2 |
 | `MtProperty` | 1 | 1 |
-| `MtQuaternion` | 1 | 3 |
+| `MtQuaternion` | 1 | 4 |
 | `MtRangeF` | 1 | 2 |
 | `MtRangeU16` | 1 | 1 |
 | `MtRect` | 1 | 1 |
@@ -70,6 +70,8 @@ The types the resource classes' data reaches that have no page of their own: the
 | --- | --- | --- |
 | `cUnit` | 1 | 3 |
 | `uBaseModel` | 1 | 3 |
+| `uCnsEdit` | 1 | 1 |
+| `uCnsScaleFix` | 1 | 1 |
 | `uColorCorrectFilter` | 1 | 1 |
 | `uDDOModel` | 1 | 2 |
 | `uGUIClock` | 1 | 1 |
@@ -77,7 +79,7 @@ The types the resource classes' data reaches that have no page of their own: the
 | `uGUIMapMini` | 1 | 1 |
 | `uGUIQuickParty` | 1 | 1 |
 | `uLargeEnemyCamera` | 1 | 1 |
-| `uModel` | 1 | 3 |
+| `uModel` | 1 | 4 |
 | `uScheduler` | 1 | 1 |
 | `uSoundGenerator` | 1 | 1 |
 | `uSoundOcclusion` | 1 | 1 |

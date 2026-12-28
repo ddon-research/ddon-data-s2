@@ -84,6 +84,7 @@ No data members.
 - `cOmComponent::initObjCollision` (`recompilation/src/DD_ONLINE/prog/cOmComponent.cpp`)
 - `cOmComponent::kill` (`recompilation/src/DD_ONLINE/prog/cOmComponent.cpp`)
 - `cpJobBase::setCollision` (`recompilation/src/DD_ONLINE/prog/cpJobBase.cpp`)
+- `cpObjCollisionBase::callbackSequenceRelease` (`recompilation/src/DD_ONLINE/prog/cpObjCollision.cpp`)
 - `cpObjCollisionBase::callbackSequenceTrigger` (`recompilation/src/DD_ONLINE/prog/cpObjCollision.cpp`)
 - `cpObjCollisionBase::createNode` (`recompilation/src/DD_ONLINE/prog/cpObjCollision.cpp`)
 - `cpObjCollisionBase::createNodeCore` (`recompilation/src/DD_ONLINE/prog/cpObjCollision.cpp`)
@@ -97,9 +98,11 @@ No data members.
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rObjCollision`, which the export leaves out
 - `uAimCheck::initAim` (`recompilation/src/DD_ONLINE/prog/uAimCheck.cpp`)
 - `uDDOModel::registShlParamList` (`recompilation/src/DD_ONLINE/prog/uDDOModel.cpp`)
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 - `uHuman::resetCstmCollision` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 - `uHuman::setCustomSkillData` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 - `uHumanEnemy::registResourceCore` (`recompilation/src/DD_ONLINE/prog/uHumanEnemy.cpp`)
+- `uShlArrow::after` (`recompilation/src/DD_ONLINE/prog/uShlArrow.cpp`)
 
 <!-- data-model:generated end -->
 

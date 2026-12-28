@@ -28,7 +28,6 @@ The reconstruction's own `load` ran over 3 files of the resource classes that ho
 - `rGUIIconInfo::createIconInfo` (`recompilation/src/XFramework/rGUIIconInfo.cpp`)
 - `rGUIIconInfo::load` (`recompilation/src/XFramework/rGUIIconInfo.cpp`)
 - `rGUIIconInfo::save` (`recompilation/src/XFramework/rGUIIconInfo.cpp`)
-- `rGUIIconInfo::~rGUIIconInfo` (`recompilation/src/XFramework/rGUIIconInfo.cpp`)
 - `sGUI::analyzeTagIcon` (`recompilation/src/XFramework/sGUI.cpp`)
 - `sGUIExt::analyzeTagIcon` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
 

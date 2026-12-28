@@ -46,6 +46,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cpPartnerPawn::checkReactionPl` (`recompilation/src/DD_ONLINE/prog/cpPartnerPawn.cpp`)
 - `rPartnerReactParam::loadData` (`recompilation/src/DD_ONLINE/prog/rPartnerReactParam.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rPartnerReactParam`, which the export leaves out
 

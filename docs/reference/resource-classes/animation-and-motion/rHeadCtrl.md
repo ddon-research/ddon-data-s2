@@ -101,10 +101,13 @@ No data members.
 
 - `cpHeadCtrl::initHeadCtrl` (`recompilation/src/DD_ONLINE/prog/cpHeadCtrl.cpp`)
 - `cpHeadCtrl::setResource` (`recompilation/src/DD_ONLINE/prog/cpHeadCtrl.cpp`)
+- `cpHeadCtrl::updateHeadCtrl` (`recompilation/src/DD_ONLINE/prog/cpHeadCtrl.cpp`)
 - `rTbl2<cHeadCtrl>::allocData` (`recompilation/src/DD_ONLINE/prog/rHeadCtrl.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rHeadCtrl`, which the export leaves out
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 - `uHuman::initHeadCtrl` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 - `uNpc::setHeadCtrl` (`recompilation/src/DD_ONLINE/prog/uNpc.cpp`)
+- `uOmModel::moveHead` (`recompilation/src/DD_ONLINE/prog/uOmModel.cpp`)
 
 <!-- data-model:generated end -->
 

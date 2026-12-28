@@ -63,7 +63,7 @@ The reconstruction's own `load` ran over 46 files of the resource classes that h
 - `sItemManager::addPawnExpeditionRewardDropsFunc` (`recompilation/src/DD_ONLINE/prog/sItemManager.cpp`)
 - `sItemManager::buyGoodsFunc` (`recompilation/src/DD_ONLINE/prog/sItemManager.cpp`)
 - `sItemManager::cItemBag::addDropItems` (`recompilation/src/DD_ONLINE/prog/sItemManager.cpp`)
-- and 44 more
+- and 45 more
 
 ## Related
 

@@ -239,6 +239,7 @@ A struct of 40 bytes (0x28); no base.
 - `cTalkMsgData::setVoiceReqTblFromQuest` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
 - `cTalkStateInn::routineDisp` (`recompilation/src/DD_ONLINE/prog/cTalkStateInn.cpp`)
 - `cTalkStateRecoverWeak::routineDisp` (`recompilation/src/DD_ONLINE/prog/cTalkStateRecoverWeak.cpp`)
+- `cpCharacterEdit::setupVoice` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `cpMotionSe::getChatStreamRequest` (`recompilation/src/DD_ONLINE/prog/cpMotionSe.cpp`)
 - `cpMotionSe::getStreamRequest` (`recompilation/src/DD_ONLINE/prog/cpMotionSe.cpp`)
 - `cpMotionSe::setChatVoice` (`recompilation/src/DD_ONLINE/prog/cpMotionSe.cpp`)
@@ -248,17 +249,16 @@ A struct of 40 bytes (0x28); no base.
 - `nSoundTrigger::cStreamContents::copyAToB` (`recompilation/src/DD_ONLINE/prog/uSoundTrigger.cpp`)
 - `nSoundTrigger::cStreamContents::copyBToA` (`recompilation/src/DD_ONLINE/prog/uSoundTrigger.cpp`)
 - `rSoundAreaInfo::load` (`recompilation/src/DD_ONLINE/prog/rSoundAreaInfo.cpp`)
+- `sAIPawnTalkMgr::updatePawnTalkMessageNode` (`recompilation/src/DD_ONLINE/prog/sAIPawnTalkMgr.cpp`)
+- `sEventManager::loadResourceFSM` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
 - `sSound::NativeVoice::getSilentDetect` (`recompilation/src/XFramework/sSound.cpp`)
 - `sSound::NativeVoiceStreamPS4::getSilentDetect` (`recompilation/src/XFramework/sSound.cpp`)
 - `sSound::StreamEntry::getStreamRequest` (`recompilation/src/XFramework/sSound.cpp`)
+- `sSound::StreamEntry::setStreamRequest` (`recompilation/src/XFramework/sSound.cpp`)
 - `sSound::StreamVoice::getRequest` (`recompilation/src/XFramework/sSound.cpp`)
 - `sSound::VoiceAccessor::getFreeArea` (`recompilation/src/XFramework/sSound.cpp`)
 - `sSound::enumStreamVoice` (`recompilation/src/XFramework/sSound.cpp`)
-- `sSound::extractFadeStream` (`recompilation/src/XFramework/sSound.cpp`)
-- `sSound::extractPlayStream` (`recompilation/src/XFramework/sSound.cpp`)
-- `sSound::extractResumeStream` (`recompilation/src/XFramework/sSound.cpp`)
-- `sSound::extractStopStream` (`recompilation/src/XFramework/sSound.cpp`)
-- and 78 more
+- and 86 more
 
 <!-- data-model:generated end -->
 

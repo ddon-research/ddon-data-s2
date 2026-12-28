@@ -34,6 +34,7 @@ The names come from the game's message files (`item_name.gmd`), joined to the id
 
 ## Where the code reads it
 
+- `cFurniture::setFurnitureLayout` (`recompilation/src/DD_ONLINE/prog/cFurniture.cpp`)
 - `rFurnitureItem::loadData` (`recompilation/src/DD_ONLINE/prog/rFurnitureItem.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rFurnitureItem`, which the export leaves out
 

@@ -143,6 +143,7 @@ No data members.
 ### Readers
 
 - `sMarker::getStageAdjoinMarkerInfo` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
+- `sMarker::loadResourceStage` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
 
 <!-- data-model:generated end -->
 

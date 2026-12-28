@@ -24,6 +24,7 @@ The reconstruction's own `load` ran over 412 files of the resource classes that 
 
 ## Where the code reads it
 
+- `rWeatherEffectParam::calcEffectColorParam` (`recompilation/src/DD_ONLINE/prog/rWeatherEffectParam.cpp`)
 - `rWeatherEffectParam::getCorrectParam` (`recompilation/src/DD_ONLINE/prog/rWeatherEffectParam.cpp`)
 - `rWeatherEffectParam::save` (`recompilation/src/DD_ONLINE/prog/rWeatherEffectParam.cpp`)
 

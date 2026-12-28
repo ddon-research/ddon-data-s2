@@ -31,6 +31,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cpCharacterEdit::calcFacialEdit` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `rFacialEditJointPreset::loadData` (`recompilation/src/DD_ONLINE/prog/rFacialEditJointPreset.cpp`)
 - `rTbl2<cFacialEditJointPreset>::allocData` (`recompilation/src/DD_ONLINE/prog/rFacialEditJointPreset.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rFacialEditJointPreset`, which the export leaves out

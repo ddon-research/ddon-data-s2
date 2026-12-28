@@ -95,6 +95,7 @@ No data members.
 
 - `cpWallMaria::setResource` (`recompilation/src/DD_ONLINE/prog/cpWallMaria.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmWeakSafe`, which the export leaves out
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

@@ -114,6 +114,7 @@ No data members.
 
 ### Readers
 
+- `cpIKCtrl::init` (`recompilation/src/DD_ONLINE/prog/cpIKCtrl.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rIKCtrl`, which the export leaves out
 - `uFullbodyIKHuman2::init` (`recompilation/src/XFramework/uFullbodyIKHuman2.cpp`)
 - `uFullbodyIKHuman2::setResource` (`recompilation/src/XFramework/uFullbodyIKHuman2.cpp`)

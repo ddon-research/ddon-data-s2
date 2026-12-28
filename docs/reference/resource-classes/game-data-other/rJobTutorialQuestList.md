@@ -109,7 +109,9 @@ No data members.
 - `cCycleQuestManagerBase::registMainTask` (`recompilation/src/DD_ONLINE/prog/cCycleQuestManagerBase.cpp`)
 - `cCycleQuestSubCategoryManager::getQuestId` (`recompilation/src/DD_ONLINE/prog/cCycleQuestSubCategoryManager.cpp`)
 - `cCycleQuestSubCategoryManager::registMainTask` (`recompilation/src/DD_ONLINE/prog/cCycleQuestSubCategoryManager.cpp`)
+- `cCycleQuestSubCategoryManager::registSituationInfo` (`recompilation/src/DD_ONLINE/prog/cCycleQuestSubCategoryManager.cpp`)
 - `cCycleQuestSubCategoryManager::registTask` (`recompilation/src/DD_ONLINE/prog/cCycleQuestSubCategoryManager.cpp`)
+- `cEndContentsManager::addDistEndContents` (`recompilation/src/DD_ONLINE/prog/cEndContentsManager.cpp`)
 - `cEndContentsManager::getDistEndContentsQuestId` (`recompilation/src/DD_ONLINE/prog/cEndContentsManager.cpp`)
 - `cEndContentsManager::getMainTaskQuestId` (`recompilation/src/DD_ONLINE/prog/cEndContentsManager.cpp`)
 - `cEndContentsManager::registMainTask` (`recompilation/src/DD_ONLINE/prog/cEndContentsManager.cpp`)
@@ -120,14 +122,12 @@ No data members.
 - `cFSMBase::stateUpdateMainQuestFlagOn` (`recompilation/src/DD_ONLINE/prog/cFSMBase.cpp`)
 - `cGroupParam::isQuestLayoutFlag` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
 - `cLightQuestManager::addLightQuestInfo` (`recompilation/src/DD_ONLINE/prog/cLightQuestManager.cpp`)
+- `cLightQuestManager::callbackGetLightQuestList` (`recompilation/src/DD_ONLINE/prog/cLightQuestManager.cpp`)
+- `cLightQuestManager::callbackGpComplete` (`recompilation/src/DD_ONLINE/prog/cLightQuestManager.cpp`)
 - `cLightQuestManager::getLightQuestInfo` (`recompilation/src/DD_ONLINE/prog/cLightQuestManager.cpp`)
 - `cLightQuestManager::registTask` (`recompilation/src/DD_ONLINE/prog/cLightQuestManager.cpp`)
 - `cMainQuestManager::registHelperTask` (`recompilation/src/DD_ONLINE/prog/cMainQuestManager.cpp`)
-- `cMainQuestManager::registQuestList` (`recompilation/src/DD_ONLINE/prog/cMainQuestManager.cpp`)
-- `cMainQuestManager::registTask` (`recompilation/src/DD_ONLINE/prog/cMainQuestManager.cpp`)
-- `cMenuContentsExecutor::moveContentsExecutor` (`recompilation/src/DD_ONLINE/prog/cMenuEntryBoard.cpp`)
-- `cOmControl::moveMapIcon` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
-- and 153 more
+- and 192 more
 
 <!-- data-model:generated end -->
 

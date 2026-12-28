@@ -135,6 +135,8 @@ No data members.
 
 ### Readers
 
+- `aStage::loadStageResource` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
+- `aTitle::init` (`recompilation/src/DD_ONLINE/prog/aTitle.cpp`)
 - `cAcquirement::cCustomSkillData::loadResource` (`recompilation/src/DD_ONLINE/prog/cAcquirementData.cpp`)
 - `cAcquirement::cNormalSkillData::loadResource` (`recompilation/src/DD_ONLINE/prog/cAcquirementData.cpp`)
 - `cAcquirement::cSkillDataBase::getMsg` (`recompilation/src/DD_ONLINE/prog/cAcquirementData.cpp`)
@@ -147,20 +149,18 @@ No data members.
 - `cGUIUtility::GetJobInfoMsg` (`recompilation/src/DD_ONLINE/prog/cGUIUtility.cpp`)
 - `cGUIUtility::GetMsgFromIndexName` (`recompilation/src/DD_ONLINE/prog/cGUIUtility.cpp`)
 - `cGUIUtility::GetOcdName` (`recompilation/src/DD_ONLINE/prog/cGUIUtility.cpp`)
-- `cGUIUtility::GetOmMapIconName` (`recompilation/src/DD_ONLINE/prog/cGUIUtility.cpp`)
 - `cGUIUtility::GetSpotName` (`recompilation/src/DD_ONLINE/prog/cGUIUtility.cpp`)
 - `cGUIUtility::getCrestElementParamMsg` (`recompilation/src/DD_ONLINE/prog/cGUIUtility.cpp`)
 - `cGUIUtility::getEquipPartsName` (`recompilation/src/DD_ONLINE/prog/cGUIUtility.cpp`)
 - `cGUIUtility::getEquipPartsNameFromCategory` (`recompilation/src/DD_ONLINE/prog/cGUIUtility.cpp`)
 - `cGUIUtility::getWeightRankMsg` (`recompilation/src/DD_ONLINE/prog/cGUIUtility.cpp`)
 - `cLightQuestManager::addLightQuestInfo` (`recompilation/src/DD_ONLINE/prog/cLightQuestManager.cpp`)
-- `cMenuGetCharacterName::moveGetCharacterName` (`recompilation/src/DD_ONLINE/prog/cMenuBase.cpp`)
+- `cMenuAreaMasterRankUp::moveAreaMasterRankUp` (`recompilation/src/DD_ONLINE/prog/cMenuBase.cpp`)
+- `cMenuCraftGoldStoneDialog::moveCraftGoldStoneDialog` (`recompilation/src/DD_ONLINE/prog/cMenuBase.cpp`)
+- `cMenuCraftMenu::moveCraftMenu` (`recompilation/src/DD_ONLINE/prog/cMenuBase.cpp`)
+- `cMenuFirstOption::moveFirstOption` (`recompilation/src/DD_ONLINE/prog/cMenuBase.cpp`)
 - `cMenuUILargeSetting::move` (`recompilation/src/DD_ONLINE/prog/cMenuBase.cpp`)
-- `cQuestResourceManager::cQuestContentResource::loadResource` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
-- `cQuestResourceManager::cQuestResource::loadExmineData` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
-- `cQuestResourceManager::cQuestResource::loadMessageData` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
-- `cQuestResourceManager::getCycleContentsInfo` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
-- and 157 more
+- and 181 more
 
 <!-- data-model:generated end -->
 

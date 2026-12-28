@@ -103,22 +103,29 @@ No data members.
 - `cContextPlayerInfo::applyAbility` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
 - `cContextPlayerInfo::calcBadStatus` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
 - `cContextPlayerInfo::calcGoodStatus` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
+- `cContextPlayerInfo::reset` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
+- `cEnemyThinkName::cEnemyThink::checkEmLevel` (`recompilation/src/DD_ONLINE/prog/cEnemyThink.cpp`)
 - `cNetGameServer::copyJobData` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
 - `cNetGameServer::updatePawnLvup` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
+- `cSeedGameSvConnection::OnPacket_S2C_CHARACTER_JOB_EXP_UP_NOTICE` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
+- `cSeedGameSvConnection::OnPacket_S2C_CHARACTER_JOB_LEVEL_UP_MEMBER_NOTICE` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
+- `cSeedGameSvConnection::OnPacket_S2C_CHARACTER_JOB_LEVEL_UP_NOTICE` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
 - `cSeedGameSvConnection::OnPacket_S2C_LEARN_ABILITY_RES` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
 - `cSeedGameSvConnection::OnPacket_S2C_LEARN_NORMAL_SKILL_RES` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
 - `cSeedGameSvConnection::OnPacket_S2C_LEARN_PAWN_ABILITY_RES` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
 - `cSeedGameSvConnection::OnPacket_S2C_LEARN_PAWN_NORMAL_SKILL_RES` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
 - `cSeedGameSvConnection::OnPacket_S2C_LEARN_PAWN_SKILL_RES` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
 - `cSeedGameSvConnection::OnPacket_S2C_LEARN_SKILL_RES` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
+- `cSeedGameSvConnection::OnPacket_S2C_REPORT_JOB_ORDER_PROGRESS_RES` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
+- `cSeedGameSvConnection::OnPacket_S2C_UPDATE_CHARACTER_JOB_POINT_NOTICE` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
 - `sGame::createHumanParam` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
 - `sNpcManager::calcJobParam` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rJobBaseParam`, which the export leaves out
+- `uControlNpc::setJobParam` (`recompilation/src/DD_ONLINE/prog/uControlNpc.cpp`)
 - `uGUIArisenCard::initStatus` (`recompilation/src/DD_ONLINE/prog/uGUIArisenCard.cpp`)
 - `uGUIBase::setExpGauge` (`recompilation/src/DD_ONLINE/prog/uGUIBase.cpp`)
 - `uGUICharacter::setupAbilityInfo` (`recompilation/src/DD_ONLINE/prog/uGUICharacter.cpp`)
-- `uGUICharacter::setupSkillInfo` (`recompilation/src/DD_ONLINE/prog/uGUICharacter.cpp`)
-- `uGUIPresetEquip::isEnableItem` (`recompilation/src/DD_ONLINE/prog/uGUIPresetEquip.cpp`)
+- and 8 more
 
 <!-- data-model:generated end -->
 

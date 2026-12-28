@@ -31,6 +31,8 @@ The reconstruction's own `load` ran over 2,041 files of the resource classes tha
 
 - `cDDMaterialCtrl::getOutlineData` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
 - `cDDMaterialCtrl::setOutlineData` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cpDDMrlMgr::setOutlineColor` (`recompilation/src/DD_ONLINE/prog/cpDDMrlMgr.cpp`)
+- `cpDDMrlMgr::setOutlineParam` (`recompilation/src/DD_ONLINE/prog/cpDDMrlMgr.cpp`)
 
 ## Related
 

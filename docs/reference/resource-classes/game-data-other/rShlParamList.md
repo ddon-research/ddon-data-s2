@@ -250,6 +250,7 @@ No data members.
 ### Readers
 
 - `cHumanActEm011041Magic::init` (`recompilation/src/DD_ONLINE/prog/cHumanEnemyAction.cpp`)
+- `cPlActWpnBow::checkJob03CS05Scale` (`recompilation/src/DD_ONLINE/prog/cHumanActBow.cpp`)
 - `cShlParamAlchemCol<uShlAlchemCol<uShlAlchemyTrapAttack>, cShlParamAlchemyTrapAttack>::copy` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
 - `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::MyDTI cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::DTI` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
 - `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::MyDTI::MyDTI` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
@@ -273,8 +274,7 @@ No data members.
 - `cShlParamBreath::copy` (`recompilation/src/DD_ONLINE/prog/uShlBreath.cpp`)
 - `cShlParamComponentCtrl::copy` (`recompilation/src/DD_ONLINE/prog/uShlComponentCtrl.cpp`)
 - `cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::MyDTI cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::DTI` (`recompilation/src/DD_ONLINE/prog/uShlCondition.cpp`)
-- `cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::MyDTI::MyDTI` (`recompilation/src/DD_ONLINE/prog/uShlCondition.cpp`)
-- and 101 more
+- and 107 more
 
 <!-- data-model:generated end -->
 

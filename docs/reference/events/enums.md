@@ -15,7 +15,7 @@ Declared in `sEventManager.h`.
 | --- | --- | --- | --- |
 | `SYNC_FLAG_READY` | 0 | 1 | `sEventManager::isSyncReadyEventAll` |
 | `SYNC_FLAG_CANCEL` | 1 | 1 | `sEventManager::checkCancelButton` |
-| `SYNC_FLAG_FINISH` | 2 | 1 | `sEventManager::isSyncFinishEventAll` |
+| `SYNC_FLAG_FINISH` | 2 | 2 | `sEventManager::isSyncEventAll`, `sEventManager::isSyncFinishEventAll` |
 
 ### `sEventManager::(unnamed)`
 
@@ -23,13 +23,13 @@ Declared in `sEventManager.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `R0_IDLE` | 0 | 0 |  |
-| `R0_INIT` | 1 | 0 |  |
+| `R0_IDLE` | 0 | 1 | `sEventManager::reqPlay` |
+| `R0_INIT` | 1 | 1 | `sEventManager::reqPlay` |
 | `R0_SYNC` | 2 | 0 |  |
 | `R0_PLAY` | 3 | 0 |  |
 | `R0_CANCEL` | 4 | 1 | `sEventManager::move_r0_play` |
 | `R0_FINAL` | 5 | 1 | `sEventManager::move_r0_play` |
-| `R0_INIT_FSM` | 6 | 0 |  |
+| `R0_INIT_FSM` | 6 | 1 | `sEventManager::reqPlay` |
 | `R0_PLAY_FSM` | 7 | 0 |  |
 | `R0_JUMP` | 8 | 0 |  |
 | `R0_WAIT_JUMP_STAGE` | 9 | 0 |  |
@@ -40,9 +40,9 @@ Declared in `sEventManager.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `RNOSKIP_EXEC` | 0 | 0 |  |
+| `RNOSKIP_EXEC` | 0 | 1 | `uGUIEventSkip::updateEventMode` |
 | `RNOSKIP_DIALOG` | 1 | 0 |  |
-| `RNOSKIP_PMSKIP` | 2 | 0 |  |
+| `RNOSKIP_PMSKIP` | 2 | 1 | `uGUIEventSkip::updateEventMode` |
 | `RNOSKIP_SKIP` | 3 | 0 |  |
 
 ### `sEventManager::(unnamed)`
@@ -51,7 +51,7 @@ Declared in `sEventManager.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `SDL_FSM_SUB_NUM` | 3 | 1 | `sEventManager::sEventManager` |
+| `SDL_FSM_SUB_NUM` | 3 | 2 | `sEventManager::loadResourceFSM`, `sEventManager::sEventManager` |
 | `EFC_FSM_NUM` | 2 | 0 |  |
 | `FSM_EFC_TYPE_COMMON` | 0 | 0 |  |
 | `FSM_EFC_TYPE_EVENT` | 1 | 0 |  |
@@ -120,7 +120,7 @@ Declared in `cScenario.h`.
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `SYS_STATUS_SET_AREA` | 1 | 1 | `cScenario::releaseArea` |
-| `SYS_STATUS_FINISHED` | 4 | 0 |  |
+| `SYS_STATUS_FINISHED` | 4 | 1 | `cScenario::reqActionEnd` |
 | `SYS_STATUS_SET_ACTBTN` | 8 | 0 |  |
 
 ### `cScenarioArg_BootFSM::(unnamed)`
@@ -138,7 +138,7 @@ Declared in `rEventParam.h`.
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `TYPE_CUTIN` | 0 | 0 |  |
-| `TYPE_MOVIE` | 1 | 0 |  |
+| `TYPE_MOVIE` | 1 | 1 | `sEventManager::reqPlay` |
 | `TYPE_FSM` | 2 | 1 | `sGUIExt::createTelopFSM` |
 
 ### `cEventParam::LIGHT_CTRL_TYPE`
@@ -161,8 +161,8 @@ Declared in `rEventParam.h`.
 | `OM_CTRL_NORMAL` | 0 | 0 |  |
 | `OM_CTRL_NO_DISP` | 1 | 0 |  |
 | `OM_CTRL_NO_SET` | 2 | 0 |  |
-| `OM_CTRL_UPDATE` | 3 | 0 |  |
-| `OM_CTRL_ARC_LOAD` | 4 | 0 |  |
+| `OM_CTRL_UPDATE` | 3 | 1 | `sOmManager::startCutscene` |
+| `OM_CTRL_ARC_LOAD` | 4 | 1 | `sOmManager::startCutscene` |
 
 ### `cEventParam::EVENT_FLAG`
 
@@ -171,10 +171,10 @@ Declared in `rEventParam.h`.
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `FLAG_NONE` | 0 | 0 |  |
-| `FLAG_LIGHT1` | 1 | 0 |  |
+| `FLAG_LIGHT1` | 1 | 1 | `sEventManager::loadResource` |
 | `FLAG_DUMMY` | 2 | 0 |  |
-| `FLAG_NO_FSM_SDL` | 4 | 0 |  |
-| `FLAG_NO_PARTY` | 8 | 0 |  |
+| `FLAG_NO_FSM_SDL` | 4 | 1 | `sEventManager::loadResourceFSM` |
+| `FLAG_NO_PARTY` | 8 | 1 | `sEventManager::isSyncEventAll` |
 | `FLAG_CHG_SUB_MIXER` | 16 | 0 |  |
 | `FLAG_ON_STG_BGM` | 32 | 0 |  |
 | `FLAG_ON_BTL_BGM` | 64 | 0 |  |
@@ -186,7 +186,7 @@ Declared in `uGUIEventSkip.h`.
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `EVENT_SKIP_MODE` | 0 | 5 | `cOpeningMovie::initMovie`, `sEventManager::move_r0_init_fsm`, `sEventManager::move_r0_sync` |
-| `GENERAL_SKIP_MODE` | 1 | 1 | `uGUIEventSkip::updateWait` |
+| `GENERAL_SKIP_MODE` | 1 | 2 | `uGUIEventSkip::setup`, `uGUIEventSkip::updateWait` |
 | `SKIP_MODE_NUM` | 2 | 0 |  |
 
 ### `cPrologueHmStatus::(unnamed)`
@@ -195,7 +195,7 @@ Declared in `rPrologueHmStatus.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `DATA_VERSION` | 0 | 9 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rEmMsgTable::loadData` |
+| `DATA_VERSION` | 0 | 8 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rEmMsgTable::loadData` |
 
 ### `rScheduler::TRACK::TYPE`
 
@@ -205,21 +205,21 @@ Declared in `rScheduler.h`.
 | --- | --- | --- | --- |
 | `TYPE_UNKNOWN` | 0 | 0 |  |
 | `TYPE_ROOT` | 1 | 1 | `rScheduler::load` |
-| `TYPE_UNIT` | 2 | 2 | `rScheduler::load`, `uScheduler::deleteTrackWork` |
+| `TYPE_UNIT` | 2 | 4 | `rScheduler::load`, `uMetaSet::deleteNoUnitObject`, `uScheduler::deleteTrackWork` |
 | `TYPE_SYSTEM` | 3 | 1 | `rScheduler::load` |
 | `TYPE_SCHEDULER` | 4 | 0 |  |
 | `TYPE_OBJECT` | 5 | 1 | `rScheduler::load` |
-| `TYPE_INT` | 6 | 2 | `cDDMaterialCtrl::cShaderDataAnimation::setCommonState`, `rScheduler::load` |
+| `TYPE_INT` | 6 | 3 | `cDDMaterialCtrl::cShaderDataAnimation::setCommonState`, `rScheduler::load`, `sApp::addIntItem` |
 | `TYPE_INT64` | 7 | 1 | `rScheduler::load` |
 | `TYPE_VECTOR` | 8 | 2 | `cDDMaterialCtrl::cShaderDataAnimation::setCommonState`, `rScheduler::load` |
-| `TYPE_FLOAT` | 9 | 2 | `cDDMaterialCtrl::cShaderDataAnimation::setCommonState`, `rScheduler::load` |
+| `TYPE_FLOAT` | 9 | 3 | `cDDMaterialCtrl::cShaderDataAnimation::setCommonState`, `rScheduler::load`, `sApp::addFloatItem` |
 | `TYPE_FLOAT64` | 10 | 1 | `rScheduler::load` |
-| `TYPE_BOOL` | 11 | 89 | `MtCollisionUtil::MtArrayEx::createProperty`, `MtSerializer::readDynamicProperty`, `MtSerializer::writeClass` |
+| `TYPE_BOOL` | 11 | 99 | `MtCollisionUtil::MtArrayEx::createProperty`, `MtSerializer::readDynamicProperty`, `MtSerializer::writeClass` |
 | `TYPE_REF` | 12 | 1 | `rScheduler::load` |
 | `TYPE_RESOURCE` | 13 | 1 | `rScheduler::load` |
-| `TYPE_STRING` | 14 | 29 | `MtCollisionUtil::MtArrayEx::createProperty`, `MtCollisionUtil::MtDtiObject::createProperty`, `MtCollisionUtil::MtFuncBase::createProperty` |
+| `TYPE_STRING` | 14 | 32 | `MtCollisionUtil::MtArrayEx::createProperty`, `MtCollisionUtil::MtDtiObject::createProperty`, `MtCollisionUtil::MtFuncBase::createProperty` |
 | `TYPE_EVENT` | 15 | 5 | `cFSMTaskCtrl::addFSMTaskCamEvFromName`, `cFSMTaskCtrl::addFSMTaskEventFromName`, `cGUIObjText::executeMTag` |
-| `TYPE_MATRIX` | 16 | 8 | `MtSerializer::readDynamicProperty`, `MtSerializer::writeClass`, `cGeomConvexHull::createProperty` |
+| `TYPE_MATRIX` | 16 | 9 | `MtSerializer::readDynamicProperty`, `MtSerializer::writeClass`, `cGeomConvexHull::createProperty` |
 
 ### `rScheduler::KEY::MODE`
 

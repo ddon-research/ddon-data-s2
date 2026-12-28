@@ -27,7 +27,7 @@ The reconstruction's own `load` ran over 484 files of the resource classes that 
 
 ## Where the code reads it
 
-- `cGUIInstAnimation::setAnimationId` (`recompilation/src/XFramework/cGUIInstance.cpp`)
+- `cGUIInstAnimation::getAnimationResource` (`recompilation/src/XFramework/cGUIInstance.cpp`)
 - `rGUI::clear` (`recompilation/src/XFramework/rGUI.cpp`)
 - `rGUI::getGUIResourceFromId` (`recompilation/src/XFramework/rGUI.cpp`)
 - `rGUI::loadEnd` (`recompilation/src/XFramework/rGUI.cpp`)

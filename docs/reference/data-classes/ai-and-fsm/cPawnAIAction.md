@@ -71,12 +71,12 @@ The reconstruction's own `load` ran over 1 file of the resource classes that hol
 - `cPrioThkCmdRetHealAct::checkHealingPointMiddle` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cPrioThkCmdRetHealAct::checkHealingSpiritAreaMiddle` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cPrioThkCmdRetHealAct::checkHealingSpiritBitMiddle` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdRetOrder::check` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cPrioThkCmdRetOrder::findPawnAIAction` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cPrioThkCmdRetStaminaHealAct::checkHealJob10NormalSup` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
-- `cpPawnThink::isPawnOrderTargetCure` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
-- `cpPawnThink::isPawnOrderTargetEnchant` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
-- `cpPawnThink::isPawnOrderTargetOn` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
-- and 7 more
+- `cpPawnThink::isPawnOrderEnd` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `cpPawnThink::isPawnOrderFailed` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- and 12 more
 
 ## Related
 

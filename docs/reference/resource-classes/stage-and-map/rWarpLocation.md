@@ -92,6 +92,7 @@ No data members.
 
 - `cSeedGameSvConnection::OnPacket_S2C_LEADER_WARP_NTC` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
 - `sGUIExt::getWarpInfo` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
+- `sGUIExt::loadResidentResource` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rWarpLocation`, which the export leaves out
 - `uGUINewspaper::questwarpCallBack` (`recompilation/src/DD_ONLINE/prog/uGUINewspaper.cpp`)
 - `uGUIRimWarp::callbackGetWarpPointList` (`recompilation/src/DD_ONLINE/prog/uGUIRimWarp.cpp`)

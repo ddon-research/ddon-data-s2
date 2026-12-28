@@ -98,6 +98,7 @@ No data members.
 - `uEnemy::callbackGuard_make` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 - `uEnemy::makeDamageStatusAdj` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 - `uEnemy::makeGuardAttackInfo` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

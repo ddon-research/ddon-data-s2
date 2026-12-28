@@ -122,6 +122,8 @@ No data members.
 - `sWeatherManager::loadResStageWeatherSkyStar` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
 - `sWeatherManager::releaseWeatherStageInfo` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
 - `sWeatherManager::setWeatherStageInfo` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
+- `sWeatherManager::setupWeatherStageUnit` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
+- `sWeatherManager::updateSkyParamEnvMap` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
 
 <!-- data-model:generated end -->
 

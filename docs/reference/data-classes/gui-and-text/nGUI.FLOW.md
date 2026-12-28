@@ -52,6 +52,7 @@ The reconstruction's own `load` ran over 484 files of the resource classes that 
 - `uGUI::moveFlowProcess` (`recompilation/src/XFramework/uGUI.cpp`)
 - `uGUI::moveFlowStart` (`recompilation/src/XFramework/uGUI.cpp`)
 - `uGUI::moveFlowSwitch` (`recompilation/src/XFramework/uGUI.cpp`)
+- `uGUI::play` (`recompilation/src/XFramework/uGUI.cpp`)
 - `uGUI::setPlayingFlow` (`recompilation/src/XFramework/uGUI.cpp`)
 - `uGUIBase::evChangeFlow` (`recompilation/src/DD_ONLINE/prog/uGUIBase.cpp`)
 - `uGUICharacterEdit::isFlowAnimEnd` (`recompilation/src/DD_ONLINE/prog/uGUICharacterEdit.cpp`)
@@ -62,8 +63,7 @@ The reconstruction's own `load` ran over 484 files of the resource classes that 
 - `uGUIGainInfo::isEndAnimation` (`recompilation/src/DD_ONLINE/prog/uGUIGainInfo.cpp`)
 - `uGUIGainInfo::updateIn` (`recompilation/src/DD_ONLINE/prog/uGUIGainInfo.cpp`)
 - `uGUIItemAppraise::setProcess` (`recompilation/src/DD_ONLINE/prog/uGUIItemAppraise.cpp`)
-- `uGUIJobSelect::moveInput` (`recompilation/src/DD_ONLINE/prog/uGUIJobSelect.cpp`)
-- and 6 more
+- and 8 more
 
 ## Related
 

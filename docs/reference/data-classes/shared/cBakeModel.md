@@ -77,10 +77,10 @@ The reconstruction's own `load` ran over 2,041 files of the resource classes tha
 - `cDDMaterialCtrl::cShaderDataWetOil::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
 - `cDDMaterialCtrl::setCommonState` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
 - `cpBakeJoint::move` (`recompilation/src/DD_ONLINE/prog/cpBakeJoint.cpp`)
+- `cpEquip::applyAllArmorMontage` (`recompilation/src/DD_ONLINE/prog/cpEquip.cpp`)
 - `cpEquip::cEquipInfo::getBakeModel` (`recompilation/src/DD_ONLINE/prog/cpEquip.cpp`)
 - `cpEquip::cEquipInfo::getMaterial` (`recompilation/src/DD_ONLINE/prog/cpEquip.cpp`)
-- `cpEquip::cEquipInfo::getMaterialNum` (`recompilation/src/DD_ONLINE/prog/cpEquip.cpp`)
-- and 4 more
+- and 6 more
 
 ## Related
 

@@ -26,6 +26,7 @@ No field holds a printed value.
 
 ## Where the code reads it
 
+- `cpChantCommand::requestChantCommand` (`recompilation/src/DD_ONLINE/prog/cpChantCommand.cpp`)
 - `rMagicCommandWord::loadData` (`recompilation/src/DD_ONLINE/prog/rMagicCommandWord.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rMagicCommandWord`, which the export leaves out
 

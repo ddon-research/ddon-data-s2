@@ -144,22 +144,22 @@ A struct of 108 bytes (0x6c); no base.
 - `cParticleGenerator::setBaseMap` (`recompilation/src/XFramework/cParticleGenerator.cpp`)
 - `cParticleGeneratorFilter::updateParticleRadialBlurFilterLoop` (`recompilation/src/XFramework/cParticleGeneratorFilter.cpp`)
 - `cSwingModel::setDepthBiasTexture` (`recompilation/src/XFramework/cSwing.cpp`)
+- `cTalkStateOrbPlPowerUp2::routineMain` (`recompilation/src/DD_ONLINE/prog/cTalkStateOrbPlPowerUp2.cpp`)
+- `cTalkStateOrbPlPowerUp::routineMain` (`recompilation/src/DD_ONLINE/prog/cTalkStateOrbPlPowerUp.cpp`)
 - `cpCharacterEdit::setupEyebrow` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `cpCharacterEdit::setupMakeup` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `cpCharacterEdit::setupScar` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `nGUI::Draw::setTexture` (`recompilation/src/XFramework/nGUIDraw.cpp`)
+- `rCloud::load` (`recompilation/src/XFramework/rCloud.cpp`)
 - `rEffect2D::ResourceInfo::createTexture` (`recompilation/src/XFramework/rEffect2D.cpp`)
 - `rEffect2D::setupResourceInfo` (`recompilation/src/XFramework/rEffect2D.cpp`)
 - `rEffectList::ResourceInfo::createTexture` (`recompilation/src/XFramework/rEffectList.cpp`)
-- `rEffectList::ResourceInfo::getTextureInvH` (`recompilation/src/XFramework/rEffectList.cpp`)
-- `rEffectList::ResourceInfo::getTextureInvW` (`recompilation/src/XFramework/rEffectList.cpp`)
 - `rGUI::replaceTexture` (`recompilation/src/XFramework/rGUI.cpp`)
 - `rGUI::setData` (`recompilation/src/XFramework/rGUI.cpp`)
 - `rGUIFont::load` (`recompilation/src/XFramework/rGUIFont.cpp`)
 - `rGrass::cSetting::load` (`recompilation/src/XFramework/rGrass.cpp`)
 - `rGrass::cSetting::setAlbedoTexture` (`recompilation/src/XFramework/rGrass.cpp`)
-- `rGrass::cSetting::setMaskTexture` (`recompilation/src/XFramework/rGrass.cpp`)
-- and 73 more
+- and 81 more
 
 <!-- data-model:generated end -->
 

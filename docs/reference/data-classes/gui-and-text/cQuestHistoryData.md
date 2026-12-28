@@ -34,6 +34,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 - `rQuestHistoryData::loadData` (`recompilation/src/DD_ONLINE/prog/rQuestHistoryData.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rQuestHistoryData`, which the export leaves out
+- `uGUIQuestHistory::createList` (`recompilation/src/DD_ONLINE/prog/uGUIQuestHistory.cpp`)
 
 ## Related
 

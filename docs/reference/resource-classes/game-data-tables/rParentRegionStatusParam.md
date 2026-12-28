@@ -116,13 +116,18 @@ No data members.
 ### Readers
 
 - `cParentRegionStatus::setParamFromRes` (`recompilation/src/DD_ONLINE/prog/cParentRegionStatus.cpp`)
+- `cpEmParamCtrl::calcBlpMax` (`recompilation/src/DD_ONLINE/prog/cpEmParamCtrl.cpp`)
+- `cpEmParamCtrl::calcDownMax` (`recompilation/src/DD_ONLINE/prog/cpEmParamCtrl.cpp`)
+- `cpEmParamCtrl::calcHpMax` (`recompilation/src/DD_ONLINE/prog/cpEmParamCtrl.cpp`)
 - `cpEmParamCtrl::calcRageShrinkMax` (`recompilation/src/DD_ONLINE/prog/cpEmParamCtrl.cpp`)
+- `cpEmParamCtrl::calcShakeMax` (`recompilation/src/DD_ONLINE/prog/cpEmParamCtrl.cpp`)
 - `cpEmParamCtrl::calcShpMax` (`recompilation/src/DD_ONLINE/prog/cpEmParamCtrl.cpp`)
 - `cpHpDamageCtrl::initParentRegion` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
 - `cpHpDamageCtrl::setResParentRegion` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
 - `rTbl2<cParentRegionStatusParam>::allocData` (`recompilation/src/DD_ONLINE/prog/rRegionStatusParam.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rParentRegionStatusParam`, which the export leaves out
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rParentRegionStatusParam`, which the export leaves out
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 - `uHuman::setupBeforeContext` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 - `uHumanEnemy::registResourceCore` (`recompilation/src/DD_ONLINE/prog/uHumanEnemy.cpp`)
 

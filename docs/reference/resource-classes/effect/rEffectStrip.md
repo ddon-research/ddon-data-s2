@@ -131,6 +131,7 @@ A struct of 32 bytes (0x20); no base.
 - `cParticleGenerator::calcRangeStripOfsPathSpline` (`recompilation/src/XFramework/cParticleGenerator.cpp`)
 - `cParticleGenerator::calcRangeStripOfsVertex` (`recompilation/src/XFramework/cParticleGenerator.cpp`)
 - `cParticleGenerator::initRangeStripOfsModel` (`recompilation/src/XFramework/cParticleGenerator.cpp`)
+- `cParticleGenerator::initRangeStripOfsPathCommon` (`recompilation/src/XFramework/cParticleGenerator.cpp`)
 - `cParticleGenerator::initRangeStripOfsVertex` (`recompilation/src/XFramework/cParticleGenerator.cpp`)
 - `cParticleGenerator::updateParticleMovePathStripDistance` (`recompilation/src/XFramework/cParticleGenerator.cpp`)
 - `rEffectList::ResourceInfo::createGeneratorResources` (`recompilation/src/XFramework/rEffectList.cpp`)

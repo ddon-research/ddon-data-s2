@@ -947,9 +947,11 @@ No data members.
 
 ### Readers
 
+- `aStage::setTutorialEquip` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
 - `cCraftParam::copyParam` (`recompilation/src/DD_ONLINE/prog/cItemParam.cpp`)
 - `cCraftParam::getElementParam` (`recompilation/src/DD_ONLINE/prog/cItemParam.cpp`)
 - `cCraftParam::setPlusParam` (`recompilation/src/DD_ONLINE/prog/cItemParam.cpp`)
+- `cCraftRecipe::createUpGradeListCategory` (`recompilation/src/DD_ONLINE/prog/cCraftRecipe.cpp`)
 - `cEquipData::calcAbilityElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
 - `cEquipData::calcAttackUpElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
 - `cEquipData::calcAwakeningWeightLightryElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
@@ -970,9 +972,7 @@ No data members.
 - `cEquipData::calcFallBlindSavUpElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
 - `cEquipData::calcFallDefSavUpElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
 - `cEquipData::calcFallDefenceDefUpElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
-- `cEquipData::calcFallFireDefUpElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
-- `cEquipData::calcFallFireSavUpElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
-- and 189 more
+- and 248 more
 
 <!-- data-model:generated end -->
 

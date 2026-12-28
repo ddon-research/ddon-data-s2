@@ -130,6 +130,7 @@ No data members.
 
 ### Readers
 
+- `aStage::loadStageResource` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
 - `cQuestResourceManager::cQuestResource::loadExmineData` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
 - `cQuestResourceManager::cQuestResource::loadMessageData` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
 - `cTalkMsgData::addDispPageNo` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
@@ -146,9 +147,12 @@ No data members.
 - `cTalkMsgData::setDispGrpNoFromGrpType` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
 - `cTalkMsgData::setDispGrpSerialNo` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
 - `cTalkMsgData::setMsgSetData` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
+- `cpTalk::loadMsgData` (`recompilation/src/DD_ONLINE/prog/cpTalk.cpp`)
 - `cpTalkPartnerPawn::loadMsgData` (`recompilation/src/DD_ONLINE/prog/cpTalkPartnerPawn.cpp`)
 - `cpTalkPawn::loadMsgData` (`recompilation/src/DD_ONLINE/prog/cpTalkPawn.cpp`)
 - `sAIPawnTalkMgr::cAIPawnTalkInfo::loadPawnTalkMsgData` (`recompilation/src/DD_ONLINE/prog/sAIPawnTalkMgr.cpp`)
+- `sClanKyoten::initPawnClanBaseTalkMsgDataCore` (`recompilation/src/DD_ONLINE/prog/sClanKyotenPawn.cpp`)
+- `sClanKyoten::initPawnExpeditionTalkMsgDataCore` (`recompilation/src/DD_ONLINE/prog/sClanKyotenPawn.cpp`)
 - `sGame::loadCommonData` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
 - `sNpcManager::initPawnTalkMsgDataCore` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 

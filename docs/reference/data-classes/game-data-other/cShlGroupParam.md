@@ -32,6 +32,8 @@ The reconstruction's own `load` ran over 329 files of the resource classes that 
 
 - `rShlParamList::getParam` (`recompilation/src/DD_ONLINE/prog/rShlParamList.cpp`)
 - `uDDOModel::registShlParamList` (`recompilation/src/DD_ONLINE/prog/uDDOModel.cpp`)
+- `uDDOModel::setCommonShlParamList` (`recompilation/src/DD_ONLINE/prog/uDDOModel.cpp`)
+- `uDDOModel::setShlParamList` (`recompilation/src/DD_ONLINE/prog/uDDOModel.cpp`)
 
 ## Related
 

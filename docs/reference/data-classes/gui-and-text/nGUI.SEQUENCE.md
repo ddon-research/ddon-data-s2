@@ -28,6 +28,7 @@ The reconstruction's own `load` ran over 484 files of the resource classes that 
 ## Where the code reads it
 
 - `cGUIObjRoot::setSequence` (`recompilation/src/XFramework/cGUIObject.cpp`)
+- `cGUIObjRoot::setSequenceId` (`recompilation/src/XFramework/cGUIObject.cpp`)
 - `rGUI::setData` (`recompilation/src/XFramework/rGUI.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rGUI`, which the export leaves out
 

@@ -31,12 +31,12 @@ Generated from the export's headers and rendered bodies; do not edit by hand.
 
 ### `cpJob02::cKaenKoromoInfo::eExecPhase`
 
-3 enumerators, 2 named by a rendered body; header `cpJob02.h`.
+3 enumerators, 3 named by a rendered body; header `cpJob02.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `eExecSetup` | 0 | 1 | `cpJob02::cKaenKoromoInfo::setup` |
-| `eExecUpdate` | 1 | 0 |  |
+| `eExecSetup` | 0 | 2 | `cpJob02::cKaenKoromoInfo::setup`, `cpJob02::cKaenKoromoInfo::update` |
+| `eExecUpdate` | 1 | 1 | `cpJob02::cKaenKoromoInfo::update` |
 | `eExecNone` | 2 | 1 | `cpJob02::cKaenKoromoInfo::clear` |
 
 ### `cpJob03::CHANGE_REASON`
@@ -52,25 +52,25 @@ Generated from the export's headers and rendered bodies; do not edit by hand.
 
 ### `cpJob04::CUSTOM_WORK_NORMAL_CURCLE_TYPE`
 
-3 enumerators, 0 named by a rendered body; header `cpJob04.h`.
+3 enumerators, 2 named by a rendered body; header `cpJob04.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `CUSTOM_WORK_NORMAL_NONE` | 0 | 0 |  |
-| `CUSTOM_WORK_NORMAL_HEAL` | 2 | 0 |  |
-| `CUSTOM_WORK_NORMAL_SAINT` | 4 | 0 |  |
+| `CUSTOM_WORK_NORMAL_HEAL` | 2 | 1 | `cpJob04::update` |
+| `CUSTOM_WORK_NORMAL_SAINT` | 4 | 1 | `cpJob04::update` |
 
 ### `cpJob04::CUSTOM_WORK_CUSTOM_CURCLE_TYPE`
 
-5 enumerators, 0 named by a rendered body; header `cpJob04.h`.
+5 enumerators, 4 named by a rendered body; header `cpJob04.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `CUSTOM_WORK_CUSTOM_NONE` | 0 | 0 |  |
-| `CUSTOM_WORK_CUSTOM_ATTACK` | 2 | 0 |  |
-| `CUSTOM_WORK_CUSTOM_DEFENCE` | 4 | 0 |  |
-| `CUSTOM_WORK_CUSTOM_IRON` | 8 | 0 |  |
-| `CUSTOM_WORK_CUSTOM_SOLACE` | 16 | 0 |  |
+| `CUSTOM_WORK_CUSTOM_ATTACK` | 2 | 1 | `cpJob04::update` |
+| `CUSTOM_WORK_CUSTOM_DEFENCE` | 4 | 1 | `cpJob04::update` |
+| `CUSTOM_WORK_CUSTOM_IRON` | 8 | 1 | `cpJob04::update` |
+| `CUSTOM_WORK_CUSTOM_SOLACE` | 16 | 1 | `cpJob04::update` |
 
 ### `cpJob05::CHANGE_ELEMENT_MODE`
 
@@ -107,7 +107,7 @@ Generated from the export's headers and rendered bodies; do not edit by hand.
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `WL_1` | 0 | 0 |  |
-| `WL_2` | 1 | 3 | `cpJob05::callSaintWallLoopEffect`, `cpJob05::callbackGuardEffect`, `cpJob05::setupSaintWall` |
+| `WL_2` | 1 | 4 | `cpJob05::callSaintWallLoopEffect`, `cpJob05::callbackGuardEffect`, `cpJob05::setupSaintWall` |
 
 ### `cpJob09::JOB09_SHL_TYPE`
 
@@ -118,8 +118,8 @@ Generated from the export's headers and rendered bodies; do not edit by hand.
 | `J09ST_UNDEFINED` | 0 | 1 | `cpJob09::addShl` |
 | `J09ST_CS_04` | 1 | 1 | `cJob09Custom04::createShl` |
 | `J09ST_CS_05` | 2 | 1 | `cJob09Custom05Finish::createShl` |
-| `J09ST_CS_06_LAND` | 3 | 1 | `cJob09Custom06::createShl` |
-| `J09ST_CS_06_AIR` | 4 | 1 | `cJob09Custom06Air::createShl` |
+| `J09ST_CS_06_LAND` | 3 | 2 | `cJob09Custom06::createShl`, `cJob09Custom06::requestShlSe` |
+| `J09ST_CS_06_AIR` | 4 | 2 | `cJob09Custom06Air::createShl`, `cJob09Custom06Air::requestShlSe` |
 | `J09ST_CS_07` | 5 | 1 | `cJob09Custom07::createShl` |
 | `J09ST_CS_10` | 6 | 1 | `cJob09Custom10ComAction::createShl` |
 
@@ -129,9 +129,9 @@ Generated from the export's headers and rendered bodies; do not edit by hand.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `GS_NONE` | 0 | 2 | `cStateJob09ElementChange::final`, `cStateJob09ElementChange::move` |
+| `GS_NONE` | 0 | 3 | `cStateJob09ElementChange::final`, `cStateJob09ElementChange::move`, `cpJob09::updateMedalType` |
 | `GS_MEDAL_CHANGE` | 1 | 0 |  |
-| `GS_ELEMENT_CHANGE` | 2 | 3 | `cStateJob09ElementChange::final`, `cStateJob09ElementChange::move`, `cpJob09::initElementChange` |
+| `GS_ELEMENT_CHANGE` | 2 | 4 | `cStateJob09ElementChange::final`, `cStateJob09ElementChange::move`, `cpJob09::initElementChange` |
 
 ### `cpJob09::ELEMENT_BUTTON`
 
@@ -150,18 +150,18 @@ Generated from the export's headers and rendered bodies; do not edit by hand.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `SPAlCHEMY_INPUT_TYPE_ATTACK1` | 0 | 1 | `cpJob09::after` |
-| `SPAlCHEMY_INPUT_TYPE_ATTACK2` | 1 | 1 | `cpJob09::after` |
+| `SPAlCHEMY_INPUT_TYPE_ATTACK1` | 0 | 3 | `cHumanActBase::init`, `cHumanActEnemyClimbBase::init`, `cpJob09::after` |
+| `SPAlCHEMY_INPUT_TYPE_ATTACK2` | 1 | 3 | `cHumanActBase::init`, `cHumanActEnemyClimbBase::init`, `cpJob09::after` |
 
 ### `cpJob09::SP_ALCHEMY_STAT`
 
-3 enumerators, 2 named by a rendered body; header `cpJob09.h`.
+3 enumerators, 3 named by a rendered body; header `cpJob09.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `STAT_LAND` | 0 | 0 |  |
-| `STAT_AIR` | 1 | 1 | `cpJob09::getSpAlchemyCorePos` |
-| `STAT_CLIMB` | 2 | 1 | `cpJob09::getSpAlchemyCorePos` |
+| `STAT_LAND` | 0 | 6 | `cHumanActBase::init`, `cHumanActEnemyClimbBase::init`, `cHumanCustomBase::init` |
+| `STAT_AIR` | 1 | 6 | `cHumanActBase::init`, `cHumanActBase::move`, `cHumanActEnemyClimbBase::init` |
+| `STAT_CLIMB` | 2 | 10 | `cHumanActBase::final`, `cHumanActBase::init`, `cHumanActBase::move` |
 
 ### `cpJob09::SPALCHEMY_INPUT_STATE`
 
@@ -179,9 +179,9 @@ Generated from the export's headers and rendered bodies; do not edit by hand.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `BOOST_MODE_NORMAL` | 0 | 6 | `cPrioThkCmdRetStaminaHealAct::checkHealJob10NormalSup`, `cpJob10::cSpiritManager::cSpiritState::getBoostMode`, `cpJob10::cSpiritManager::readContext` |
-| `BOOST_MODE_NUKE` | 1 | 9 | `cJob10ExecuteBoost::init`, `cPrioThkCmdRetStaminaHealAct::checkHealJob10NormalSup`, `cpJob10::BoostBoostProc` |
-| `BOOST_MODE_SUPPORT` | 2 | 9 | `cJob10AirSupportAct::init`, `cJob10ExecuteBoost::init`, `cJob10SupportAct::init` |
+| `BOOST_MODE_NORMAL` | 0 | 9 | `cPrioThkCmdRetStaminaHealAct::checkHealJob10NormalSup`, `cpJob10::cSpiritManager::cSpiritState::getBoostMode`, `cpJob10::cSpiritManager::decreaseSpirit` |
+| `BOOST_MODE_NUKE` | 1 | 11 | `cJob10Custom03Finish::move`, `cJob10Custom04Atk::move`, `cJob10ExecuteBoost::init` |
+| `BOOST_MODE_SUPPORT` | 2 | 14 | `cJob10AirSupportAct::init`, `cJob10Custom07Shl::init`, `cJob10Custom08Shot::init` |
 | `BOOST_MODE_BREAK` | 3 | 1 | `cStateJob10LimitBreak::final` |
 
 ### `cpJob10::CS08_SHL_SIZE`
@@ -190,12 +190,12 @@ Generated from the export's headers and rendered bodies; do not edit by hand.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `CS08_SHL_SIZE_1` | 0 | 1 | `cpJob10::getCs08ShlSize` |
-| `CS08_SHL_SIZE_2` | 1 | 1 | `cpJob10::getCs08ShlSize` |
-| `CS08_SHL_SIZE_3` | 2 | 1 | `cpJob10::getCs08ShlSize` |
-| `CS08_SHL_SIZE_4` | 3 | 1 | `cpJob10::getCs08ShlSize` |
-| `CS08_SHL_SIZE_5` | 4 | 1 | `cpJob10::getCs08ShlSize` |
-| `CS08_SHL_SIZE_6` | 5 | 1 | `cpJob10::getCs08ShlSize` |
+| `CS08_SHL_SIZE_1` | 0 | 2 | `cpJob10::getCs08ShlSize`, `cpShlSelectorJob10Cs08::initSub` |
+| `CS08_SHL_SIZE_2` | 1 | 2 | `cpJob10::getCs08ShlSize`, `cpShlSelectorJob10Cs08::initSub` |
+| `CS08_SHL_SIZE_3` | 2 | 2 | `cpJob10::getCs08ShlSize`, `cpShlSelectorJob10Cs08::initSub` |
+| `CS08_SHL_SIZE_4` | 3 | 2 | `cpJob10::getCs08ShlSize`, `cpShlSelectorJob10Cs08::initSub` |
+| `CS08_SHL_SIZE_5` | 4 | 2 | `cpJob10::getCs08ShlSize`, `cpShlSelectorJob10Cs08::initSub` |
+| `CS08_SHL_SIZE_6` | 5 | 2 | `cpJob10::getCs08ShlSize`, `cpShlSelectorJob10Cs08::initSub` |
 
 ### `cpJob10::RAMPAGE_TYPE`
 
@@ -218,7 +218,7 @@ Generated from the export's headers and rendered bodies; do not edit by hand.
 
 ### `uGUISkill::SKL_GUIDE_BIT`
 
-9 enumerators, 0 named by a rendered body; header `uGUISkill.h`.
+9 enumerators, 2 named by a rendered body; header `uGUISkill.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -229,8 +229,8 @@ Generated from the export's headers and rendered bodies; do not edit by hand.
 | `SKL_CHANGE` | 16 | 0 |  |
 | `SKL_CHG_SET` | 32 | 0 |  |
 | `SKL_GROUP_SWITCH` | 64 | 0 |  |
-| `SKL_CHANGE_PP_MODE` | 128 | 0 |  |
-| `SKL_BIT_MAX` | 8 | 0 |  |
+| `SKL_CHANGE_PP_MODE` | 128 | 1 | `uGUISkill::adjustJobCursor` |
+| `SKL_BIT_MAX` | 8 | 1 | `uGUISkill::uGUISkill` |
 
 ### `uGUIJobSelect::PR`
 
@@ -238,10 +238,10 @@ Generated from the export's headers and rendered bodies; do not edit by hand.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `PR_SELECT` | 0 | 10 | `uGUIEntryBoard::evCtrlBtnClick`, `uGUIEntryBoardInfo::evCtrlClick`, `uGUIEntryBoardInfo::evCtrlDecide` |
+| `PR_SELECT` | 0 | 12 | `uGUIEntryBoard::evCtrlBtnClick`, `uGUIEntryBoardInfo::evCtrlClick`, `uGUIEntryBoardInfo::evCtrlDecide` |
 | `PR_WARNING` | 1 | 2 | `uGUIJobSelect::moveEvent`, `uGUIJobSelect::moveInput` |
 | `PR_END` | 2 | 6 | `uGUICharacterEdit::moveDialog`, `uGUICharacterEdit::moveDialogExit`, `uGUICharacterEdit::setProc` |
-| `PR_MAX` | 3 | 2 | `uGUICharacterEdit::getVPos`, `uGUICharacterEdit::moveInput` |
+| `PR_MAX` | 3 | 4 | `uGUICharacterEdit::evCtrlMouseClickMain`, `uGUICharacterEdit::getVPos`, `uGUICharacterEdit::moveInput` |
 
 ### `uGUIJobSelect::EDIT_DIALOG_ROUTINE`
 
@@ -277,7 +277,7 @@ Generated from the export's headers and rendered bodies; do not edit by hand.
 
 ### `nHuman::ACT_NO_JOB`
 
-298 enumerators, 52 named by a rendered body; header `generated/shared/nHuman.h`.
+298 enumerators, 98 named by a rendered body; header `generated/shared/nHuman.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -285,27 +285,27 @@ Generated from the export's headers and rendered bodies; do not edit by hand.
 | `ACT_JOB_01_BASE_S_02` | 8193 | 0 |  |
 | `ACT_JOB_01_BASE_S_03` | 8194 | 0 |  |
 | `ACT_JOB_01_BASE_L_CHARGE_00` | 8195 | 0 |  |
-| `ACT_JOB_01_BASE_L_CHARGE_01` | 8196 | 1 | `cJob01AttackL_Charge_Loop::init` |
+| `ACT_JOB_01_BASE_L_CHARGE_01` | 8196 | 3 | `cJob01AttackL_Charge_Loop::init`, `cStateActJob01AttackL::init`, `cStateActJob01AttackL::setKeyCommand` |
 | `ACT_JOB_01_BASE_L_CHARGE_BEGIN` | 8197 | 0 |  |
 | `ACT_JOB_01_BASE_L_CHARGE_LOOP` | 8198 | 0 |  |
 | `ACT_JOB_01_BASE_AIR_S` | 8199 | 0 |  |
 | `ACT_JOB_01_BASE_AIR_L_00` | 8200 | 0 |  |
 | `ACT_JOB_01_BASE_AIR_L_01` | 8201 | 0 |  |
-| `ACT_JOB_01_GUARD_START` | 8202 | 0 |  |
+| `ACT_JOB_01_GUARD_START` | 8202 | 2 | `cStateJob01Guard::move`, `cpJob01::updateGuardInfo` |
 | `ACT_JOB_01_GUARD_START_SP` | 8203 | 0 |  |
 | `ACT_JOB_01_GUARD_END` | 8204 | 0 |  |
-| `ACT_JOB_01_GUARD_JUMP` | 8205 | 0 |  |
-| `ACT_JOB_01_GUARD_LAND` | 8206 | 0 |  |
-| `ACT_JOB_01_GUARD` | 8207 | 0 |  |
-| `ACT_JOB_01_GUARD_AIR_START` | 8208 | 0 |  |
+| `ACT_JOB_01_GUARD_JUMP` | 8205 | 1 | `cpJob01::updateGuardInfo` |
+| `ACT_JOB_01_GUARD_LAND` | 8206 | 1 | `cStateJob01Guard::init` |
+| `ACT_JOB_01_GUARD` | 8207 | 2 | `cStateJob01Guard::init`, `cpJob01::updateGuardInfo` |
+| `ACT_JOB_01_GUARD_AIR_START` | 8208 | 2 | `cStateJob01Guard::move`, `cpJob01::updateGuardInfo` |
 | `ACT_JOB_01_GUARD_AIR_END` | 8209 | 0 |  |
-| `ACT_JOB_01_GUARD_REACTION` | 8210 | 0 |  |
-| `ACT_JOB_01_GUARD_AIR_REACTION` | 8211 | 0 |  |
+| `ACT_JOB_01_GUARD_REACTION` | 8210 | 1 | `cpJob01::updateGuardInfo` |
+| `ACT_JOB_01_GUARD_AIR_REACTION` | 8211 | 1 | `cpJob01::updateGuardInfo` |
 | `ACT_JOB_01_GUARD_COUNTER` | 8212 | 0 |  |
 | `ACT_JOB_01_GUARD_COUNTER_AIR` | 8213 | 0 |  |
 | `ACT_JOB_01_GUARD_COUNTER_HMEM` | 8214 | 0 |  |
-| `ACT_JOB_01_CLIMB_ENEMY_ATTACK_LOOP` | 8215 | 0 |  |
-| `ACT_JOB_01_CLIMB_ENEMY_ATTACK_END` | 8216 | 0 |  |
+| `ACT_JOB_01_CLIMB_ENEMY_ATTACK_LOOP` | 8215 | 1 | `cJob01Custom13::init` |
+| `ACT_JOB_01_CLIMB_ENEMY_ATTACK_END` | 8216 | 1 | `cJob01ClimeEnemyAttackLoop::move` |
 | `ACT_JOB_01_DELAY_COMBO` | 8217 | 0 |  |
 | `ACT_JOB_01_DELAY_COMBO_1` | 8218 | 0 |  |
 | `ACT_JOB_01_DELAY_COMBO_2` | 8219 | 0 |  |
@@ -321,8 +321,8 @@ Generated from the export's headers and rendered bodies; do not edit by hand.
 | `ACT_JOB_02_BASE_AIR_S_01` | 8198 | 0 |  |
 | `ACT_JOB_02_BASE_AIR_L_00` | 8199 | 0 |  |
 | `ACT_JOB_02_BASE_AIR_L_LAND_00` | 8200 | 1 | `cJob02Custom14_ZentyuLoop::init` |
-| `ACT_JOB_02_BASE_EVASION_00` | 8201 | 1 | `cPawnActInterEscapeNotice::updateTypeEvasion` |
-| `ACT_JOB_02_BASE_EVASION_FALL` | 8202 | 0 |  |
+| `ACT_JOB_02_BASE_EVASION_00` | 8201 | 2 | `cPawnActInterEscapeNotice::updateTypeEvasion`, `cpJob02::callbackDamageTest` |
+| `ACT_JOB_02_BASE_EVASION_FALL` | 8202 | 1 | `cJob02Evasion00::init` |
 | `ACT_JOB_02_SECOND_JUMP_VERT` | 8203 | 1 | `uHuman::checkCliffHang` |
 | `ACT_JOB_02_SECOND_JUMP` | 8204 | 1 | `uHuman::checkCliffHang` |
 | `ACT_JOB_02_FALL_FROM_CS06_VERT` | 8205 | 0 |  |
@@ -337,7 +337,7 @@ Generated from the export's headers and rendered bodies; do not edit by hand.
 | `ACT_JOB_02_WIRE_JUMP_AIR` | 8214 | 2 | `cpJob02::updateLockOnMode`, `uHuman::checkCliffHang` |
 | `ACT_JOB_02_WIRE_READY_END` | 8215 | 0 |  |
 | `ACT_JOB_02_WIRE_LAND` | 8216 | 0 |  |
-| `ACT_JOB_02_WIRE_JUMPHIT_KICK` | 8217 | 1 | `cpJob02::updateLockOnMode` |
+| `ACT_JOB_02_WIRE_JUMPHIT_KICK` | 8217 | 2 | `cPawnActInterMove::updateInterEx`, `cpJob02::updateLockOnMode` |
 | `ACT_JOB_02_WIRE_JUMPHIT_LAND` | 8218 | 0 |  |
 | `ACT_JOB_02_WIRE_JUMPNO_HIT_LAND` | 8219 | 0 |  |
 | `ACT_JOB_02_WIRE_JUMP_ATTACK_S` | 8220 | 0 |  |
@@ -383,21 +383,21 @@ Generated from the export's headers and rendered bodies; do not edit by hand.
 | `ACT_JOB_03_CLIMB_ATTACK_END` | 8205 | 0 |  |
 | `_ACT_JOB_03_JOB_NUM` | 8206 | 0 |  |
 | `ACT_JOB_03_JOB_NUM` | 14 | 0 |  |
-| `ACT_JOB_04_BASE_PRE_S` | 8192 | 0 |  |
-| `ACT_JOB_04_BASE_S_LV1` | 8193 | 0 |  |
-| `ACT_JOB_04_BASE_S_LV2` | 8194 | 0 |  |
-| `ACT_JOB_04_BASE_S_LV3` | 8195 | 0 |  |
-| `ACT_JOB_04_BASE_AIR_PRE_S` | 8196 | 0 |  |
-| `ACT_JOB_04_BASE_AIR_S` | 8197 | 0 |  |
+| `ACT_JOB_04_BASE_PRE_S` | 8192 | 1 | `uShlJob04CS14::updateSub` |
+| `ACT_JOB_04_BASE_S_LV1` | 8193 | 1 | `uShlJob04CS14::updateSub` |
+| `ACT_JOB_04_BASE_S_LV2` | 8194 | 1 | `uShlJob04CS14::updateSub` |
+| `ACT_JOB_04_BASE_S_LV3` | 8195 | 1 | `uShlJob04CS14::updateSub` |
+| `ACT_JOB_04_BASE_AIR_PRE_S` | 8196 | 1 | `uShlJob04CS14::updateSub` |
+| `ACT_JOB_04_BASE_AIR_S` | 8197 | 1 | `uShlJob04CS14::updateSub` |
 | `ACT_JOB_04_BASE_L_ARIA` | 8198 | 0 |  |
 | `ACT_JOB_04_BASE_PRE_L` | 8199 | 0 |  |
 | `ACT_JOB_04_BASE_L` | 8200 | 3 | `cPawnActInterActBindAnchor::initInter`, `cPawnActInterSearchCorePoint::updateInterJob04`, `cPawnActInterSearchMaskPoint::updateInterJob04` |
 | `ACT_JOB_04_BASE_L_END` | 8201 | 0 |  |
 | `ACT_JOB_04_BASE_AIR_L_END` | 8202 | 0 |  |
-| `ACT_JOB_04_PRE_CLIMEB_HEAL` | 8203 | 0 |  |
-| `ACT_JOB_04_PRE_CLIMEB_SAINT` | 8204 | 1 | `uHuman::isLimitedSaintCircle` |
-| `ACT_JOB_04_FLOATING` | 8205 | 0 |  |
-| `ACT_JOB_04_VERTICAL_FLOATING` | 8206 | 0 |  |
+| `ACT_JOB_04_PRE_CLIMEB_HEAL` | 8203 | 1 | `cJob04PreClimbEnemyAttack::move` |
+| `ACT_JOB_04_PRE_CLIMEB_SAINT` | 8204 | 2 | `cJob04PreClimbEnemyAttack::move`, `uHuman::isLimitedSaintCircle` |
+| `ACT_JOB_04_FLOATING` | 8205 | 1 | `cContextPlayerInfo::checkValidAbility` |
+| `ACT_JOB_04_VERTICAL_FLOATING` | 8206 | 1 | `cContextPlayerInfo::checkValidAbility` |
 | `ACT_JOB_04_SOUL_IMPACT` | 8207 | 0 |  |
 | `ACT_JOB_04_SAINT_CIRCLE` | 8208 | 1 | `uHuman::isLimitedSaintCircle` |
 | `ACT_JOB_04_SAINT_CIRCLE_SHOT_PRE` | 8209 | 1 | `uHuman::isLimitedSaintCircle` |
@@ -405,52 +405,52 @@ Generated from the export's headers and rendered bodies; do not edit by hand.
 | `ACT_JOB_04_SAINT_CIRCLE_END` | 8211 | 0 |  |
 | `ACT_JOB_04_SAINT_CIRCLE_AIR_END` | 8212 | 0 |  |
 | `ACT_JOB_04_CIRCLE_SHIFT_BEGIN` | 8213 | 0 |  |
-| `ACT_JOB_04_CIRCLE_SHIFT` | 8214 | 0 |  |
+| `ACT_JOB_04_CIRCLE_SHIFT` | 8214 | 1 | `cpJob04::circleHateProc` |
 | `ACT_JOB_04_CIRCLE_SHIFT_END` | 8215 | 0 |  |
 | `ACT_JOB_04_ALL_CIRCLE_END` | 8216 | 0 |  |
 | `ACT_JOB_04_ALL_CIRCLE_AIR_END` | 8217 | 0 |  |
 | `_ACT_JOB_04_JOB_NUM` | 8218 | 0 |  |
 | `ACT_JOB_04_JOB_NUM` | 26 | 0 |  |
-| `ACT_JOB_05_BASE_S_01` | 8192 | 0 |  |
-| `ACT_JOB_05_BASE_S_02` | 8193 | 0 |  |
+| `ACT_JOB_05_BASE_S_01` | 8192 | 1 | `cpJob05::checkSkillLevel` |
+| `ACT_JOB_05_BASE_S_02` | 8193 | 1 | `cpJob05::checkSkillLevel` |
 | `ACT_JOB_05_BASE_AIR_S_01` | 8194 | 0 |  |
 | `ACT_JOB_05_PROVOKE_START` | 8195 | 0 |  |
-| `ACT_JOB_05_PROVOKE_LOOP_00` | 8196 | 0 |  |
+| `ACT_JOB_05_PROVOKE_LOOP_00` | 8196 | 2 | `cPawnActInterActNo::checkEndCheckSpAttract`, `cStateJob05Provoke::init` |
 | `ACT_JOB_05_PROVOKE_END_00` | 8197 | 0 |  |
 | `ACT_JOB_05_PROVOKE_LOOP_AIR` | 8198 | 0 |  |
 | `ACT_JOB_05_PROVOKE_END_AIR` | 8199 | 0 |  |
 | `ACT_JOB_05_PROVOKE_LAND` | 8200 | 0 |  |
-| `ACT_JOB_05_GUARD_START` | 8201 | 0 |  |
+| `ACT_JOB_05_GUARD_START` | 8201 | 1 | `cStateJob05Guard::move` |
 | `ACT_JOB_05_GUARD_END` | 8202 | 0 |  |
 | `ACT_JOB_05_GUARD_JUMP` | 8203 | 0 |  |
-| `ACT_JOB_05_GUARD_LAND` | 8204 | 0 |  |
-| `ACT_JOB_05_GUARD` | 8205 | 0 |  |
-| `ACT_JOB_05_GUARD_AIR_START` | 8206 | 0 |  |
+| `ACT_JOB_05_GUARD_LAND` | 8204 | 1 | `cStateJob05Guard::init` |
+| `ACT_JOB_05_GUARD` | 8205 | 1 | `cStateJob05Guard::init` |
+| `ACT_JOB_05_GUARD_AIR_START` | 8206 | 1 | `cStateJob05Guard::move` |
 | `ACT_JOB_05_GUARD_AIR_END` | 8207 | 0 |  |
 | `ACT_JOB_05_GUARD_AIR_REACTION` | 8208 | 0 |  |
 | `ACT_JOB_05_GUARD_AUTO_REACTION` | 8209 | 0 |  |
 | `ACT_JOB_05_GUARD_AUTO_AIR_REACTION` | 8210 | 0 |  |
 | `ACT_JOB_05_GUARD_AIR` | 8211 | 0 |  |
 | `ACT_JOB_05_GUARD_JUST_AIR_REACTION` | 8212 | 0 |  |
-| `ACT_JOB_05_GC_HATE_ATTACK_PRE` | 8213 | 0 |  |
-| `ACT_JOB_05_GC_HATE_ATTACK` | 8214 | 0 |  |
-| `ACT_JOB_05_GC_BACK_STEP` | 8215 | 0 |  |
+| `ACT_JOB_05_GC_HATE_ATTACK_PRE` | 8213 | 2 | `cpJob05::checkGCAction`, `cpJob05::checkSkillLevel` |
+| `ACT_JOB_05_GC_HATE_ATTACK` | 8214 | 2 | `cPawnActInterGuardCancel::updateTypeGCHate`, `cpJob05::checkSkillLevel` |
+| `ACT_JOB_05_GC_BACK_STEP` | 8215 | 3 | `cPawnActInterGuardCancel::updateTypeGCBackStep`, `cpJob05::checkGCAction`, `cpJob05::checkSkillLevel` |
 | `ACT_JOB_05_ELEMENT_ATTACK_PRE` | 8216 | 0 |  |
 | `ACT_JOB_05_ELEMENT_ATTACK` | 8217 | 0 |  |
 | `ACT_JOB_05_ELEMENT_ATTACK_AIR_PRE` | 8218 | 0 |  |
 | `ACT_JOB_05_ELEMENT_ATTACK_AIR` | 8219 | 0 |  |
-| `ACT_JOB_05_ELEMENT_CHANGE_LOOP_A` | 8220 | 0 |  |
-| `ACT_JOB_05_ELEMENT_CHANGE_AIR_LOOP_A` | 8221 | 0 |  |
-| `ACT_JOB_05_ELEMENT_CHANGE_LOOP_B` | 8222 | 0 |  |
-| `ACT_JOB_05_ELEMENT_CHANGE_AIR_LOOP_B` | 8223 | 0 |  |
-| `ACT_JOB_05_ELEMENT_CHANGE_LAND_A` | 8224 | 0 |  |
-| `ACT_JOB_05_ELEMENT_CHANGE_LAND_B` | 8225 | 0 |  |
-| `ACT_JOB_05_ELEMENT_CHANGE_END` | 8226 | 0 |  |
-| `ACT_JOB_05_ELEMENT_CHANGE_AIR_END` | 8227 | 0 |  |
-| `ACT_JOB_05_ELEMENT_ENCHANT` | 8228 | 0 |  |
-| `ACT_JOB_05_ELEMENT_ENCHANT_WEEK` | 8229 | 0 |  |
+| `ACT_JOB_05_ELEMENT_CHANGE_LOOP_A` | 8220 | 3 | `cPawnActInterActEnchant::updateEnchantSelectSubJob05`, `cPawnActInterCommon::updateInter`, `cpJob05::getElementChangeLV` |
+| `ACT_JOB_05_ELEMENT_CHANGE_AIR_LOOP_A` | 8221 | 1 | `cPawnActInterCommon::updateInter` |
+| `ACT_JOB_05_ELEMENT_CHANGE_LOOP_B` | 8222 | 1 | `cPawnActInterCommon::updateInter` |
+| `ACT_JOB_05_ELEMENT_CHANGE_AIR_LOOP_B` | 8223 | 1 | `cPawnActInterCommon::updateInter` |
+| `ACT_JOB_05_ELEMENT_CHANGE_LAND_A` | 8224 | 1 | `cPawnActInterCommon::updateInter` |
+| `ACT_JOB_05_ELEMENT_CHANGE_LAND_B` | 8225 | 1 | `cPawnActInterCommon::updateInter` |
+| `ACT_JOB_05_ELEMENT_CHANGE_END` | 8226 | 2 | `cJob05ElementChangeEnd::move`, `cStateJob05ElementChange::move` |
+| `ACT_JOB_05_ELEMENT_CHANGE_AIR_END` | 8227 | 1 | `cStateJob05ElementChange::move` |
+| `ACT_JOB_05_ELEMENT_ENCHANT` | 8228 | 2 | `cJob05EelementEnchant::preInit`, `cPawnActInterActEnchant::updateEnchantSelectSubJob05` |
+| `ACT_JOB_05_ELEMENT_ENCHANT_WEEK` | 8229 | 1 | `cPawnActInterActEnchant::updateEnchantSelectSubJob05` |
 | `ACT_JOB_05_ELEMENT_ENCHANT_PRE` | 8230 | 0 |  |
-| `ACT_JOB_05_ELEMENT_ENCHANT_AIR` | 8231 | 0 |  |
+| `ACT_JOB_05_ELEMENT_ENCHANT_AIR` | 8231 | 1 | `cJob05EelementEnchantAir::preInit` |
 | `ACT_JOB_05_ELEMENT_ENCHANT_AIR_WEEK` | 8232 | 0 |  |
 | `ACT_JOB_05_ELEMENT_ENCHANT_AIR_PRE` | 8233 | 0 |  |
 | `ACT_JOB_05_CLIMB_ENEMY_ATTACK_START` | 8234 | 0 |  |
@@ -473,10 +473,10 @@ Generated from the export's headers and rendered bodies; do not edit by hand.
 | `ACT_JOB_06_CLIMB_ATTACK_PRE` | 8203 | 0 |  |
 | `ACT_JOB_06_CLIMB_ATTACK` | 8204 | 1 | `cJob06PreClimbEnemyAttack::move` |
 | `ACT_JOB_06_CLIMB_ATTACK_END` | 8205 | 0 |  |
-| `ACT_JOB_06_FLOATING` | 8206 | 0 |  |
-| `ACT_JOB_06_VERTICAL_FLOATING` | 8207 | 0 |  |
+| `ACT_JOB_06_FLOATING` | 8206 | 1 | `cContextPlayerInfo::checkValidAbility` |
+| `ACT_JOB_06_VERTICAL_FLOATING` | 8207 | 1 | `cContextPlayerInfo::checkValidAbility` |
 | `ACT_JOB_06_BACKSTEP` | 8208 | 2 | `cPawnActInterEscapeNotice::calcEscaleTypeNotice1BackStep`, `cPawnActInterEscapeNotice::updateTypeBackStep` |
-| `ACT_JOB_06_BACKSTEP_NEXT` | 8209 | 1 | `cpChantCommand::move` |
+| `ACT_JOB_06_BACKSTEP_NEXT` | 8209 | 4 | `cHmMagicChantCustomBegin::init`, `cHmMagicChantCustomNextChant::init`, `cJob06BackStep::move` |
 | `_ACT_JOB_06_JOB_NUM` | 8210 | 0 |  |
 | `ACT_JOB_06_JOB_NUM` | 18 | 0 |  |
 | `ACT_JOB_07_BASE_S_01` | 8192 | 0 |  |
@@ -492,15 +492,15 @@ Generated from the export's headers and rendered bodies; do not edit by hand.
 | `ACT_JOB_07_BASE_L_CHARGE` | 8202 | 1 | `cpJob07::makeDamageAttackInfo` |
 | `ACT_JOB_07_BASE_L_CHARGE_NEXT` | 8203 | 0 |  |
 | `ACT_JOB_07_BASE_L_CHARGE_FINAL` | 8204 | 0 |  |
-| `ACT_JOB_07_BASE_L_RELEASE_C00_F00` | 8205 | 1 | `cpJob07::makeDamageAttackInfo` |
-| `ACT_JOB_07_BASE_L_RELEASE_C00_F01` | 8206 | 0 |  |
+| `ACT_JOB_07_BASE_L_RELEASE_C00_F00` | 8205 | 2 | `cStateActJob07AttackL::move`, `cpJob07::makeDamageAttackInfo` |
+| `ACT_JOB_07_BASE_L_RELEASE_C00_F01` | 8206 | 1 | `cStateActJob07AttackL::move` |
 | `ACT_JOB_07_BASE_L_RELEASE_C01_F00` | 8207 | 0 |  |
 | `ACT_JOB_07_BASE_L_RELEASE_C01_F01` | 8208 | 0 |  |
 | `ACT_JOB_07_BASE_L_RELEASE_C01_F02` | 8209 | 0 |  |
 | `ACT_JOB_07_BASE_L_RELEASE_C01_F00_JUST` | 8210 | 0 |  |
 | `ACT_JOB_07_BASE_L_RELEASE_C01_F01_JUST` | 8211 | 0 |  |
 | `ACT_JOB_07_BASE_L_RELEASE_C01_F02_JUST` | 8212 | 1 | `cpJob07::makeDamageAttackInfo` |
-| `ACT_JOB_07_ENDURE` | 8213 | 1 | `cPawnActInterBase::MyDTI::MyDTI` |
+| `ACT_JOB_07_ENDURE` | 8213 | 1 | `cPawnActInterDisableMgr::getDTI` |
 | `ACT_JOB_07_CLIMB_ENEMY_ATTACK_START` | 8214 | 0 |  |
 | `ACT_JOB_07_CLIMB_ENEMY_ATTACK_START_NEXT` | 8215 | 0 |  |
 | `ACT_JOB_07_CLIMB_ENEMY_ATTACK` | 8216 | 0 |  |
@@ -521,7 +521,7 @@ Generated from the export's headers and rendered bodies; do not edit by hand.
 | `ACT_JOB_08_KICK_AIR_BACK` | 8200 | 0 |  |
 | `_ACT_JOB_08_JOB_NUM` | 8201 | 0 |  |
 | `ACT_JOB_08_JOB_NUM` | 9 | 0 |  |
-| `ACT_JOB_09_ATTACK_S_1` | 8192 | 0 |  |
+| `ACT_JOB_09_ATTACK_S_1` | 8192 | 1 | `cJob09AttackS::move` |
 | `ACT_JOB_09_ATTACK_S_2` | 8193 | 0 |  |
 | `ACT_JOB_09_ATTACK_S_3` | 8194 | 0 |  |
 | `ACT_JOB_09_RELEASE_ALCHEMY_PRE` | 8195 | 0 |  |
@@ -530,7 +530,7 @@ Generated from the export's headers and rendered bodies; do not edit by hand.
 | `ACT_JOB_09_RELEASE_ALCHEMY_AIR` | 8198 | 0 |  |
 | `ACT_JOB_09_AVOID_ALCHEMY` | 8199 | 0 |  |
 | `ACT_JOB_09_AVOID_ALCHEMY_WITH_LEVER` | 8200 | 0 |  |
-| `ACT_JOB_09_SP_ALCHEMY_START` | 8201 | 1 | `cpJob09::after` |
+| `ACT_JOB_09_SP_ALCHEMY_START` | 8201 | 3 | `cpJob09::after`, `nGUIActionPalette::getMsgIdxNormalSkill`, `uGUIFKeyPalette::getMsgIdxNormalSkill` |
 | `ACT_JOB_09_SP_ALCHEMY_LOOP` | 8202 | 0 |  |
 | `ACT_JOB_09_SP_ALCHEMY_FINISH` | 8203 | 0 |  |
 | `ACT_JOB_09_SP_ALCHEMY_STOP` | 8204 | 0 |  |
@@ -547,7 +547,7 @@ Generated from the export's headers and rendered bodies; do not edit by hand.
 | `ACT_JOB_09_DELAY_ATTACK_1` | 8215 | 0 |  |
 | `ACT_JOB_09_DELAY_ATTACK_2` | 8216 | 0 |  |
 | `ACT_JOB_09_DELAY_ATTACK_3` | 8217 | 0 |  |
-| `ACT_JOB_09_SECOND_JUMP` | 8218 | 1 | `uHuman::checkCliffHang` |
+| `ACT_JOB_09_SECOND_JUMP` | 8218 | 2 | `cpJob09::checkCndEnableSecondJump`, `uHuman::checkCliffHang` |
 | `_ACT_JOB_09_JOB_NUM` | 8219 | 0 |  |
 | `ACT_JOB_09_JOB_NUM` | 27 | 0 |  |
 | `ACT_JOB_10_ATTACK_S_1` | 8192 | 0 |  |
@@ -566,8 +566,8 @@ Generated from the export's headers and rendered bodies; do not edit by hand.
 | `ACT_JOB_10_AIR_SUPPORT` | 8205 | 0 |  |
 | `ACT_JOB_10_CLIMB_ATTACK` | 8206 | 0 |  |
 | `ACT_JOB_10_CLIMB_ATTACK_END` | 8207 | 0 |  |
-| `ACT_JOB_10_NUKE_BOOST_MODE` | 8208 | 1 | `cpJob10::callbackFantasticBoost` |
-| `ACT_JOB_10_SUPPORT_BOOST_MODE` | 8209 | 0 |  |
+| `ACT_JOB_10_NUKE_BOOST_MODE` | 8208 | 2 | `cpJob10::cSpiritManager::decreaseSpirit`, `cpJob10::callbackFantasticBoost` |
+| `ACT_JOB_10_SUPPORT_BOOST_MODE` | 8209 | 1 | `cpJob10::cSpiritManager::decreaseSpirit` |
 | `ACT_JOB10_RAMPAGE_BEGIN` | 8210 | 0 |  |
 | `ACT_JOB10_RAMPAGE_BEGIN_LAND` | 8211 | 0 |  |
 | `ACT_JOB10_RAMPAGE_SMALL` | 8212 | 0 |  |
@@ -597,19 +597,19 @@ Generated from the export's headers and rendered bodies; do not edit by hand.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `JOB_ID_NONE` | 255 | 57 | `cContextPlayerInfo::getDefenseTotal`, `cGUIUtility::GetValidJobId`, `cHumanActBase::changeJobCommonMotion` |
-| `JOB_ID_ERROR` | 0 | 6 | `cContextPlayerInfo::getDefenseTotal`, `cContextPlayerInfo::resetCustomSkillLv`, `cContextPlayerInfo::setNormalSkillLvJob` |
-| `JOB_ID_TOP` | 1 | 35 | `cCharacterData::stPawnData::setDefaultData`, `cContextPlayerInfo::getDefenseTotal`, `cQuestTask::cQuestProcess::checkJobLevelLess` |
-| `JOB_ID_01` | 1 | 12 | `cCharacterData::stPawnData::setDefaultData`, `cPawnActInterActRapid::isLoopEnd`, `cPawnActInterDamage::isUseEngetsu` |
-| `JOB_ID_02` | 2 | 14 | `cPawnActInterActRapid::isLoopEnd`, `cPawnActInterDamage::isUseKamae`, `cPawnActInterEscapeNotice::calcEscaleTypeNotice2Counter` |
-| `JOB_ID_03` | 3 | 19 | `cPawnActInterActRapid::isLoopEnd`, `cPawnActInterEscapeNotice::calcEscaleTypeNotice1BackStep`, `cPawnActInterEscapeNotice::updateTypeBackStep` |
-| `JOB_ID_04` | 4 | 6 | `cHumanActStaminaRefresh::init`, `uEnemy::callbackShake`, `uHuman::callbackDamage` |
-| `JOB_ID_05` | 5 | 11 | `cPawnActInterActEnchant::isEnableActInterPre`, `cPawnActInterEnemyClimbAttack::isEndClimbAttack`, `cpJob05::checkSkillLevel` |
-| `JOB_ID_06` | 6 | 17 | `cHmMagicChantWalk::checkChantAction`, `cJob06FireBreath::preInit`, `cJob06IceSpearShot::preInit` |
-| `JOB_ID_07` | 7 | 15 | `cJob07ClimbEnemyAttack::preInit`, `cJob07Custom04::preInit`, `cJob07Custom04Pursuit::preInit` |
-| `JOB_ID_08` | 8 | 8 | `cPlActWpnBow::moveShijimScopeFilter`, `cPlActWpnBow::searchBowActParam`, `cpInput::setupToggleSetting` |
-| `JOB_ID_09` | 9 | 13 | `cPawnActInterActEnchant::isEnableActInterPre`, `cPawnActInterDamage::isUseGoldBody`, `cPawnActInterEscapeNotice::calcEscaleTypeNotice2GoldBody` |
-| `JOB_ID_10` | 10 | 25 | `cContextPlayerInfo::setNormalSkillLvJob`, `cJob10AirSupportAct::init`, `cJob10Custom05::init` |
-| `JOB_ID_END` | 11 | 11 | `cCharacterData::stPawnData::setDefaultData`, `cContextPlayerInfo::resetCustomSkillLv`, `cContextPlayerInfo::setCustomSkillLvJob` |
-| `JOB_ID_NUM` | 10 | 1 | `cContextPlayerInfo::getDefenseTotal` |
+| `JOB_ID_NONE` | 255 | 86 | `cContextPlayerInfo::calcBadStatus`, `cContextPlayerInfo::calcGoodStatus`, `cContextPlayerInfo::getDefenseTotal` |
+| `JOB_ID_ERROR` | 0 | 13 | `cContextPlayerInfo::calcBadStatus`, `cContextPlayerInfo::calcGoodStatus`, `cContextPlayerInfo::getDefenseTotal` |
+| `JOB_ID_TOP` | 1 | 29 | `cCharacterData::stPawnData::setDefaultData`, `cContextPlayerInfo::getDefenseTotal`, `cContextPlayerInfo::reset` |
+| `JOB_ID_01` | 1 | 23 | `cCharacterData::stPawnData::setDefaultData`, `cContextInstHm::reset`, `cContextInstPl::reset` |
+| `JOB_ID_02` | 2 | 18 | `cPawnActInterActNo::isComboEndCheck`, `cPawnActInterActRapid::isLoopEnd`, `cPawnActInterDamage::isUseKamae` |
+| `JOB_ID_03` | 3 | 44 | `cGUIUtility::isEnableEquipIcon`, `cHmActCatchSuccess::init`, `cHumanActEnemyClimbEnd::init` |
+| `JOB_ID_04` | 4 | 31 | `cContextPlayerInfo::checkValidAbility`, `cEnemyThinkName::cEnemyThink::checkJob04CsS`, `cHmActCatchSuccess::init` |
+| `JOB_ID_05` | 5 | 30 | `cHmActCatchSuccess::init`, `cHumanActEnemyClimbEnd::init`, `cPawnActInterActEnchant::isEnableActInterPre` |
+| `JOB_ID_06` | 6 | 42 | `cContextPlayerInfo::checkValidAbility`, `cHmActCatchSuccess::init`, `cHmFreeMagic::final` |
+| `JOB_ID_07` | 7 | 25 | `cContextPlayerInfo::checkValidAbility`, `cHmActCatchSuccess::init`, `cHumanActShrinkLanding::init` |
+| `JOB_ID_08` | 8 | 17 | `cPlActWpnBow::checkUp_Shot`, `cPlActWpnBow::getMoveSpeed`, `cPlActWpnBow::initCharge` |
+| `JOB_ID_09` | 9 | 23 | `cGUIUtility::isEnableEquipIcon`, `cPawnActInterActEnchant::isEnableActInterPre`, `cPawnActInterCommon::updateInter` |
+| `JOB_ID_10` | 10 | 34 | `cContextPlayerInfo::setNormalSkillLvJob`, `cHumanActShrinkLanding::init`, `cJob10AirSupportAct::init` |
+| `JOB_ID_END` | 11 | 22 | `cCharacterData::stPawnData::setDefaultData`, `cContextPlayerInfo::reset`, `cContextPlayerInfo::resetCustomSkillLv` |
+| `JOB_ID_NUM` | 10 | 10 | `cContextPlayerInfo::getDefenseTotal`, `cContextPlayerInfo::reset`, `cHumanActId::getCustomSkillActNo` |
 <!-- feature:jobs-enums end -->

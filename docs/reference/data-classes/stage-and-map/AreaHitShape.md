@@ -43,17 +43,20 @@ The reconstruction's own `load` ran over 2,440 files of the resource classes tha
 - `cGroupParam::cLifeArea::copy` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
 - `cGroupParam::cLifeArea::load` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
 - `cGroupParam::cLifeArea::save` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `cGroupParam::distNearLifeAreaCenter` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `cGroupParam::initAreaHit` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
 - `cGroupParam::isKillAreaInside` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
 - `cGroupParam::isLifeAreaInside` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `cGroupParam::isLoadAreaInside` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
 - `cGroupParam::load` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `cGroupParam::setAreaOffset` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
 - `cScenario::copyData` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
 - `cScenario::getAreaShape` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
 - `cScenario::setAreaShape` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
 - `cScenario::setName` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
 - `rGUIMapSetting::cData::load` (`recompilation/src/DD_ONLINE/prog/rGUIMapSetting.cpp`)
 - `rGUIMapSetting::cData::save` (`recompilation/src/DD_ONLINE/prog/rGUIMapSetting.cpp`)
-- `rLayoutGroupParamList::destruct` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
-- `rLayoutGroupParamList::load` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- and 3 more
 
 ## Related
 

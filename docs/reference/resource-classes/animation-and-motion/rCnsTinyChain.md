@@ -161,11 +161,13 @@ No data members.
 
 ### Readers
 
+- `cpCharacterEdit::updateBody` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `cpTinyChain::setCnsTinyChain` (`recompilation/src/DD_ONLINE/prog/cpTinyChain.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCnsTinyChain`, which the export leaves out
 - `uCnsTinyChain::setCnsTinyChainRes` (`recompilation/src/XFramework/uCnsTinyChain.cpp`)
 - `uCnsTinyChain::setResource` (`recompilation/src/XFramework/uCnsTinyChain.cpp`)
 - `uDDOActorModelEm::initEnemy` (`recompilation/src/DD_ONLINE/prog/uDDOActorModelEm.cpp`)
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

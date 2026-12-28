@@ -94,6 +94,7 @@ No data members.
 
 - `cpErosionSuperEnemy::setErosionSuperInfoRes` (`recompilation/src/DD_ONLINE/prog/cpErosionEnemy.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rErosionSuperInfoRes`, which the export leaves out
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

@@ -21,7 +21,9 @@ The reconstruction's own `load` ran over 2,041 files of the resource classes tha
 
 ## Where the code reads it
 
-No function outside the class's own methods names it.
+- `uOmModel::move` (`recompilation/src/DD_ONLINE/prog/uOmModel.cpp`)
+- `uOmSimple::move` (`recompilation/src/DD_ONLINE/prog/uOmModel.cpp`)
+- `uScrBaseModelDayNight::move` (`recompilation/src/DD_ONLINE/prog/uScrModelDayNight.cpp`)
 
 ## Related
 

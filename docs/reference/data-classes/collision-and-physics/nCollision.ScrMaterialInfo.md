@@ -30,7 +30,9 @@ The reconstruction's own `load` ran over 3,350 files of the resource classes tha
 - `rCollisionHeightField::getGridMaterial` (`recompilation/src/XFramework/rCollisionHeightField.cpp`)
 - `rCollisionHeightField::load` (`recompilation/src/XFramework/rCollisionHeightField.cpp`)
 - `rDynamicSbc::load` (`recompilation/src/XFramework/rDynamicSbc.cpp`)
+- `sCollision::SbcInfo::getDynamicSbcAttribute` (`recompilation/src/XFramework/sCollisionSbcInfo.cpp`)
 - `sCollision::SbcInfo::getDynamicSbcUserAttribute` (`recompilation/src/XFramework/sCollisionSbcInfo.cpp`)
+- `sCollision::callbackBvhDynamicSbc` (`recompilation/src/XFramework/sCollisionFuncScrCollisionCommon.cpp`)
 - `sCollision::callbackHeightFieldContactCore` (`recompilation/src/XFramework/sCollisionFuncScrCollisionCommon.cpp`)
 - `sEffectExt::getEffectAttributeBit` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
 

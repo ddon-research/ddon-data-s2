@@ -53,9 +53,11 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 - `__asm__` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
 - `calcWeatherFogInfoTime` (`recompilation/src/DD_ONLINE/prog/rWeatherInfo.cpp`)
+- `calcWeatherFogInfoTime` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
 - `rWeatherParamInfoTbl::loadData` (`recompilation/src/DD_ONLINE/prog/rWeatherInfo.cpp`)
+- `sWeatherManager::initWeatherCloud` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
 - `sWeatherManager::initWeatherCloudSub` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
-- `sWeatherManager::setWeatherID` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
+- `sWeatherManager::updateSkyParamNextWeather` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
 - `sWeatherManager::updateWeatherParamBlend` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
 - `sWeatherManager::updateWeatherParamHemiLightBlend` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rWeatherParamInfoTbl`, which the export leaves out

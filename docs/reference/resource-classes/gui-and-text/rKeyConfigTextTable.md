@@ -100,7 +100,6 @@ No data members.
 - `nMenuKeyConfig::KeyListItems::getOption` (`recompilation/src/DD_ONLINE/prog/nMenuKeyConfig.cpp`)
 - `nMenuKeyConfig::KeyListItems::getOverlapSerialNumber` (`recompilation/src/DD_ONLINE/prog/nMenuKeyConfig.cpp`)
 - `nMenuKeyConfig::KeyListItems::getSerialNumber` (`recompilation/src/DD_ONLINE/prog/nMenuKeyConfig.cpp`)
-- `nMenuKeyConfig::KeyListItems::getState` (`recompilation/src/DD_ONLINE/prog/nMenuKeyConfig.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rKeyConfigTextTable`, which the export leaves out
 - `uGUIKeyConfig::getResTextTable` (`recompilation/src/DD_ONLINE/prog/uGUIKeyConfig.cpp`)
 - `uGUIKeyConfig::setupAfterLoad` (`recompilation/src/DD_ONLINE/prog/uGUIKeyConfig.cpp`)

@@ -97,6 +97,7 @@ No data members.
 ### Readers
 
 - `cpCharacterEdit::setColorDef` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::updateBody` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditColorDef`, which the export leaves out
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditModelPalette`, which the export leaves out
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditPresetPalette`, which the export leaves out

@@ -95,9 +95,11 @@ No data members.
 
 ### Readers
 
+- `cpStatusCheck::checkSelectGroupType` (`recompilation/src/DD_ONLINE/prog/cpStatusCheck.cpp`)
 - `cpStatusCheck::checkType` (`recompilation/src/DD_ONLINE/prog/cpStatusCheck.cpp`)
 - `cpStatusCheck::setResource` (`recompilation/src/DD_ONLINE/prog/cpStatusCheck.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rStatusCheck`, which the export leaves out
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

@@ -41,13 +41,19 @@ The names come from the game's message files (`job_name.gmd`), joined to the ids
 
 ## Where the code reads it
 
+- `cPawnAIAction::getActInterOcd` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
+- `cPawnAIAction::getEnableActInterRate` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
+- `cPawnAIAction::isActInterGroup` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
 - `cPawnActInterActArrow::initInter` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
 - `cPawnActInterActChant::initInter` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
+- `cPawnActInterActChant::isEnableActInterTarget` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
 - `cPawnActInterActElementArrow::initInter` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
+- `cPawnActInterActElementArrow::isEnableActInterTarget` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
 - `cPawnActInterActElementChange::initInter` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
 - `cPawnActInterActEnchant::initInter` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
 - `cPawnActInterActLight::isEnableActInterTarget` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
 - `cPawnActInterActNo::initInter` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
+- `cPawnActInterActNo::isComboEndCheck` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
 - `cPawnActInterActNo::isEnableActInterPre` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
 - `cPawnActInterBase::getActionBtn` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
 - `cPawnActInterBase::isEnableSkillRange` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
@@ -57,11 +63,10 @@ The names come from the game's message files (`job_name.gmd`), joined to the ids
 - `cPrioThkCmdRetCureAct::checkJob10AreaSupport` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `getAIPawnSkillParamNode` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
 - `getAIPawnSkillParamNode` (`recompilation/src/DD_ONLINE/prog/nPawn.cpp`)
+- `getAIPawnSkillParamNode` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
 - `rAIPawnSkillParamTbl::loadCore` (`recompilation/src/DD_ONLINE/prog/rAIPawnSkillParam.cpp`)
 - `rAIPawnSkillParamTbl::loadData` (`recompilation/src/DD_ONLINE/prog/rAIPawnSkillParam.cpp`)
-- `rTbl2<cAIPawnSkillParamNode>::allocData` (`recompilation/src/DD_ONLINE/prog/rAIPawnSkillParam.cpp`)
-- `sAIPawnSys::findAIPawnSkillParamNode` (`recompilation/src/DD_ONLINE/prog/sAIPawnSys.cpp`)
-- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAIPawnSkillParamTbl`, which the export leaves out
+- and 3 more
 
 ## Related
 

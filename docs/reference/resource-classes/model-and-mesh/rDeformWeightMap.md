@@ -150,6 +150,8 @@ No data members.
 - `cpSoftBody::setSoftBodyResource` (`recompilation/src/DD_ONLINE/prog/cpSoftBody.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rWeaponResTable`, which the export leaves out
 - `uArmor::createArmorModel` (`recompilation/src/DD_ONLINE/prog/uArmor.cpp`)
+- `uArmor::createArmorModelHumanEnemy` (`recompilation/src/DD_ONLINE/prog/uArmor.cpp`)
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 - `uSimSoftBody::setDeformWeightMap` (`recompilation/src/XFramework/uSimSoftBody.cpp`)
 
 <!-- data-model:generated end -->

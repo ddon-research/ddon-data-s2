@@ -90,7 +90,6 @@ No data members.
 - `rEffect2D::setupResourceInfo` (`recompilation/src/XFramework/rEffect2D.cpp`)
 - `sEnvMapManager::cManageEnvMapBase::setRenderTargetTexture` (`recompilation/src/DD_ONLINE/prog/sEnvMapManager.cpp`)
 - `sOmManager::cClanEmblemTextureCtrl::setup` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
-- `sWeatherManager::releaseEnvMapTexture` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
 - `sWeatherManager::setupEnvMapTexture` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rRenderTargetTexture`, which the export leaves out
 - `uDPEnvMap::setCubeMap` (`recompilation/src/XFramework/uDPEnvMap.cpp`)
@@ -106,6 +105,7 @@ No data members.
 - `uMovieExt::setup` (`recompilation/src/DD_ONLINE/prog/uMovieExt.cpp`)
 - `uProjectionEffect::setRTTexture` (`recompilation/src/XFramework/uProjectionEffect.cpp`)
 - `uReflectionMap::setReflectionMap` (`recompilation/src/XFramework/uReflectionMap.cpp`)
+- `uScreenMap::uScreenMap` (`recompilation/src/XFramework/uScreenMap.cpp`)
 - `uScreenSpace::createDepth` (`recompilation/src/XFramework/uScreenSpace.cpp`)
 - `uScreenSpace::setRenderTarget` (`recompilation/src/XFramework/uScreenSpace.cpp`)
 - `uUIMockUp::setRenderTargetTexture` (`recompilation/src/DD_ONLINE/prog/uUIMockUp.cpp`)

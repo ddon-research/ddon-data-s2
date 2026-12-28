@@ -116,7 +116,9 @@ No data members.
 
 ### Readers
 
+- `sGUIExt::cMap::loadTextureNormal` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rFieldMapData`, which the export leaves out
+- `uGUIMap::updateLandMarkerInfo` (`recompilation/src/DD_ONLINE/prog/uGUIMap.cpp`)
 
 <!-- data-model:generated end -->
 

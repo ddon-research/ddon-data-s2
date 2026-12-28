@@ -108,7 +108,8 @@ No data members.
 
 ### Readers
 
-No function outside these classes' own methods names them.
+- `cpPartnerPawn::checkReactionPl` (`recompilation/src/DD_ONLINE/prog/cpPartnerPawn.cpp`)
+- `cpPartnerPawn::moveInit` (`recompilation/src/DD_ONLINE/prog/cpPartnerPawn.cpp`)
 
 <!-- data-model:generated end -->
 

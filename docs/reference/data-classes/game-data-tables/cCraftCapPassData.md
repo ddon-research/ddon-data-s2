@@ -54,6 +54,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - `sCraftManager::getCraftCapDataFromCapLv` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
 - `sCraftManager::getCraftCapDataFromStartLv` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCraftCapPass`, which the export leaves out
+- `uGUICraft::setupExamSub` (`recompilation/src/DD_ONLINE/prog/uGUICraft.cpp`)
 
 ## Related
 

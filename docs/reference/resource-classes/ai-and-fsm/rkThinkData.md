@@ -95,7 +95,9 @@ No data members.
 - `cpPawnThink::setModeHumanEnemy` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
 - `cpPawnThink::setModePartyNpc` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
 - `cpPawnThink::setTargetThinkMgr` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `sNpcManager::createResource` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - `sNpcManager::getThinkData` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 - `uHumanEnemy::registResourceCore` (`recompilation/src/DD_ONLINE/prog/uHumanEnemy.cpp`)
 - `uNpc::changeThinkToPlayer` (`recompilation/src/DD_ONLINE/prog/uNpc.cpp`)
 

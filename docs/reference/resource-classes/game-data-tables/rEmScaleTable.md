@@ -95,6 +95,7 @@ No data members.
 - `cpStatusChange::setEnemyStatusChange` (`recompilation/src/DD_ONLINE/prog/cpStatusChange.cpp`)
 - `cpStatusChange::setScaleTable` (`recompilation/src/DD_ONLINE/prog/cpStatusChange.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmScaleTable`, which the export leaves out
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

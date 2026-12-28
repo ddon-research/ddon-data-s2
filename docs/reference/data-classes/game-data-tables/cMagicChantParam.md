@@ -115,7 +115,10 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 ## Where the code reads it
 
 - `cHmMagicChantCustomNextChant::move` (`recompilation/src/DD_ONLINE/prog/cHmMagicChantAction.cpp`)
+- `cHmMagicChantCustomShot::preInit` (`recompilation/src/DD_ONLINE/prog/cHmMagicChantAction.cpp`)
+- `cHmMagicChantNormalShot::preInit` (`recompilation/src/DD_ONLINE/prog/cHmMagicChantAction.cpp`)
 - `cStateMagicChant::job04Init` (`recompilation/src/DD_ONLINE/prog/cStateHuman.cpp`)
+- `cStateMagicChant::job06Init` (`recompilation/src/DD_ONLINE/prog/cStateHuman.cpp`)
 - `rMagicChantParam::loadData` (`recompilation/src/DD_ONLINE/prog/rMagicChantParam.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rMagicChantParam`, which the export leaves out
 

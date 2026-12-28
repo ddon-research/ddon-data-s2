@@ -95,8 +95,10 @@ No data members.
 
 ### Readers
 
+- `cpEnemyMaterial::playResTableIdx` (`recompilation/src/DD_ONLINE/prog/cpEnemyMaterial.cpp`)
 - `cpEnemyMaterial::setResource` (`recompilation/src/DD_ONLINE/prog/cpEnemyMaterial.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEnemyMaterialTable`, which the export leaves out
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

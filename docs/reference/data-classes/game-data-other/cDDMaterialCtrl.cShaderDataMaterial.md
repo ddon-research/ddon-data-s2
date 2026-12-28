@@ -23,7 +23,6 @@ The reconstruction's own `load` ran over 2,041 files of the resource classes tha
 
 ## Where the code reads it
 
-- `cDDMaterialCtrl::getMaterialData` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
 - `cDDMaterialCtrl::setMaterialData` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
 - `cpDDMrlMgr::isEndDeadShader` (`recompilation/src/DD_ONLINE/prog/cpDDMrlMgr.cpp`)
 

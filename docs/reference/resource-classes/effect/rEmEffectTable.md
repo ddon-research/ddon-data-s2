@@ -82,6 +82,7 @@ No data members.
 - `cpEnemyEffect::playEffect` (`recompilation/src/DD_ONLINE/prog/cpEnemyEffect.cpp`)
 - `cpEnemyEffect::playEffectResTableIdx` (`recompilation/src/DD_ONLINE/prog/cpEnemyEffect.cpp`)
 - `cpEnemyEffect::setResource` (`recompilation/src/DD_ONLINE/prog/cpEnemyEffect.cpp`)
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

@@ -103,7 +103,7 @@ No data members.
 
 ### Readers
 
-No function outside these classes' own methods names them.
+- `sGUIExt::loadResidentResource` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
 
 <!-- data-model:generated end -->
 

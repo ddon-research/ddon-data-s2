@@ -136,6 +136,7 @@ A struct of 12 bytes (0xc); no base.
 - `cpStatusChange::setEmMotageResource` (`recompilation/src/DD_ONLINE/prog/cpStatusChange.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rDDOModelMontageEm`, which the export leaves out
 - `uDDOActorModelEm::setDDOMontage` (`recompilation/src/DD_ONLINE/prog/uDDOActorModelEm.cpp`)
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

@@ -89,6 +89,8 @@ No data members.
 - `cPawnActInterface::addPawnActInterPre` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
 - `cPawnActInterface::getActiveActInter` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
 - `cPawnActInterface::reqBreakActInter` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
+- `cPawnActInterface::updateActInterfaceAfter` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
+- `cPawnActInterface::updateActInterfaceCore` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
 - `cPawnActInterface::updateActInterfacePre` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
 - `cPrioThkCmd::addEnableActID` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cPrioThkCmd::calcDoAction` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
@@ -107,9 +109,7 @@ No data members.
 - `cPrioThkCmdRetHealAct::checkHealArrow2` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cPrioThkCmdRetHealAct::checkHealArrowCS13` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cPrioThkCmdRetHealAct::checkHealingMe` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
-- `cPrioThkCmdRetHealAct::checkHealingPointMiddle` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
-- `cPrioThkCmdRetHealAct::checkHealingSpiritAreaMiddle` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
-- and 21 more
+- and 30 more
 
 <!-- data-model:generated end -->
 

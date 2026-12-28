@@ -105,6 +105,7 @@ No data members.
 
 ### Readers
 
+- `cZoneUnitCtrl::isOmContentsArrayCheck` (`recompilation/src/DD_ONLINE/prog/cZoneUnitCtrl.cpp`)
 - `sAreaExt::convertStageIndex` (`recompilation/src/DD_ONLINE/prog/sAreaExt.cpp`)
 - `sAreaExt::getRecommendLevel` (`recompilation/src/DD_ONLINE/prog/sAreaExt.cpp`)
 - `sAreaExt::isExistStage` (`recompilation/src/DD_ONLINE/prog/sAreaExt.cpp`)

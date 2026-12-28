@@ -47,7 +47,9 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 - `cCommonSkyFogData::initFromData` (`recompilation/src/DD_ONLINE/prog/uSkyFog.cpp`)
 - `calcWeatherFogInfoTime` (`recompilation/src/DD_ONLINE/prog/rWeatherInfo.cpp`)
+- `calcWeatherFogInfoTime` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
 - `rWeatherFogInfo::loadData` (`recompilation/src/DD_ONLINE/prog/rWeatherInfo.cpp`)
+- `sWeatherManager::updateWeatherFogParamBlend` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rWeatherFogInfo`, which the export leaves out
 
 ## Related

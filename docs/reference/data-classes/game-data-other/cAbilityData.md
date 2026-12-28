@@ -28,6 +28,7 @@ The reconstruction's own `load` ran over 1 file of the resource classes that hol
 - `rAbilityList::getData` (`recompilation/src/DD_ONLINE/prog/rAbilityList.cpp`)
 - `rAbilityList::load` (`recompilation/src/DD_ONLINE/prog/rAbilityList.cpp`)
 - `rAbilityList::save` (`recompilation/src/DD_ONLINE/prog/rAbilityList.cpp`)
+- `rAbilityList::~rAbilityList` (`recompilation/src/DD_ONLINE/prog/rAbilityList.cpp`)
 - `sGame::getAbilityData` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
 
 ## Related

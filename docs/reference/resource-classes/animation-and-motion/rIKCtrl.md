@@ -101,6 +101,7 @@ No data members.
 - `cpIKCtrl::setResource` (`recompilation/src/DD_ONLINE/prog/cpIKCtrl.cpp`)
 - `rTbl2<cIKCtrl>::allocData` (`recompilation/src/DD_ONLINE/prog/rIKCtrl.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rIKCtrl`, which the export leaves out
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

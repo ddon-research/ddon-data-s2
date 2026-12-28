@@ -38,11 +38,13 @@ The reconstruction's own `load` ran over 3,141 files of the resource classes tha
 ## Where the code reads it
 
 - `cZoneListener::registerTargetZoneLayout` (`recompilation/src/XFramework/cZoneListener.cpp`)
+- `cZoneMultiStack::createZoneContactInfo` (`recompilation/src/DD_ONLINE/prog/cZoneListenerMulti.cpp`)
 - `cZoneMultiStackNode::setZone` (`recompilation/src/DD_ONLINE/prog/cZoneListenerMulti.cpp`)
 - `nSoundZone::getContentsFromZoneLayout` (`recompilation/src/generated/shared/nSoundZone.cpp`)
 - `nSoundZone::getLayoutInfoFromZoneLayout` (`recompilation/src/generated/shared/nSoundZone.cpp`)
 - `nSoundZone::getShapeFromZoneLayout` (`recompilation/src/generated/shared/nSoundZone.cpp`)
 - `nZone::cLayoutElement::copyFromSystem` (`recompilation/src/XFramework/nZone.cpp`)
+- `sEffectExt::cZoneEffectUnitLayout::initZoneEffectUnitLayout` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
 - `sZone::addListener` (`recompilation/src/XFramework/sZone.cpp`)
 - `sZone::addZoneLayout` (`recompilation/src/XFramework/sZone.cpp`)
 - `sZone::applyWorldOffset` (`recompilation/src/XFramework/sZone.cpp`)
@@ -58,11 +60,9 @@ The reconstruction's own `load` ran over 3,141 files of the resource classes tha
 - `sZone::moveListenerMainForRuntimeGroup` (`recompilation/src/XFramework/sZone.cpp`)
 - `sZone::setQuaternion` (`recompilation/src/XFramework/sZone.cpp`)
 - `uSoundGenerator::allStopNowRequestCommon` (`recompilation/src/DD_ONLINE/prog/uSoundGenerator.cpp`)
-- `uSoundGenerator::generate` (`recompilation/src/DD_ONLINE/prog/uSoundGenerator.cpp`)
-- `uSoundOcclusion::cBoundingBox::calcSetAABB` (`recompilation/src/DD_ONLINE/prog/uSoundOcclusion.cpp`)
-- `uSoundOcclusion::cBoundingBox::createAllBoundingBox` (`recompilation/src/DD_ONLINE/prog/uSoundOcclusion.cpp`)
-- `uSoundOcclusion::cBoundingBox::createBoundingBox` (`recompilation/src/DD_ONLINE/prog/uSoundOcclusion.cpp`)
-- and 14 more
+- `uSoundGenerator::checkInLayout` (`recompilation/src/DD_ONLINE/prog/uSoundGenerator.cpp`)
+- `uSoundGenerator::checkLayoutPosDist` (`recompilation/src/DD_ONLINE/prog/uSoundGenerator.cpp`)
+- and 25 more
 
 ## Related
 

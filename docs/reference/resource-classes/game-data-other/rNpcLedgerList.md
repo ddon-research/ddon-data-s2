@@ -157,6 +157,8 @@ No data members.
 - `sNpcManager::getNpcVoiceType` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - `sNpcManager::isHaveEnableFunction` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - `sNpcManager::isHaveFunction` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- `uControlNpc::setupNpcLedgerParam` (`recompilation/src/DD_ONLINE/prog/uControlNpc.cpp`)
+- `uDDOActorModelPl::initCharacterEdit` (`recompilation/src/DD_ONLINE/prog/uDDOActorModelPl.cpp`)
 
 <!-- data-model:generated end -->
 

@@ -38,6 +38,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cpEnemyMaterial::playResTableIdx` (`recompilation/src/DD_ONLINE/prog/cpEnemyMaterial.cpp`)
 - `rEnemyMaterialTable::loadData` (`recompilation/src/DD_ONLINE/prog/rEnemyMaterialTable.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEnemyMaterialTable`, which the export leaves out
 

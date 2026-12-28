@@ -28,6 +28,7 @@ The reconstruction's own `load` ran over 484 files of the resource classes that 
 
 - `sGUI::createClassInfo` (`recompilation/src/XFramework/sGUI.cpp`)
 - `sGUI::getPropSetter` (`recompilation/src/XFramework/sGUI.cpp`)
+- `sGUI::~sGUI` (`recompilation/src/XFramework/sGUI.cpp`)
 
 ## Related
 

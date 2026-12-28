@@ -31,6 +31,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cpPawnThink::reqActInterIDEmActNo` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
 - `rAIPawnActNoSwitch::loadCore` (`recompilation/src/DD_ONLINE/prog/rAIPawnActNoSwitch.cpp`)
 - `rAIPawnActNoSwitch::loadData` (`recompilation/src/DD_ONLINE/prog/rAIPawnActNoSwitch.cpp`)
 - `rAIPawnActNoSwitch::searchAIPawnActNoSwitch` (`recompilation/src/DD_ONLINE/prog/rAIPawnActNoSwitch.cpp`)

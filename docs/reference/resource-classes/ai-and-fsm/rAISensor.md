@@ -60,7 +60,7 @@ The first 8 of 9 members.
 A character's senses: each sensor is a sphere and a cone on a joint that detects objects of given categories and groups. A file lists the sensors of one character. *(inferred: the names)*
 
 <!-- data-model:generated begin -->
-The classes `rAISensor` holds its data in: 4 types with 9 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rAISensor` holds its data in: 6 types with 28 fields; of the types, its own code names 3 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAISensor.mmd"
@@ -74,6 +74,7 @@ Green: game classes, the resource class and the classes its data is held in; blu
 | --- | --- | --- | --- |
 | [`cAISensorNodeRes`](../../data-classes/ai-and-fsm/cAISensorNodeRes.md) | One sensor: a sphere and cone on a joint, and what it detects. *(inferred)* | `cAIResource` | 8 |
 | `rAISensor::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
+| [`uModel::Joint`](../../data-classes/ai-and-fsm/uModel.Joint.md) |  | `MtObject` | 19 |
 
 ### Fields of `rAISensor`
 
@@ -98,15 +99,37 @@ No data members.
 | `cAIResource` | 0 | 8 | [`cAIResource`](../../data-classes/ai-and-fsm/cAIResource.md) |
 | `cAISensorNodeRes` | 8 | 80 | [`cAISensorNodeRes`](../../data-classes/ai-and-fsm/cAISensorNodeRes.md) |
 | `nDDOUtility::cBitSet<32>` | 1 | 4 | [`nDDOUtility::cBitSet<32>`](../../data-classes/shared/nDDOUtility.cBitSet-32.md) |
+| `uModel::Constraint` | 0 | 8 | [`uModel::Constraint`](../../data-classes/ai-and-fsm/uModel.Constraint.md) |
+| `uModel::Joint` | 19 | 192 | [`uModel::Joint`](../../data-classes/ai-and-fsm/uModel.Joint.md) |
 
 ### Readers
 
 - `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`recompilation/src/XFramework/cAIFSM.cpp`)
-- `cpAISensor::setSensorRes` (`recompilation/src/DD_ONLINE/prog/cpAISensor.cpp`)
-- `rWeatherInfoTbl::loadData` (`recompilation/src/DD_ONLINE/prog/rWeatherInfo.cpp`)
-- `sFlag::resetSystemFlagStage` (`recompilation/src/DD_ONLINE/prog/sFlag.cpp`)
-- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAISensor`, which the export leaves out
-- `uEffectExt::setWeatherOnFlag` (`recompilation/src/DD_ONLINE/prog/uEffectExt.cpp`)
+- `cAreaHit::getTargetPos` (`recompilation/src/DD_ONLINE/prog/cAreaHit.cpp`)
+- `cBakeModelEx::getJointFromIndex` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cBakeModelEx::issueBakedSoftModel` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cCnsBoneScaleCtrl::setScaleCtrl` (`recompilation/src/DD_ONLINE/prog/uCnsBoneScale.cpp`)
+- `cEnemyThinkName::cEnemyThink::checkWallBetweenTarget` (`recompilation/src/DD_ONLINE/prog/cEnemyThink.cpp`)
+- `cFSMUnit::uEvHeadTarget::updateParam` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cHitGeom::updateRangeCheckMat` (`recompilation/src/DD_ONLINE/prog/cHitGeom.cpp`)
+- `cHumanActWallClimbBase::checkClimbWallError` (`recompilation/src/DD_ONLINE/prog/cHumanActionClimb.cpp`)
+- `cJob01AttackL_Charge_Begin::init` (`recompilation/src/DD_ONLINE/prog/cJob01Action.cpp`)
+- `cJob02Custom04PullUp::move` (`recompilation/src/DD_ONLINE/prog/cJob02Action.cpp`)
+- `cJob02Custom04WireThrow::move` (`recompilation/src/DD_ONLINE/prog/cJob02Action.cpp`)
+- `cJob02Custom05DropAttack::move` (`recompilation/src/DD_ONLINE/prog/cJob02Action.cpp`)
+- `cJob02Custom10::move` (`recompilation/src/DD_ONLINE/prog/cJob02Action.cpp`)
+- `cJob02Custom14::move` (`recompilation/src/DD_ONLINE/prog/cJob02Action.cpp`)
+- `cJob02Custom14_Air::move` (`recompilation/src/DD_ONLINE/prog/cJob02Action.cpp`)
+- `cJob02WireTemplate<ParentClass>::setWireJointPos` (`recompilation/src/DD_ONLINE/prog/cJob02Action.cpp`)
+- `cJob02WireThrow::move` (`recompilation/src/DD_ONLINE/prog/cJob02Action.cpp`)
+- `cJob02WireThrowAir::move` (`recompilation/src/DD_ONLINE/prog/cJob02Action.cpp`)
+- `cJob03Custom13Atk::shlShot` (`recompilation/src/DD_ONLINE/prog/cJob03Action.cpp`)
+- `cJob03Custom14AttackBase<cJob03ClimbBase>::shlShot` (`recompilation/src/DD_ONLINE/prog/cJob03Action.cpp`)
+- `cJob06ClimbEnemyAttack::init` (`recompilation/src/DD_ONLINE/prog/cJob06Action.cpp`)
+- `cJob09AttackLFinishBase<cHumanActBase>::move` (`recompilation/src/DD_ONLINE/prog/cJob09Action.cpp`)
+- `cJob09AttackLFinishBase<cJob09AttackLClimbBase>::move` (`recompilation/src/DD_ONLINE/prog/cJob09Action.cpp`)
+- `cJob09AttackLLoopBase<cHumanActBase>::move` (`recompilation/src/DD_ONLINE/prog/cJob09Action.cpp`)
+- and 212 more
 
 <!-- data-model:generated end -->
 

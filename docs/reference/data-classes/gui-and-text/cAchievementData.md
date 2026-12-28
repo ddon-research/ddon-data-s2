@@ -40,6 +40,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - `rAchievement::loadData` (`recompilation/src/DD_ONLINE/prog/rAchievement.cpp`)
 - `sGUIExt::getAchievementData` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rAchievement`, which the export leaves out
+- `uGUIAchievement::createList` (`recompilation/src/DD_ONLINE/prog/uGUIAchievement.cpp`)
 - `uGUIArisenCardPop::initAchieveList` (`recompilation/src/DD_ONLINE/prog/uGUIArisenCardPop.cpp`)
 
 ## Related

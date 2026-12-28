@@ -46,7 +46,7 @@ A list of the player model's part numbers, kept as one block; the same 242-byte 
 Which meshes of the player's body show. The file is a header and, for each of 21 body parts, a list of the model part numbers that make it up, each list ended by -1. What it serves is the character's equipment component, `cpEquip`, and that is why the closure below is large: the component holds the weapon and armour slots, the archives they load, the models and the material controller (`cDDMaterialCtrl` and its shader modes) that draw them. `rPlPartsInfo::setParts` turns a body part on or off on the model by setting the bits of its part numbers in `uModel::mPartsDisp`, taking each bit from `cpEquip::mEquipPartsDisp` when equipment decides it. The shared classes are described here once and linked from [rEquipPartsInfo](rEquipPartsInfo.md); the whole path from item to drawn model is [Equipment parts](../../../explanation/resources/equipment-parts.md).
 
 <!-- data-model:generated begin -->
-The classes `rPlPartsInfo` holds its data in: 65 types with 352 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rPlPartsInfo` holds its data in: 69 types with 496 fields; of the types, its own code names 4 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rPlPartsInfo.mmd"
@@ -58,6 +58,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
+| [`cEditParam`](../../data-classes/game-data-other/cEditParam.md) |  | `MtObject` | 89 |
+| [`cpCharacterEdit`](../../data-classes/game-data-other/cpCharacterEdit.md) |  | `cpComponent` | 49 |
 | [`cpEquip`](../../data-classes/game-data-other/cpEquip.md) | The equipment component of a character: `setParts` takes it and copies its part-display bits into the model. | `cpComponent` | 21 |
 | `rPlPartsInfo::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
@@ -144,7 +146,11 @@ No data members.
 | `cDDMaterialCtrl::cShaderDataStone` | 2 | 88 | [`cDDMaterialCtrl::cShaderDataStone`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataStone.md) |
 | `cDDMaterialCtrl::cShaderDataWaterColor` | 3 | 64 | [`cDDMaterialCtrl::cShaderDataWaterColor`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataWaterColor.md) |
 | `cDDMaterialCtrl::cShaderDataWetOil` | 3 | 96 | [`cDDMaterialCtrl::cShaderDataWetOil`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataWetOil.md) |
+| `cDelegate_0<void>` | 0 | 24 | [`cDelegate_0<void>`](../../data-classes/game-data-other/cDelegate_0-void.md) |
+| `cEditParam` | 89 | 2128 | [`cEditParam`](../../data-classes/game-data-other/cEditParam.md) |
+| `cEditValue` | 6 | 32 | [`cEditValue`](../../data-classes/game-data-other/cEditValue.md) |
 | `cWeaponResTable` | 13 | 96 | [`cWeaponResTable`](../../data-classes/shared/cWeaponResTable.md) |
+| `cpCharacterEdit` | 49 | 1680 | [`cpCharacterEdit`](../../data-classes/game-data-other/cpCharacterEdit.md) |
 | `cpComponent` | 9 | 80 | [`cpComponent`](../../data-classes/game-data-other/cpComponent.md) |
 | `cpEquip` | 21 | 2536 | [`cpEquip`](../../data-classes/game-data-other/cpEquip.md) |
 | `cpEquip::cEquipInfo` | 17 | 96 | [`cpEquip::cEquipInfo`](../../data-classes/game-data-other/cpEquip.cEquipInfo.md) |
@@ -181,22 +187,27 @@ No data members.
 ### Other resources it names
 
 - [`rArchive`](../archive-and-container/rArchive.md)
+- [`rCharacterEdit`](rCharacterEdit.md)
+- [`rCharacterEditColorDef`](../game-data-tables/rCharacterEditColorDef.md)
+- [`rCharacterEditMuscle`](../game-data-tables/rCharacterEditMuscle.md)
 - [`rDDOModelMontage`](../model-and-mesh/rDDOModelMontage.md)
 - [`rDeformWeightMap`](../model-and-mesh/rDeformWeightMap.md)
 - [`rEffectProvider`](../effect/rEffectProvider.md)
 - [`rEquipPartsInfo`](rEquipPartsInfo.md)
 - [`rEquipPreset`](../game-data-tables/rEquipPreset.md)
+- [`rFacialEditJointPreset`](../animation-and-motion/rFacialEditJointPreset.md)
+- [`rFatAdjust`](../game-data-tables/rFatAdjust.md)
 - [`rItemList`](rItemList.md)
 - [`rModel`](../model-and-mesh/rModel.md)
 - `rPlPartsInfo`
 - [`rSoundRequest`](../sound/rSoundRequest.md)
+- [`rSoundStreamRequest`](../sound/rSoundStreamRequest.md)
 - [`rTexture`](../texture-and-material/rTexture.md)
 - [`rWeaponResTable`](../game-data-tables/rWeaponResTable.md)
 
 ### Readers
 
 - `aBase::final` (`recompilation/src/DD_ONLINE/prog/aBase.cpp`)
-- `aGame::load` (`recompilation/src/DD_ONLINE/prog/aGame.cpp`)
 - `aInit::final` (`recompilation/src/DD_ONLINE/prog/aInit.cpp`)
 - `aInit::load` (`recompilation/src/DD_ONLINE/prog/aInit.cpp`)
 - `aLobby::final` (`recompilation/src/DD_ONLINE/prog/aLobby.cpp`)
@@ -213,14 +224,15 @@ No data members.
 - `cBakeModelEx::drawIndexedPolymorphic` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
 - `cBakeModelEx::issueBakedSoftModel` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
 - `cBakeModelEx::setTransparencySortPolymorphic` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cCamImpLock::moveSub` (`recompilation/src/DD_ONLINE/prog/cCameraGameLock.cpp`)
+- `cCamImpTps::moveSub` (`recompilation/src/DD_ONLINE/prog/cCameraGameTps.cpp`)
 - `cComponentManager::applyWorldOffset` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
 - `cComponentManager::find` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
 - `cComponentManager::getComponent` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
 - `cComponentManager::kill` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
 - `cComponentManager::move` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
 - `cComponentManager::setComponent` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
-- `cComponentManager::setup` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
-- and 223 more
+- and 296 more
 
 <!-- data-model:generated end -->
 

@@ -30,6 +30,7 @@ The reconstruction's own `load` ran over 46 files of the resource classes that h
 - `rStageConnect::getMarKerPos` (`recompilation/src/DD_ONLINE/prog/rStageConnect.cpp`)
 - `rStageConnect::getMarKerPosSub` (`recompilation/src/DD_ONLINE/prog/rStageConnect.cpp`)
 - `sGUIExt::cMap::getAdjoinInfoPos` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
+- `sMarker::cacheWarpAdjoinMarkerInfoStageList` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
 - `sMarker::getFieldAreaAdjoinMarkerInfo` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
 - `sMarker::getFieldAreaAdjoinMarkerInfoFromCache` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
 - `sMarker::getMarkerInfoFieldArea` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
@@ -37,6 +38,7 @@ The reconstruction's own `load` ran over 46 files of the resource classes that h
 - `sMarker::getMarkerInfoStageWarp` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
 - `sMarker::getStageAdjoinMarkerInfo` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
 - `sMarker::getStageWarpAdjoinMarkerInfo` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
+- `sMarker::updateMarkerInfoStageWarpCache` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
 - `uGUIMap::getNearPlayerPosCalc` (`recompilation/src/DD_ONLINE/prog/uGUIMap.cpp`)
 
 ## Related

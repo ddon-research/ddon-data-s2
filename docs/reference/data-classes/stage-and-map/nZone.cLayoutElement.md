@@ -54,6 +54,7 @@ The reconstruction's own `load` ran over 3,141 files of the resource classes tha
 - `cZoneLayout::getGroupManagerFromLayoutConst` (`recompilation/src/XFramework/cZoneLayout.cpp`)
 - `cZoneLayout::getLayoutElement` (`recompilation/src/XFramework/cZoneLayout.cpp`)
 - `cZoneLayout::getLayoutElementFromUniqueID` (`recompilation/src/XFramework/cZoneLayout.cpp`)
+- `cZoneLayout::repairValueFromResource` (`recompilation/src/XFramework/cZoneLayout.cpp`)
 - `cZoneLayout::requestUpdateDBVT` (`recompilation/src/XFramework/cZoneLayout.cpp`)
 - `cZoneLayout::setLayoutEnableByGroupIndex` (`recompilation/src/XFramework/cZoneLayout.cpp`)
 - `cZoneListenerEffectColor::notified` (`recompilation/src/DD_ONLINE/prog/cZoneListenerEffect.cpp`)
@@ -62,8 +63,7 @@ The reconstruction's own `load` ran over 3,141 files of the resource classes tha
 - `cZoneListenerEx::getLayoutElement` (`recompilation/src/XFramework/cZoneListener.cpp`)
 - `cZoneListenerEx::notified` (`recompilation/src/XFramework/cZoneListener.cpp`)
 - `cZoneListenerEx::registerLayoutContents` (`recompilation/src/XFramework/cZoneListener.cpp`)
-- `cZoneListenerLight::notified` (`recompilation/src/DD_ONLINE/prog/cZoneListenerLight.cpp`)
-- and 41 more
+- and 51 more
 
 ## Related
 

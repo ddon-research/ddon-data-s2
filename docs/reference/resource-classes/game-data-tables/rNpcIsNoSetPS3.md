@@ -94,6 +94,7 @@ No data members.
 
 ### Readers
 
+- `sNpcManager::createResource` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rNpcIsNoSetPS3`, which the export leaves out
 
 <!-- data-model:generated end -->

@@ -174,16 +174,20 @@ No data members.
 
 ### Readers
 
+- `cStageCtrl::createCustomArea` (`recompilation/src/DD_ONLINE/prog/cStageCtrl.cpp`)
 - `rStageCustom::getAreaInfo` (`recompilation/src/DD_ONLINE/prog/rStageCustom.cpp`)
 - `rStageCustom::load` (`recompilation/src/DD_ONLINE/prog/rStageCustom.cpp`)
 - `rStageCustomPartsEx::getFilter` (`recompilation/src/DD_ONLINE/prog/rStageCustomPartsEx.cpp`)
 - `rStageCustomPartsEx::getInfo` (`recompilation/src/DD_ONLINE/prog/rStageCustomPartsEx.cpp`)
 - `rStageCustomPartsEx::searchInfo` (`recompilation/src/DD_ONLINE/prog/rStageCustomPartsEx.cpp`)
-- `rStageJoint::Info::hasInfo` (`recompilation/src/DD_ONLINE/prog/rStageJoint.cpp`)
 - `uStagePartsCtrl::getAreaSize` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
 - `uStagePartsCtrl::getMdlSdlPath` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
 - `uStagePartsCtrl::getPartsEdgePos` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
 - `uStagePartsCtrl::getStartPos` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
+- `uStagePartsCtrl::uStageCustomCtrlSetup` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
+- `uStagePartsCtrl::uStageCustomCtrlUpdateOccluder` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
+- `uStagePartsMdl::loadResource` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
+- `uStagePartsMdl::setup` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
 
 <!-- data-model:generated end -->
 

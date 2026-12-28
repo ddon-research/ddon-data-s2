@@ -82,6 +82,7 @@ No data members.
 
 ### Readers
 
+- `sGUIExt::loadResidentResource` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
 - `sGUIExt::setSameWordMap` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rReplaceWardGmdList`, which the export leaves out
 

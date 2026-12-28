@@ -33,6 +33,7 @@ The names come from the game's message files (`area_list.gmd`), joined to the id
 ## Where the code reads it
 
 - `rStartPosArea::loadData` (`recompilation/src/DD_ONLINE/prog/rStartPosArea.cpp`)
+- `sGUIExt::setLoadingAreaNo` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rStartPosArea`, which the export leaves out
 
 ## Related

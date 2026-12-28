@@ -45,6 +45,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - `sCraftManager::getCraftElementGold` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
 - `sCraftManager::getPawnCraftNextExp` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCraftElementExp`, which the export leaves out
+- `uGUIPopCraftDetail::setupCrestInfo` (`recompilation/src/DD_ONLINE/prog/uGUIPopCraftDetail.cpp`)
 
 ## Related
 

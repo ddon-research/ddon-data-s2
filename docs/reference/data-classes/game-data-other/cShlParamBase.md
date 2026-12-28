@@ -306,6 +306,7 @@ The reconstruction's own `load` ran over 329 files of the resource classes that 
 ## Where the code reads it
 
 - `cHumanActEm011041Magic::init` (`recompilation/src/DD_ONLINE/prog/cHumanEnemyAction.cpp`)
+- `cPlActWpnBow::checkJob03CS05Scale` (`recompilation/src/DD_ONLINE/prog/cHumanActBow.cpp`)
 - `cShlGroupParam::getParam` (`recompilation/src/DD_ONLINE/prog/rShlParamList.cpp`)
 - `cShlParamAlchemCol<uShlAlchemCol<uShlAlchemyTrapAttack>, cShlParamAlchemyTrapAttack>::copy` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
 - `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::MyDTI cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::DTI` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
@@ -329,8 +330,7 @@ The reconstruction's own `load` ran over 329 files of the resource classes that 
 - `cShlParamBakuensen::copy` (`recompilation/src/DD_ONLINE/prog/uShlBakuensen.cpp`)
 - `cShlParamBreath::copy` (`recompilation/src/DD_ONLINE/prog/uShlBreath.cpp`)
 - `cShlParamComponentCtrl::copy` (`recompilation/src/DD_ONLINE/prog/uShlComponentCtrl.cpp`)
-- `cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::MyDTI cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::DTI` (`recompilation/src/DD_ONLINE/prog/uShlCondition.cpp`)
-- and 94 more
+- and 102 more
 
 ## Related
 

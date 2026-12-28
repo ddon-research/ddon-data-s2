@@ -48,10 +48,14 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 - `cpAIPawnEmChecker::getActiveAIPawnEmPrmNode` (`recompilation/src/DD_ONLINE/prog/cpAIPawnEmChecker.cpp`)
 - `cpAIPawnEmChecker::getActivePrmNode` (`recompilation/src/DD_ONLINE/prog/cpAIPawnEmChecker.cpp`)
+- `cpAIPawnEmChecker::updateActiveAIPawnEmPrmNode` (`recompilation/src/DD_ONLINE/prog/cpAIPawnEmChecker.cpp`)
+- `isAIPawnTargetCanYusaburi` (`recompilation/src/DD_ONLINE/prog/nPawn.cpp`)
+- `isAttackChanceToTargetEnemy` (`recompilation/src/DD_ONLINE/prog/nPawn.cpp`)
 - `rAIPawnEmParam::loadCore` (`recompilation/src/DD_ONLINE/prog/rAIPawnEmParam.cpp`)
 - `rAIPawnEmParam::loadData` (`recompilation/src/DD_ONLINE/prog/rAIPawnEmParam.cpp`)
 - `rTbl2<cAIPawnEmNode>::allocData` (`recompilation/src/DD_ONLINE/prog/rAIPawnEmParam.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rAIPawnEmParam`, which the export leaves out
+- `setTargetEnemyWeakGroupFlg` (`recompilation/src/DD_ONLINE/prog/nPawn.cpp`)
 
 ## Related
 

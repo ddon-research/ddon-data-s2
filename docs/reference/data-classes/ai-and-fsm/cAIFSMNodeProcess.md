@@ -34,7 +34,7 @@ The reconstruction's own `load` ran over 1,826 files of the resource classes tha
 - `cAIFSMNode::createProcessList` (`recompilation/src/XFramework/rAIFSM.cpp`)
 - `cAIFSMNode::getProcess` (`recompilation/src/XFramework/rAIFSM.cpp`)
 - `cAIFSMNode::setProcess` (`recompilation/src/XFramework/rAIFSM.cpp`)
-- `cAIFSMNode::~cAIFSMNode` (`recompilation/src/XFramework/rAIFSM.cpp`)
+- `sEventManager::setTagIdHaveOM` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
 
 ## Related
 

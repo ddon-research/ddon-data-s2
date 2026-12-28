@@ -104,7 +104,10 @@ No data members.
 ### Readers
 
 - `cHmMagicChantCustomNextChant::move` (`recompilation/src/DD_ONLINE/prog/cHmMagicChantAction.cpp`)
+- `cHmMagicChantCustomShot::preInit` (`recompilation/src/DD_ONLINE/prog/cHmMagicChantAction.cpp`)
+- `cHmMagicChantNormalShot::preInit` (`recompilation/src/DD_ONLINE/prog/cHmMagicChantAction.cpp`)
 - `cStateMagicChant::job04Init` (`recompilation/src/DD_ONLINE/prog/cStateHuman.cpp`)
+- `cStateMagicChant::job06Init` (`recompilation/src/DD_ONLINE/prog/cStateHuman.cpp`)
 - `cpJobBase::setMagicChantParam` (`recompilation/src/DD_ONLINE/prog/cpJobBase.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rMagicChantParam`, which the export leaves out
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rMagicChantParam`, which the export leaves out

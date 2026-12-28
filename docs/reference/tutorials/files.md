@@ -79,6 +79,6 @@ Declared in `sTutorialGuide.h`.
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `RNO_ARC_LOAD_WAIT` | 0 | 0 |  |
-| `RNO_WAIT` | 1 | 12 | `sItemManager::addDropItemsFunc`, `sItemManager::addGatheringItemsFunc`, `sItemManager::deliverItemFunc` |
+| `RNO_WAIT` | 1 | 23 | `sItemManager::addDropItemsFunc`, `sItemManager::addGatheringItemsFunc`, `sItemManager::buyGoodsFunc` |
 | `RNO_NUM` | 2 | 0 |  |
 <!-- feature:tutorials-enums end -->

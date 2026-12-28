@@ -98,6 +98,7 @@ No data members.
 
 - `cpEnemyBloodStain::setBloodStainRes` (`recompilation/src/DD_ONLINE/prog/cpEnemyBloodStain.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEnemyBloodStain`, which the export leaves out
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

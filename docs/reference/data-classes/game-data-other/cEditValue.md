@@ -9,7 +9,7 @@
 | Size | 32 bytes (0x20), a class |
 | Header | `recompilation/src/DD_ONLINE/prog/cEditParam.h` |
 | Held by | `cEditParam::mAgosakihaba`, `cEditParam::mAgosakijyouge`, `cEditParam::mAgozengo`, `cEditParam::mAnkleOffset`, `cEditParam::mArmScaleYZ`, `cEditParam::mBellySize`, `cEditParam::mElfmimi`, `cEditParam::mErahonehaba`, `cEditParam::mErahonejyouge`, `cEditParam::mEyebrowUVOffsetX`, `cEditParam::mEyebrowUVOffsetY`, `cEditParam::mFat`, `cEditParam::mHanahaba`, `cEditParam::mHanajyouge`, `cEditParam::mHanakakudo`, `cEditParam::mHanakuchijyouge`, `cEditParam::mHanatakasa`, `cEditParam::mHeadRateM`, `cEditParam::mHeadRateP`, `cEditParam::mHeadSize`, `cEditParam::mHeight`, `cEditParam::mHeightScaleArmRateM`, `cEditParam::mHeightScaleArmRateP`, `cEditParam::mHeightScaleBodyRateM`, `cEditParam::mHeightScaleBodyRateP`, `cEditParam::mHeightScaleLegRateM`, `cEditParam::mHeightScaleLegRateP`, `cEditParam::mHitai`, `cEditParam::mHitomiookisa`, `cEditParam::mHohobonejyouge`, `cEditParam::mHohoboneryou`, `cEditParam::mHohoniku`, `cEditParam::mKannkaku`, `cEditParam::mKoshiOffset`, `cEditParam::mKoshiScale`, `cEditParam::mKoshiSize`, `cEditParam::mKuchiatsusa`, `cEditParam::mKuchihaba`, `cEditParam::mMabisasijyouge`, `cEditParam::mMayukaiten`, `cEditParam::mMekaiten`, `cEditParam::mMeookisa`, `cEditParam::mMikenhaba`, `cEditParam::mMikentakasa`, `cEditParam::mMimijyouge`, `cEditParam::mMimimuki`, `cEditParam::mMimiookisa`, `cEditParam::mMotionFilter`, `cEditParam::mMuscle`, `cEditParam::mMuscleAlbedoBlendRate`, `cEditParam::mMuscleDetailNormalPower`, `cEditParam::mNeckOffset`, `cEditParam::mNeckScale`, `cEditParam::mSokutoubu`, `cEditParam::mTeatScale`, `cEditParam::mTekubiOffset`, `cEditParam::mTekubiSize`, `cEditParam::mThighScale`, `cEditParam::mUpperBodyScaleX`, `cEditParam::mUpperBodyScaleZ`, `cEditParam::mWrinkle`, `cEditParam::mWrinkleAlbedoBlendRate`, `cEditParam::mWrinkleDetailNormalPower` |
-| Reached from | [`rCharacterEdit`](../../resource-classes/game-data-other/rCharacterEdit.md) |
+| Reached from | [`rCharacterEdit`](../../resource-classes/game-data-other/rCharacterEdit.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md) |
 
 ## Fields
 
@@ -24,19 +24,21 @@
 
 ## Values
 
-The reconstruction's own `load` ran over 610 files of the resource classes that hold `cEditValue`; no value of `cEditValue` is recorded from them. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 612 files of the resource classes that hold `cEditValue`; no value of `cEditValue` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
+- `uCharacterEdit::checkDiffEditParam` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
 - `uCharacterEdit::getEditValue` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
 - `uCharacterEdit::getEditValueParameter` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
 - `uCharacterEdit::searchDiffEditParam` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uGUICharaEditPartsWrap::cReferenceUIEditSliderExt::setMsgNumStr` (`recompilation/src/DD_ONLINE/prog/uGUICharaEditPartsWrap.cpp`)
 - `uGUICharacterEdit::getSliderPosFromVal` (`recompilation/src/DD_ONLINE/prog/uGUICharacterEdit.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource class: [`rCharacterEdit`](../../resource-classes/game-data-other/rCharacterEdit.md)
+- The resource classes: [`rCharacterEdit`](../../resource-classes/game-data-other/rCharacterEdit.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
 
 <!-- data-model:generated end -->
 

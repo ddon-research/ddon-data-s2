@@ -180,7 +180,6 @@ No data members.
 ### Readers
 
 - `aBase::final` (`recompilation/src/DD_ONLINE/prog/aBase.cpp`)
-- `aGame::load` (`recompilation/src/DD_ONLINE/prog/aGame.cpp`)
 - `aInit::final` (`recompilation/src/DD_ONLINE/prog/aInit.cpp`)
 - `aInit::load` (`recompilation/src/DD_ONLINE/prog/aInit.cpp`)
 - `aLobby::final` (`recompilation/src/DD_ONLINE/prog/aLobby.cpp`)
@@ -196,15 +195,16 @@ No data members.
 - `cAsyncArc::releaseArc` (`recompilation/src/DD_ONLINE/prog/cArcLoader.cpp`)
 - `cCamImpAnim::initSub` (`recompilation/src/DD_ONLINE/prog/cCameraGameAnim.cpp`)
 - `cCamImpNml::initSub` (`recompilation/src/DD_ONLINE/prog/cCameraGameNml.cpp`)
+- `cCamImpTps::initSub` (`recompilation/src/DD_ONLINE/prog/cCameraGameTps.cpp`)
+- `cCycleQuestManagerBase::mainInit` (`recompilation/src/DD_ONLINE/prog/cCycleQuestManagerBase.cpp`)
 - `cCycleQuestManagerBase::moveWaitResult` (`recompilation/src/DD_ONLINE/prog/cCycleQuestManagerBase.cpp`)
 - `cCycleQuestManagerBase::routineDemo` (`recompilation/src/DD_ONLINE/prog/cCycleQuestManagerBase.cpp`)
 - `cCycleQuestManagerBase::routineResult` (`recompilation/src/DD_ONLINE/prog/cCycleQuestManagerBase.cpp`)
+- `cEndContentsManager::moveEndContentsEnd` (`recompilation/src/DD_ONLINE/prog/cEndContentsManager.cpp`)
 - `cFSMBase::isMessageEnded` (`recompilation/src/DD_ONLINE/prog/cFSMBase.cpp`)
 - `cFSMBase::stateCallMessage` (`recompilation/src/DD_ONLINE/prog/cFSMBase.cpp`)
 - `cFSMBase::stateCallMessageFortDef_BattleStart` (`recompilation/src/DD_ONLINE/prog/cFSMBase.cpp`)
-- `cFSMBase::stateCallMessageFortDef_Common` (`recompilation/src/DD_ONLINE/prog/cFSMBase.cpp`)
-- `cFSMBase::stateUpdateCallAnnounce` (`recompilation/src/DD_ONLINE/prog/cFSMBase.cpp`)
-- and 492 more
+- and 597 more
 
 <!-- data-model:generated end -->
 

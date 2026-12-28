@@ -95,10 +95,12 @@ No data members.
 
 ### Readers
 
+- `cpEmLvUpCtrl::calcEmLvUpParam` (`recompilation/src/DD_ONLINE/prog/cpEmLvUpCtrl.cpp`)
 - `cpEmLvUpCtrl::cpEmLvUpCtrl` (`recompilation/src/DD_ONLINE/prog/cpEmLvUpCtrl.cpp`)
 - `cpEmLvUpCtrl::setResource` (`recompilation/src/DD_ONLINE/prog/cpEmLvUpCtrl.cpp`)
 - `rTbl2<cEmLvUpParam>::allocData` (`recompilation/src/DD_ONLINE/prog/rEmLvUpParam.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmLvUpParam`, which the export leaves out
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

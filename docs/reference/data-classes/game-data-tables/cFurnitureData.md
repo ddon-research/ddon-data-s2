@@ -30,6 +30,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cFurniture::setFurnitureLayout` (`recompilation/src/DD_ONLINE/prog/cFurniture.cpp`)
 - `rFurnitureData::load` (`recompilation/src/DD_ONLINE/prog/rFurnitureData.cpp`)
 - `rFurnitureData::loadData` (`recompilation/src/DD_ONLINE/prog/rFurnitureData.cpp`)
 - `rFurnitureData::searchOmId` (`recompilation/src/DD_ONLINE/prog/rFurnitureData.cpp`)

@@ -39,6 +39,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cpStatusCheck::checkSelectGroupType` (`recompilation/src/DD_ONLINE/prog/cpStatusCheck.cpp`)
 - `cpStatusCheck::checkType` (`recompilation/src/DD_ONLINE/prog/cpStatusCheck.cpp`)
 - `rStatusCheck::loadData` (`recompilation/src/DD_ONLINE/prog/rStatusCheck.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rStatusCheck`, which the export leaves out

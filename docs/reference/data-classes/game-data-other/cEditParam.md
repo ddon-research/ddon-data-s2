@@ -9,7 +9,7 @@
 | Size | 2128 bytes (0x850), a class |
 | Header | `recompilation/src/DD_ONLINE/prog/cEditParam.h` |
 | Held by | `rCharacterEdit::mpEditParam` |
-| Reached from | [`rCharacterEdit`](../../resource-classes/game-data-other/rCharacterEdit.md) |
+| Reached from | [`rCharacterEdit`](../../resource-classes/game-data-other/rCharacterEdit.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md) |
 
 ## Fields
 
@@ -107,7 +107,7 @@
 
 ## Values
 
-The reconstruction's own `load` ran over 610 files of the resource classes that hold `cEditParam`; no value of `cEditParam` is recorded from them. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 612 files of the resource classes that hold `cEditParam`; no value of `cEditParam` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
@@ -123,8 +123,12 @@ The reconstruction's own `load` ran over 610 files of the resource classes that 
 - `cpCharacterEdit::getMuscle` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `cpCharacterEdit::updateAll` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `rCharacterEdit::rCharacterEdit` (`recompilation/src/DD_ONLINE/prog/rCharacterEdit.cpp`)
+- `rPlPartsInfo::setScar` (`recompilation/src/DD_ONLINE/prog/rPlPartsInfo.cpp`)
+- `sGame::setContextPawn` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
 - `sSavedataExt::saveEditData` (`recompilation/src/DD_ONLINE/prog/sSavedataExt.cpp`)
 - `uCharacterEdit::applyRedoUndo` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uCharacterEdit::changeTypeSex` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uCharacterEdit::charaRegistPlayer` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
 - `uCharacterEdit::checkDiffEditParam` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
 - `uCharacterEdit::checkGoldStoneSaveMove` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
 - `uCharacterEdit::getEditParam` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
@@ -132,16 +136,12 @@ The reconstruction's own `load` ran over 610 files of the resource classes that 
 - `uCharacterEdit::getEditValue` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
 - `uCharacterEdit::getEditValueParameter` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
 - `uCharacterEdit::getPropertyEditParameter` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
-- `uCharacterEdit::loadEditData` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
-- `uCharacterEdit::moveLoadUnit` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
-- `uCharacterEdit::randamFace` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
-- `uCharacterEdit::searchDiffEditParam` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
-- and 10 more
+- and 19 more
 
 ## Related
 
 - Base: `MtObject`
-- The resource class: [`rCharacterEdit`](../../resource-classes/game-data-other/rCharacterEdit.md)
+- The resource classes: [`rCharacterEdit`](../../resource-classes/game-data-other/rCharacterEdit.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
 
 <!-- data-model:generated end -->
 

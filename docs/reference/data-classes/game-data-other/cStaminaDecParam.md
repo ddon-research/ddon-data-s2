@@ -25,6 +25,7 @@ The reconstruction's own `load` ran over 11 files of the resource classes that h
 
 - `cStaminaCtrl::stProcParam::convertFromSequence` (`recompilation/src/DD_ONLINE/prog/cStaminaCtrl.cpp`)
 - `cStaminaDecList::importBinary` (`recompilation/src/DD_ONLINE/prog/rStaminaDecTbl.cpp`)
+- `uHuman::callbackWinTarget` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 - `uHuman::requestStaminaUpdate` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 
 ## Related

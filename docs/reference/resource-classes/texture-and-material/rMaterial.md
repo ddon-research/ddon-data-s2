@@ -166,10 +166,13 @@ A struct of 88 bytes (0x58); no base.
 
 ### Readers
 
+- `cpOmHeal::move` (`recompilation/src/DD_ONLINE/prog/cpOmComponent.cpp`)
 - `rModel::getMaterialResource` (`recompilation/src/XFramework/rModel.cpp`)
 - `rModel::initMaterial` (`recompilation/src/XFramework/rModel.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rMaterial`, which the export leaves out
+- `uBaseModel::resetMaterial` (`recompilation/src/XFramework/uBaseModel.cpp`)
 - `uBaseModel::setMaterialData` (`recompilation/src/XFramework/uBaseModel.cpp`)
+- `uEnemy::setResource` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

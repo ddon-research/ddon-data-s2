@@ -26,7 +26,7 @@ The reconstruction's own `load` ran over 46 files of the resource classes that h
 
 ## Where the code reads it
 
-No function outside the class's own methods names it.
+- `aStage::init` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
 
 ## Related
 

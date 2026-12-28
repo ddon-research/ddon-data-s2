@@ -94,6 +94,8 @@ No data members.
 
 ### Readers
 
+- `cpPartnerPawn::checkReactionPl` (`recompilation/src/DD_ONLINE/prog/cpPartnerPawn.cpp`)
+- `cpPartnerPawn::moveInit` (`recompilation/src/DD_ONLINE/prog/cpPartnerPawn.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rPartnerReactParam`, which the export leaves out
 
 <!-- data-model:generated end -->

@@ -97,6 +97,9 @@ No data members.
 
 ### Readers
 
+- `cJob09Custom06Jump::init` (`recompilation/src/DD_ONLINE/prog/cJob09Action.cpp`)
+- `cJob09Custom06Jump::move` (`recompilation/src/DD_ONLINE/prog/cJob09Action.cpp`)
+- `cJumpParamCtrl::addInitialize` (`recompilation/src/DD_ONLINE/prog/cJumpParamCtrl.cpp`)
 - `cJumpParamCtrl::initialize` (`recompilation/src/DD_ONLINE/prog/cJumpParamCtrl.cpp`)
 - `cJumpParamCtrl::initializeMoveRad` (`recompilation/src/DD_ONLINE/prog/cJumpParamCtrl.cpp`)
 - `cpJobBase::setJumpParam` (`recompilation/src/DD_ONLINE/prog/cpJobBase.cpp`)

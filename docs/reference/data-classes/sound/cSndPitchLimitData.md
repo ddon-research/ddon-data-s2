@@ -48,6 +48,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - `uGUICharaEditPartsWrap::cPartsRadioSlider::callbackApplyUndoRedo` (`recompilation/src/DD_ONLINE/prog/uGUICharaEditPartsWrap.cpp`)
 - `uGUICharaEditPartsWrap::cPartsRadioSlider::callbackEditDefault` (`recompilation/src/DD_ONLINE/prog/uGUICharaEditPartsWrap.cpp`)
 - `uGUICharaEditPartsWrap::cPartsRadioSlider::getSelectIdx` (`recompilation/src/DD_ONLINE/prog/uGUICharaEditPartsWrap.cpp`)
+- `uGUICharacterEdit::resetVoiceIdx` (`recompilation/src/DD_ONLINE/prog/uGUICharacterEdit.cpp`)
 
 ## Related
 

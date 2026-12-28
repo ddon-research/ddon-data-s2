@@ -26,6 +26,8 @@ The reconstruction's own `load` ran over 1 file of the resource classes that hol
 
 ## Where the code reads it
 
+- `rStageMap::getPartsConnectPos` (`recompilation/src/DD_ONLINE/prog/rStageMap.cpp`)
+- `rStageMap::getPartsFileName` (`recompilation/src/DD_ONLINE/prog/rStageMap.cpp`)
 - `rStageMap::getPartsSizeZLength` (`recompilation/src/DD_ONLINE/prog/rStageMap.cpp`)
 - `rStageMap::loadData` (`recompilation/src/DD_ONLINE/prog/rStageMap.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rStageMap`, which the export leaves out

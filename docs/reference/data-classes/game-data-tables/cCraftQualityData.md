@@ -44,6 +44,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 - `cCraftPlusItem::getQualityResource` (`recompilation/src/DD_ONLINE/prog/cCraftPlusItem.cpp`)
 - `rCraftQuality::loadData` (`recompilation/src/DD_ONLINE/prog/rCraftQuality.cpp`)
+- `sCraftManager::createPlusItemListSub` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCraftQuality`, which the export leaves out
 
 ## Related

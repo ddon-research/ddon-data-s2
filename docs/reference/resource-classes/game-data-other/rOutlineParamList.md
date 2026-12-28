@@ -76,6 +76,7 @@ No data members.
 
 - `cOutlineCtrl::request` (`recompilation/src/DD_ONLINE/prog/rOutlineParamList.cpp`)
 - `cpOcdCtrl::setupOcdCycleEffect` (`recompilation/src/DD_ONLINE/prog/cpOcdCtrl.cpp`)
+- `sEffectExt::createCommonResource` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
 - `sEffectExt::getOutlineParam` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
 
 <!-- data-model:generated end -->

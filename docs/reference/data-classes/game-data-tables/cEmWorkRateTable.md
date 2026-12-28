@@ -31,6 +31,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 ## Where the code reads it
 
 - `cEmWorkRateCtrl::changeWorkRateNo` (`recompilation/src/DD_ONLINE/prog/cEmWorkRateCtrl.cpp`)
+- `cEmWorkRateCtrl::updateEmWorkRate` (`recompilation/src/DD_ONLINE/prog/cEmWorkRateCtrl.cpp`)
 - `rEmWorkRateTable::loadData` (`recompilation/src/DD_ONLINE/prog/rEmWorkRateTable.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmWorkRateTable`, which the export leaves out
 

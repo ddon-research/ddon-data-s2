@@ -19,18 +19,18 @@
 | 0x10 | `mIsReGenerate` | `bool` |  | Whether the region regrows once broken: true in 51. *(inferred: the field name)* |
 | 0x14 | `mRegenerateProprirty` | `u32` |  | Its regrow priority: 25, 50, 75 or 100. *(inferred: the field name; `Proprirty` is DWARF's spelling)* |
 | 0x18 | `mHpMax` | `HP_DATATYPE` |  | *Not in the file:* the region's HP, computed by the load from the five `mHPForEdit` digits (`getHpMaxFromHpEdit`): 0 to 70000. *(read in the code)* |
-| 0x20 | `mShPMax` | `f32` |  | The shrink (flinch) gauge's maximum. *(inferred: the field name)* |
-| 0x24 | `mShPSpeed` | `f32` |  | How fast the shrink gauge recovers: 0.01 the most common. *(inferred: the field name)* |
-| 0x28 | `mShPResetTimerMax` | `f32` |  | The time after which the shrink gauge resets *(inferred: the field name)*; the main body's down gauge takes it too (`cpHpDamageCtrl::initParentRegion`). 0 in 635. |
-| 0x2c | `mBlPMax` | `f32` |  | The blow (knock-back) gauge's maximum, before the correction for the enemy's level (`cpEmParamCtrl::calcBlpMax`). |
-| 0x30 | `mBlPSpeed` | `f32` |  | How fast the blow gauge recovers. *(inferred: the field name)* |
-| 0x34 | `mBlResetTimerMax` | `f32` |  | The time after which the blow gauge resets. *(inferred: the field name)* |
+| 0x20 | `mShPMax` | `f32` |  | The shrink (flinch) gauge's maximum, before the corrections for the enemy's level and name (`cpEmParamCtrl::calcShpMax`). |
+| 0x24 | `mShPSpeed` | `f32` |  | How fast the shrink gauge recovers while its reset time does not run (`cBlowShrinkInfo::update`): 0.01 the most common. |
+| 0x28 | `mShPResetTimerMax` | `f32` |  | How long after a flinch the shrink gauge is full again; until then it does not recover (`cBlowShrinkInfo::update`). 0 in 635. The main body's down gauge is given it too (`cpHpDamageCtrl::initParentRegion`), but no function read here starts that gauge's timer. |
+| 0x2c | `mBlPMax` | `f32` |  | The blow (knock-back) gauge's maximum, before the corrections for the enemy's level and name (`cpEmParamCtrl::calcBlpMax`). |
+| 0x30 | `mBlPSpeed` | `f32` |  | How fast the blow gauge recovers while its reset time does not run (`cBlowShrinkInfo::update`). |
+| 0x34 | `mBlResetTimerMax` | `f32` |  | How long after a blow the blow gauge is full again; until then it does not recover (`cBlowShrinkInfo::update`). |
 | 0x38 | `mDownPMax` | `f32` |  | The down gauge's maximum, before the corrections for the enemy's level and name (`cpEmParamCtrl::calcDownMax`): 100 in 507. |
 | 0x3c | `mDownPSpeed` | `f32` |  | How fast the down gauge recovers (`cpHpDamageCtrl::initParentRegion`). |
-| 0x40 | `mDownPResetTimerMax` | `f32` |  | The time after which the down gauge resets: 0 or 60. *(inferred: the field name)* |
+| 0x40 | `mDownPResetTimerMax` | `f32` |  | Meant for the down gauge by its name, but `cpHpDamageCtrl::initParentRegion` gives that gauge `mShPResetTimerMax` instead, and no function read here uses this field. 0 or 60. |
 | 0x44 | `mShakePMax` | `f32` |  | The shake gauge's maximum, before the corrections for the enemy's level and name (`cpEmParamCtrl::calcShakeMax`). |
 | 0x48 | `mShakePSpeed` | `f32` |  | How fast the shake gauge recovers (`cpHpDamageCtrl::initParentRegion`). |
-| 0x4c | `mShakeResetTimerMax` | `f32` |  | The time after which the shake gauge resets: 0 or 60 (`cpHpDamageCtrl::initParentRegion`). |
+| 0x4c | `mShakeResetTimerMax` | `f32` |  | The reset time that the shake gauge is given (`cpHpDamageCtrl::initParentRegion`): 0 or 60. No function read here starts that timer; the gauge recovers by `mShakePSpeed`. |
 | 0x50 | `mRageShrinkMax` | `f32` |  | The shrink damage that enrages the enemy: 100 in 591. *(inferred: the field name)* |
 | 0x54 | `mIsDamageToMain` | `bool` |  | Whether damage to the region also counts on the main body: true in 909 of 942. *(inferred: the field name)* |
 | 0x58 | `mBreakReactionNo` | `u32` |  | The reaction played when the region breaks; 0xFFFFFFFF none, 1 or 2. *(inferred: the field name)* |

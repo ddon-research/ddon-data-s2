@@ -14,9 +14,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mOmId` | `u32` |  | The object placed (an `Om` id, as [`cOmParam`](cOmParam.md)`::mOmID`), by which `cFurniture::setFurnitureLayout` finds the record; 0 in 112 of 114 records of `st0211.fnd`. |
+| 0x8 | `mOmId` | `u32` |  | The object placed (an `Om` id, as [`cOmParam`](cOmParam.md)`::mOmID`), by which `cFurniture::setFurnitureLayout` finds the record; a different object in each of the 114 records of `st0211.fnd`. |
 | 0x10 | `mPos` | `MtVector3` | 16 | Where the piece stands in the room stage `st0211`, in world units (`cFurniture::setFurnitureLayout`). |
-| 0x20 | `mAngle` | `MtVector3` | 16 | Its rotation; the second component is 0 in nearly all records, the third ±π/2 in 11. *(inferred: the field name and values; radians from the ±1.570796 values)* |
+| 0x20 | `mAngle` | `MtVector3` | 16 | Its rotation, in radians: the second component is 0 in 95 records and ±π/2 in 11, the first 0 in 112. *(inferred: the field name; radians from the ±1.570796 values)* |
 
 ## Values
 

@@ -16,15 +16,15 @@
 | --- | --- | --- | --- | --- |
 | 0x8 | `mpConstraint` | `uModel::Constraint*` |  | The constraint on the joint, if any: it adjusts the world matrix after that is computed (`uModel::updateJointWorldMatrix`). |
 | 0x10 | `mLength` | `f32` |  | The bone's length, from the model file's joint record. |
-| 0x14 | `mDepth` | `u32` |  | How many joints stand above it in the skeleton; 0 for a root (`uModel::calcJointDepth`). |
+| 0x14 | `mDepth` | `u32` |  | How many joints stand above it in the skeleton; 0 for a root (`uModel::calcJointDepth`). The order in which the joints are computed follows it. `uModel::calcJointDependency` later counts it anew, so that a joint also comes after the joints its constraint reads *(inferred from the name: the function that counts, `calcJointDependDepth`, is a stub)*. |
 | 0x20 | `mWmat` | `MtMatrix` | 64 | The joint's world matrix. |
 | 0x60 | `mOffset` | `MtVector3` | 16 | Its position relative to its parent at rest, from the model file. |
 | 0x70 | `mQuat` | `MtQuaternion` | 16 | Its present rotation relative to its parent; the motion layers set it (`uModel::updateMotionJointParam`). |
-| 0x80 | `mScale` | `MtVector3` | 16 | Its present scale; the motion layers set it. |
+| 0x80 | `mScale` | `MtVector3` | 16 | Its present scale. `uModel::updateMotionJointParam` sets it to 1; its variant `updateMotionJointParamEx`, which may set another, is a stub. |
 | 0x90 | `mTrans` | `MtVector3` | 16 | Its present position relative to its parent; the motion layers set it. |
 | 0xa0, bit 0 | `mAttr` | `u32 : 8` | 8 bits | The flags of `ATTRIBUTE`, below. |
 | 0xa0, bit 8 | `mParentIndex` | `u32 : 8` | 8 bits | The index of the parent joint; 255 for none. |
-| 0xa0, bit 16 | `mType` | `u32 : 8` | 8 bits | A type; 0 when the model is set. What another value means is not read. |
+| 0xa0, bit 16 | `mType` | `u32 : 8` | 8 bits | The joint's type; 0 when the model is set. A motion can set another (`uModel::setupMotionParam`), which makes the joint the first of a chain of two to four joints that inverse kinematics moves *(inferred from the flag's name, `MJS_USE_BIK`)*. |
 | 0xa0, bit 24 | `mNo` | `u32 : 8` | 8 bits | The joint's number, from the model file. |
 | 0xa4, bit 0 | `mSymmetryIndex` | `u32 : 8` | 8 bits | The index of the joint on the other side of the body, from the model file *(inferred: the name)*. |
 | 0xa4, bit 8 | `mChildNum` | `u32 : 8` | 8 bits | How many joints have it as their parent. |

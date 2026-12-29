@@ -55,7 +55,7 @@
 | 0x630 | `mpJobFatAdjust` | `rFatAdjust*` |  | The fat correction for the jobs' equipment, from `character_edit_common` *(the use is inferred from the name)*. |
 | 0x638 | `mpCustomFatAdjust` | `rFatAdjust*` |  | The fat correction for custom equipment, from the same archive *(the use is inferred from the name)*. |
 | 0x640 | `mpEventFatAdjust` | `rFatAdjust*` |  | The fat correction for events, from the same archive *(the use is inferred from the name)*. |
-| 0x650 | `mFatAdjust` | `MtVector3` | 16 | The fat correction's scale *(inferred: the name)*. |
+| 0x650 | `mFatAdjust` | `MtVector3` | 16 | The fat correction's rotation *(inferred: its table, [`cFatAdjust`](../game-data-tables/cFatAdjust.md), holds a rotation and a translation, and the member starts at 0)*. |
 | 0x660 | `mFatAdjustTrans` | `MtVector3` | 16 | The fat correction's shift *(inferred: the name)*. |
 | 0x670 | `mFatAdjustBlend` | `f32` |  | How much of the correction applies *(inferred: the name)*. |
 | 0x674 | `mThreshold` | `f32` |  | A threshold, 0 at the start; what it limits is not read. |

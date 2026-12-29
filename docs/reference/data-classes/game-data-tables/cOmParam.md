@@ -50,7 +50,7 @@
 | 0xb8 | `mWepType` | `s32` |  | The weapon type; 0 in every record. *(inferred: the field name)* |
 | 0xbc | `mbNav` | `bool` |  | Whether the object switches the links of the navigation mesh inside its navigation box: true in 132 (`cpOmBase::setLinkNavExt`). |
 | 0xc0 | `mNavOBBPos` | `MtVector3` | 16 | The navigation box's position relative to the object (`cpOmBase::setLinkNavExt`). |
-| 0xd0 | `mNavOBBExtent` | `MtVector3` | 16 | The navigation box's extent (`cpOmBase::setLinkNavExt`). |
+| 0xd0 | `mNavOBBExtent` | `MtVector3` | 16 | The navigation box's extent (`cpOmBase::setLinkNavExt`); object 522640 takes the extent of its placement instead. |
 | 0xe0 | `mrModel` | `cResPath<rModel>` | 8 | The model. *(DWARF type)* |
 | 0xe8 | `mrObjCollision` | `cResPath<rObjCollision>` | 8 | The object collision. *(DWARF type)* |
 | 0xf0 | `mrMotionList` | `cResPath<rMotionList>` | 8 | The motion list. *(DWARF type)* |

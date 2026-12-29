@@ -15,8 +15,8 @@
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
 | 0x8 | `mOcdUID` | `u32` |  | The condition, an object-condition id (see [`cOcdImmuneParamRes`](cOcdImmuneParamRes.md)): 27 good, 31 bad, 5 enchant, 9 human and 3 enemy conditions, 75 in all. *(values; the bad ones are `OCD_BAD_TYPE`'s enumerators)* |
-| 0xc | `mOcdClass` | `u32` |  | The condition's class, 0 to 4; the lower number has priority, so an active condition of a lower class keeps this one from starting or from playing its action (`cpOcdCtrl::checkOcdInit`). 4 in 63. |
-| 0x10 | `mOcdLank` | `u32` |  | Its rank inside the class, 0 to 4; the lower number has priority (`cpOcdCtrl::checkOcdInit`). `Lank` is DWARF's spelling. |
+| 0xc | `mOcdClass` | `u32` |  | The condition's class, 0 to 4; the lower number has priority. An active condition of a lower class keeps one of class 1 or 2 from starting, and one of class 3 from playing its action. Class 4, in 63 records, always starts, without an action (`cpOcdCtrl::checkOcdInit`). |
+| 0x10 | `mOcdLank` | `u32` |  | Its rank inside the class, 0 to 4; of two conditions of one class that are asked for together, the lower number has priority (`cpOcdCtrl::checkOcdInit`). `Lank` is DWARF's spelling. |
 | 0x14 | `mIsMultiApply` | `bool` |  | Whether it can apply more than once: true in 39. *(inferred: the field name)* |
 | 0x15 | `mIsMultiNumLimit` | `bool` |  | Whether the number of applications is limited: true in 16. *(inferred: the field name)* |
 | 0x18 | `mMultiApplyNum` | `u32` |  | How many times it can apply: 0, 1 or 4. *(inferred: the field name)* |

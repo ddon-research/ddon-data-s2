@@ -48,7 +48,7 @@ On the PS4, `nDraw::InputLayout` keeps both the file's elements and the GPU's de
 
 ## From a model to its draws
 
-A model unit records a model the way any unit records its draw ([Rendering](index.md#draw-commands)). `uBaseModel::draw` leaves out a model outside the view (`cullingModel`), sets the common states and the shadow's, and calls `drawModel`, which walks the primitives. For each one that its part, its level of detail and the draw mode let through, it begins the primitive's material when that differs from the last one's, sets the primitive's states and vertex buffer, gives the draw a priority (for a transparent one from its distance), and records it. The model is drawn again for each shadow map and each reflection that sees it, in the matching draw mode ([Rendering](index.md#the-modes-a-model-is-drawn-in)).
+A model unit records a model the way any unit records its draw ([Rendering](index.md#draw-commands)). `uBaseModel::draw` leaves out a model outside the view (`cullingModel`), sets the common states and the shadow's, and calls `drawModel`, which walks the primitives. For each one that its part, its level of detail and the draw mode let through, it begins the primitive's material when that differs from the last one's, sets the primitive's states and vertex buffer, gives the draw a priority from its distance (for an opaque one the model's own draw priority comes first), and records it. The model is drawn again for each shadow map and each reflection that sees it, in the matching draw mode ([Rendering](index.md#the-modes-a-model-is-drawn-in)).
 
 ## What is still unknown
 

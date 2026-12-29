@@ -7,7 +7,7 @@ How one server connection works: the states it passes through, how a [packet](..
 
 ## States
 
-A connection is a state machine with one virtual step per state, `cSeedServerConnection::move` calling the step of the current `eConnStatus`. The diagram shows the states a connection passes through. The arrows from `connect` to the connected state, and the two to the error state from resolving and connecting, are transitions the functions make; the state names imply the others *(inferred: `moveConnected` is a stub)*.
+A connection is a state machine with one virtual step per state, `cSeedServerConnection::move` calling the step of the current `eConnStatus`. The diagram shows the states a connection passes through. The arrows are transitions the functions make. `disconnect` closes the socket and sets the state that its caller names: `CONN_DISCONNECTED` when `cNetLoginServer::disconnect` or `cNetGameServer::disconnect` ends the connection (as an abort, also before it is connected), and `CONN_ERROR` when resolving, connecting or sending fails. What else ends a connected state is open, since `moveConnected` is a stub.
 
 ```mermaid
 --8<-- "diagrams/architecture-connection-states.mmd"
@@ -15,7 +15,7 @@ A connection is a state machine with one virtual step per state, `cSeedServerCon
 
 Legend: red, the failure state; the others are the normal path.
 
-`eConnStatus` has the eight values in the diagram, each with its virtual step (`moveResolving`, `moveConnecting`, `moveHandShaking`, `moveConnected`, `moveDisconnecting`, `moveDisconnected`, `moveError`, `moveNone`). `connect(address, port)` starts a thread that resolves the address, and `onResolved` starts the connection. `moveConnecting` asks the socket until it has connected or failed; `moveHandShaking` calls the handshake's completion and sets the state to connected. `moveResolving`, `moveDisconnecting` and `moveNone` do nothing. A connection also measures its throughput (`cCalcBps`, rendered bodies that sum the bytes over a second).
+`eConnStatus` has eight values, the seven in the diagram and `CONN_DISCONNECTING`, which no function read here sets. Each has its virtual step (`moveResolving`, `moveConnecting`, `moveHandShaking`, `moveConnected`, `moveDisconnecting`, `moveDisconnected`, `moveError`, `moveNone`). `connect(address, port)` starts a thread that resolves the address, and `onResolved` starts the connection. `moveConnecting` asks the socket until it has connected or failed; `moveHandShaking` calls the handshake's completion and sets the state to connected. `moveResolving`, `moveDisconnecting` and `moveNone` do nothing. A connection also measures its throughput (`cCalcBps`, rendered bodies that sum the bytes over a second).
 
 ## Framing
 

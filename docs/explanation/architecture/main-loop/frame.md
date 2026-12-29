@@ -3,7 +3,9 @@
 How the client runs one frame: how the framework paces it and measures its delta time, the order in which the game's application steps its systems, the three passes over the units, and the places where the main thread hands work to another thread and waits for it. It belongs to the [Main loop and threads](index.md) section; the threads themselves are on [Threads and jobs](threads-and-jobs.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names come from the [ELF](../../../reference/glossary.md#elf)'s debug information ([DWARF](../../../reference/glossary.md#dwarf)), so they are facts. Most functions of this subject have a [rendered body](../../../reference/glossary.md#rendered-body) (code the reconstruction recovered) in [`recompilation/src/`](/recompilation/src/); [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Where this page cites [IDA](../../../reference/glossary.md#ida)'s decompilation, or marks a statement *[inferred](../../../reference/glossary.md#inferred)*, it has not been compared with that body; where they differ, a body marked `proven` is right. Still [stubs](../../../reference/glossary.md#stub), without a body: `sDDOMain::move` and `sRender::begin`.
+    Most functions of this part of the client have a [rendered body](../../../reference/glossary.md#rendered-body), C++ that the reconstruction recovered, in [`recompilation/src/`](/recompilation/src/). [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Without a body ([stubs](../../../reference/glossary.md#stub)): `sDDOMain::move` and `sRender::begin`.
+
+    The names of classes, members, enums and parameters are facts: they come from the [ELF](../../../reference/glossary.md#elf)'s debug information ([DWARF](../../../reference/glossary.md#dwarf)). A statement that cites [IDA](../../../reference/glossary.md#ida)'s decompilation or is marked *[inferred](../../../reference/glossary.md#inferred)* was not compared with the bodies; where the two differ, a body whose state is `proven` is right.
 
 ## Pacing the frame
 
@@ -48,7 +50,7 @@ So a button read in step 2 moves a character in step 5, the camera frames the ch
 
 ## The units' three passes
 
-Every unit is stepped three times a frame, `move`, `sync` and `moveAfter`, each over all the [move lines](../game-logic.md#units-and-move-lines) in the order `getMoveLineId` gives. The rendered `sUnit::move` skips the frame when `sMain` is paused and not stepping a frame, and opens a sync point before each pass (`nSyncPoint::SP_BEFORE_MOVE`, `SP_BEFORE_SYNC`, `SP_BEFORE_MOVEAFTER`). A sync point marks a place in the frame; what the game hangs on each is not read here. The passes let a unit act in the first, read what the others did in the second, and settle in the third: a character attached to another can follow its new place only once both have moved *(inferred from the names and the order)*.
+Every unit is stepped three times a frame, `move`, `sync` and `moveAfter`, each over all the [move lines](../game-logic.md#units-and-move-lines) in the order `getMoveLineId` gives. The rendered `sUnit::move` skips the frame when `sMain` is paused and not stepping a frame, and opens a sync point before each pass (`nSyncPoint::SP_BEFORE_MOVE`, `SP_BEFORE_SYNC`, `SP_BEFORE_MOVEAFTER`). A sync point marks a place in the frame; what the game hangs on each is open ([below](#what-is-still-unknown)). The passes let a unit act in the first, read what the others did in the second, and settle in the third: a character attached to another can follow its new place only once both have moved *(inferred from the names and the order)*.
 
 ## The profiling phases are not the order
 
@@ -56,6 +58,6 @@ Every unit is stepped three times a frame, `move`, `sync` and `moveAfter`, each 
 
 ## What is still unknown
 
-- Which systems listen at each sync point. What a sync point does is now read (IDA, `nSyncPoint::cSyncPointDefinition`, `sSyncPoint::updateStatus`): opening one records it as the current point and runs, in the order they were queued, the one-time callbacks waiting for it, each an object's method (run only if the object still says it is valid) or a plain function, and clears them. The points are opened by the frame (`sMain::move`), the start of rendering (`sRender::begin`) and the units' passes and drawing (`sUnit::move`, `sync`, `moveAfter`, `draw`); the code that queues the callbacks is inlined into its callers and is not traced here.
+- Which systems listen at each sync point. What a sync point does is known (IDA, `nSyncPoint::cSyncPointDefinition`, `sSyncPoint::updateStatus`): opening one records it as the current point and runs, in the order they were queued, the one-time callbacks waiting for it, each an object's method (run only if the object still says it is valid) or a plain function, and clears them. The points are opened by the frame (`sMain::move`), the start of rendering (`sRender::begin`) and the units' passes and drawing (`sUnit::move`, `sync`, `moveAfter`, `draw`); the code that queues the callbacks is inlined into its callers and is not traced here.
 - Under which conditions a step is skipped: several are guarded by a system's presence or a flag that is not traced here.
 - How the units' passes divide their work among the move lines' units in detail: the per-line step is in `sUnit`'s rendered bodies but not summarized here.

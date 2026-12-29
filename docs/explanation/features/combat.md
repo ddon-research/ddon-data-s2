@@ -3,7 +3,9 @@
 Combat is the part of the game the client decides almost alone. When an attack lands, the client computes the damage from its own tables, builds up status conditions such as poison, and decides when an enemy dies; no [packet](../../reference/glossary.md#packet) carries a damage number. The server enters at the edges: it learns of a kill, and it handles a player's death, revival and its penalty. This page explains how a hit resolves, how conditions build up and wear off, how catches work and what happens when a player dies, with the classes and tables behind each. Which enemy stands where is on the [enemies](enemies.md) page. It assumes the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network/index.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names come from the [ELF](../../reference/glossary.md#elf)'s debug information ([DWARF](../../reference/glossary.md#dwarf)), so they are facts. Most functions of this subject have a [rendered body](../../reference/glossary.md#rendered-body) (code the reconstruction recovered) in [`recompilation/src/`](/recompilation/src/); [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Where this page cites [IDA](../../reference/glossary.md#ida)'s decompilation, or marks a statement *[inferred](../../reference/glossary.md#inferred)*, it has not been compared with that body; where they differ, a body marked `proven` is right. Still [stubs](../../reference/glossary.md#stub), without a body: `uGUIRetry::initRevive`, `uEnemy::registResource` and `uHuman::setup`.
+    Most functions of this part of the client have a [rendered body](../../reference/glossary.md#rendered-body), C++ that the reconstruction recovered, in [`recompilation/src/`](/recompilation/src/). [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Without a body ([stubs](../../reference/glossary.md#stub)): `uGUIRetry::initRevive`, `uEnemy::registResource` and `uHuman::setup`.
+
+    The names of classes, members, enums and parameters are facts: they come from the [ELF](../../reference/glossary.md#elf)'s debug information ([DWARF](../../reference/glossary.md#dwarf)). A statement that cites [IDA](../../reference/glossary.md#ida)'s decompilation or is marked *[inferred](../../reference/glossary.md#inferred)* was not compared with the bodies; where the two differ, a body whose state is `proven` is right.
 
 ## At a glance
 
@@ -124,7 +126,7 @@ Putting the pieces together, each side decides its own part of a fight, as far a
 
 - **The client decides** a hit's damage, its reaction, its conditions and catches, from its own tables and the attack's; it decides when an enemy dies and tells the server. No packet carries a damage number.
 - **The server decides** what scales the client's numbers (the enemy's level, its named rates), whether a player's death costs a point, GP or a penalty, how long the penalty and the lantern last, and how revive points refill. The export defines every death, revival and lantern packet, the requests the client sends (`C2S_CHARACTER_POINT_REVIVE_REQ`, ...) and the server's answers and notices ([the packets](../../reference/combat/packets.md)).
-- **Where the evidence stops:** how a condition accumulates is named by DWARF's locals only; the bodies of `cpOcdCtrl` were not read for this page. The banks `0x0000`, `0x2000`, `0x3000` and `0x4000` have no enum in DWARF, so their conditions are known by number.
+- **Where the evidence stops:** how a condition accumulates is told here from the names of DWARF's local variables only, not from the bodies of `cpOcdCtrl`. The banks `0x0000`, `0x2000`, `0x3000` and `0x4000` have no enum in DWARF, so their conditions are known by number.
 
 ## Two hits, table by table
 

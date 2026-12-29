@@ -3,7 +3,9 @@
 How the client forms and keeps a party: who holds the members, how an invitation, a join, a leave and a kick travel to the server and back, which [packets](../../reference/glossary.md#packet) carry the party, and what the client cannot know. A party has no file of its own: the client holds menus and a list of members, and the server holds the party. The request and answer mechanism described here is the same for every feature on the [entry board](entry-board.md), [clans](clans.md) and [social](social.md) pages. For readers who know the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network/index.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names come from the [ELF](../../reference/glossary.md#elf)'s debug information ([DWARF](../../reference/glossary.md#dwarf)), so they are facts. Most functions of this subject have a [rendered body](../../reference/glossary.md#rendered-body) (code the reconstruction recovered) in [`recompilation/src/`](/recompilation/src/); [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Where this page cites [IDA](../../reference/glossary.md#ida)'s decompilation, or marks a statement *[inferred](../../reference/glossary.md#inferred)*, it has not been compared with that body; where they differ, a body marked `proven` is right. Still [stubs](../../reference/glossary.md#stub), without a body: `sGame::callbackEntryParty` and the handler of `S2C_PARTY_LEAVE_NTC` in `cNetGameServer`.
+    Most functions of this part of the client have a [rendered body](../../reference/glossary.md#rendered-body), C++ that the reconstruction recovered, in [`recompilation/src/`](/recompilation/src/). [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Without a body ([stubs](../../reference/glossary.md#stub)): `sGame::callbackEntryParty` and the handler of `S2C_PARTY_LEAVE_NTC` in `cNetGameServer`.
+
+    The names of classes, members, enums and parameters are facts: they come from the [ELF](../../reference/glossary.md#elf)'s debug information ([DWARF](../../reference/glossary.md#dwarf)). A statement that cites [IDA](../../reference/glossary.md#ida)'s decompilation or is marked *[inferred](../../reference/glossary.md#inferred)* was not compared with the bodies; where the two differ, a body whose state is `proven` is right.
 
 ## At a glance
 
@@ -52,7 +54,7 @@ Every party action, and every action of the social features, travels the same wa
 3. **The answer's reader.** `cSeedGameSvConnection::OnPacket_S2C_PARTY_CREATE_RES` (IDA at 0x2df970) reads `m_usError`, `m_nResult`, `m_unPartyId` and `m_ullContentNumber`, stores the error (or, when it is 0, the result) in `mErrorCode[28]`, sets `mStatus[28]` to `NET_STAT_SUCCESS` when that is 0 and to `NET_STAT_ERROR` with a network error dialog otherwise, then calls the handler.
 4. **The handler.** `cNetGameServer::OnPacket_S2C_PARTY_CREATE_RES` (IDA at 0x36c910) on a result of 0 makes the player the leader (`mSelfMemberIndex` 0, `mLeaderCharacterId` from `mLobbyCharacterId`), stores `mJoinPartyId` and `mPartyContentNumber`, tells the game (`sGame::callbackEntryParty(memberIndex)`) and sets `mIsJoinParty`.
 5. **The menu.** The menu that asked reads its slot on every frame until it leaves `NET_STAT_REQ`: `cMenuReadyEntryBoardItem::moveReadyEntryBoardItem` (rendered) calls its wrapper once, then reads `mStatus[400]`, returning success on `NET_STAT_SUCCESS` and cancelling on `NET_STAT_ERROR` once the error dialog closes. The `*_WAIT` modes of `uGUIPartyList` are that wait on the party screen *([inferred](../../reference/glossary.md#inferred) from the names)*.
-6. **The notices.** What changes the party for everyone comes unasked: `S2C_PARTY_JOIN_NTC`'s reader (IDA at 0x2e1410) drops the notice while the client is preparing to return and has neither joined nor a create (slot 28) or join (slot 37) pending, and otherwise reads it and calls `cNetGameServer::OnPacket_S2C_PARTY_JOIN_NTC` (IDA at 0x36d330), which adds each member to the user list (`addUserListFromPartyMember`) and replaces the member list (`setPartyMemberInfoList(leaderCharacterId, hostCharacterId, list, isClear)`, clearing it first when a create is pending); an empty list clears `mPartyMemberInfoVec`. Leaves, kicks, losses, leader and host changes and session states each have their notice ([the packets](../../reference/parties/packets.md)).
+6. **The notices.** What changes the party for everyone comes unasked, for example `S2C_PARTY_JOIN_NTC`. Its reader (IDA at 0x2e1410) drops the notice while the client is preparing to return, unless the client has joined or has a create (slot 28) or a join (slot 37) pending. Otherwise it reads the notice and calls `cNetGameServer::OnPacket_S2C_PARTY_JOIN_NTC` (IDA at 0x36d330). That handler adds each member to the user list (`addUserListFromPartyMember`) and replaces the member list (`setPartyMemberInfoList(leaderCharacterId, hostCharacterId, list, isClear)`), which it clears first when a create is pending. An empty list clears `mPartyMemberInfoVec`. Leaves, kicks, losses, leader and host changes and session states each have their notice ([the packets](../../reference/parties/packets.md)).
 
 ### A member's value
 
@@ -60,7 +62,7 @@ One request has no menu behind it. `cNetGameServer::reqPartyMemberSetValue` send
 
 ## An invitation
 
-An invitation involves three players' clients at once, the inviter's, the invited player's and the party's, so it shows how the server relays a request. The packets name the steps; their order here follows the members and the request slots *(inferred: the readers' bodies were not read for this page)*:
+An invitation involves three players' clients at once, the inviter's, the invited player's and the party's, so it shows how the server relays a request. The packets name the steps; their order here follows the members and the request slots *(inferred, not checked against the readers' bodies)*:
 
 1. The leader invites a character: `C2S_PARTY_INVITE_CHARACTER_REQ(in_CharacterId)` (slot 32, `cNetGameServer::inviteParty`); the server answers `S2C_PARTY_INVITE_CHARACTER_RES` (`m_nResult`, `m_usTimeoutSec`, `m_PartyInfo`).
 2. The invited player receives `S2C_PARTY_INVITE_NTC` (`m_PartyInfo : CDataPartyListInfo`, `m_usTimeoutSec`); the client keeps it (`mInvitePartyListInfo`, `mInvitedTimeOutFrame`).
@@ -99,7 +101,7 @@ Putting the pieces together, each side decides its own part of a party, as far a
 
 - **The client decides** when to ask (the menus), what it shows while it waits, and whether to drop a notice that comes at the wrong time (the join notice's guard above). It refuses to send while the connection is down or not logged in, and shows an error for any answer whose error or result is not 0.
 - **The server decides** everything about the party itself: whether a party may be created or joined, its id and content number, the member indices, who leads and who hosts, who is kicked and when a member is lost, how long an invitation lasts (`m_usTimeoutSec`), what a search finds. The ELF holds no server code: the rules behind a refusal (`m_nResult`) and the meaning of each result value are outside it *(inferred from the request and answer members)*.
-- **Where the evidence stops:** the bodies of the readers and of the handlers were not read for this page; the steps above that cite IDA are read only as far as written, and `m_ucAnyValueList[8]` (set by `C2S_PARTY_MEMBER_SET_VALUE_REQ(in_Index, in_Value)`, slot 30) has no meaning in the client's names.
+- **Where the evidence stops:** this page describes the readers and the handlers from IDA, and only as far as the steps above say; and `m_ucAnyValueList[8]` (set by `C2S_PARTY_MEMBER_SET_VALUE_REQ(in_Index, in_Value)`, slot 30) has no meaning in the client's names.
 
 ## Two requests, packet by packet
 
@@ -117,5 +119,5 @@ Two requests make the mechanism concrete, each followed packet by packet.
 
 - The classes, members, enums and parameter names: the exported headers under [`recompilation/src/DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/) (`cNetGameServer.h`, `cMenuBase.h`, `nNet.h`, `sNetworkExt.h`, `uGUIPartyList.h`, `uGUIPopPartyList.h`, `uGUIPopPartyMember.h`, `Protocol/PacketData/Party.h`, `Protocol/UserSession/S2C.h`).
 - The bodies and their counts: the reconstruction the [Home](../../index.md) page names.
-- IDA 9.5's decompilation of the ELF on a private copy of the database, read-only, for the functions whose addresses are given above.
+- IDA 9.5's decompilation of the ELF, for the functions whose addresses are given above.
 - The GUI files: the raw client's file names.

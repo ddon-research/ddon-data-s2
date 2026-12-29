@@ -2,6 +2,8 @@
 
 C++ source code of Dragon's Dogma Online, reconstructed from the PS4 client of season 2 (build 02020005) and its debug information. It builds three things: a static library of the game's code, a second library that loads and saves the game's resource files with it, and `load-resource`, a small program over both. It is for C++ programmers who want to read the game's code, load its files, or change a function and see what the change does.
 
+The reconstruction is not complete. A function is *proven* when its C++, compiled with the compiler release that built the game, does the same as the game's machine code. Nearly all of the game's small functions are proven, and most of the large ones are not ([How complete it is](#how-complete-it-is)).
+
 It is not the game. Nothing here starts the client, draws a picture or talks to a server, and no file of the game is included. The PS4 builds end at the library: nothing here runs a change inside the original game.
 
 ## Quick start on Windows
@@ -55,7 +57,7 @@ Run `cmake --workflow --preset windows` again, with `DDON_ROM` still set. After 
   CHANGED rStageList base/scr/stage_list.slt: was round-trip, now refused (load returned false)
 ```
 
-Put the line back, and the workflow passes. [Change a function](docs/changing-a-function.md) begins at a function's name or address and ends at the question whether your text still gives the game's machine code.
+Put the line back, and the workflow passes. [Change a function](docs/changing-a-function.md) begins at a function's name or address and ends at the question whether your C++ still gives the game's machine code.
 
 ## How complete it is
 
@@ -83,13 +85,16 @@ The same files in a test run that first translates the 32-bit ones into the PS4'
 
 <!-- numbers: end -->
 
-- **Proven** functions were compiled with the compiler release that built the game, compared with the game's machine code and found equivalent. That does not make a text the original one, and nothing here shows the function in a running game. Another function with a body may differ from the game in what it does.
+In the line above, a file can count in both ways of saving. The states of the first table mean:
+
+- **Proven** does not mean original: the C++ is not the game's own source, and nothing here shows the function in a running game.
+- **A written function** has a body that may differ from the game in what it does.
 - **A stub** compiles, does nothing and reports that it was reached, so `load-resource` can name it. **A missing function** has no definition here: a program that reaches one stops and names it.
 - **Debug information** gives a function's class, parameters and types. Without it, only the name, the address and the size are known.
 
-[`data/functions.tsv`](data/functions.tsv) says for each function which of these it is. In the last line under the tables, a file can count in both ways of saving.
+[`data/functions.tsv`](data/functions.tsv) says for each function which of these it is.
 
-1,282 of the 81,692 functions with debug information belong to a licensed library, the web browser that opens inside the game, which was left out of the work. The other 80,410 are the game's own, its engine included. Nearly all of the small ones are proven, and most of the large ones are not:
+The first table counts a licensed library too, the web browser that opens inside the game, which was left out of the work. It has 1,282 of the 81,692 functions with debug information. The other 80,410 are the game's own, its engine included:
 
 | The game's own functions | Functions | Proven | Not proven | Proven share of their machine code |
 | --- | ---: | ---: | ---: | ---: |

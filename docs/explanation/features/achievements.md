@@ -3,7 +3,9 @@
 How the client keeps a character's achievements, its daily login stamps and the rankings: the achievement table it loads at start, the counts its Arisen card shows, and the [packets](../../reference/glossary.md#packet) that carry the progress. The client holds the table of what can be achieved and how it is named; the server holds what a character has achieved and every reward. For readers who know the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network/index.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names come from the [ELF](../../reference/glossary.md#elf)'s debug information ([DWARF](../../reference/glossary.md#dwarf)), so they are facts. Most functions of this subject have a [rendered body](../../reference/glossary.md#rendered-body) (code the reconstruction recovered) in [`recompilation/src/`](/recompilation/src/); [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Where this page cites [IDA](../../reference/glossary.md#ida)'s decompilation, or marks a statement *[inferred](../../reference/glossary.md#inferred)*, it has not been compared with that body; where they differ, a body marked `proven` is right.
+    Most functions of this part of the client have a [rendered body](../../reference/glossary.md#rendered-body), C++ that the reconstruction recovered, in [`recompilation/src/`](/recompilation/src/). [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address.
+
+    The names of classes, members, enums and parameters are facts: they come from the [ELF](../../reference/glossary.md#elf)'s debug information ([DWARF](../../reference/glossary.md#dwarf)). A statement that cites [IDA](../../reference/glossary.md#ida)'s decompilation or is marked *[inferred](../../reference/glossary.md#inferred)* was not compared with the bodies; where the two differ, a body whose state is `proven` is right.
 
 ## At a glance
 
@@ -62,7 +64,7 @@ This section follows an achievement from the player's first step towards it to i
 | [rAchievementHeader](../../reference/resource-classes/gui-and-text/rAchievementHeader.md) | 2 | `uGUIArisenCard: ui\00_param\AchievementTotalInfo.ach`, the same in `uGUIArisenCardPop` | `uGUIArisenCard::loadResource`, `uGUIArisenCardPop::loadResource` (`RES_ID_ACHIEVEMENTTOTALINFO_ACH`) |
 | [rGUIMessage](../../reference/resource-classes/gui-and-text/rGUIMessage.md) | | the achievements' names, their info, the categories; the stamp bonus | `RES_ID_ACHIEVEMENT_NAME_GMD`, `RES_ID_ACHIEVEMENT_INFO_GMD`, `RES_ID_ACHIEVEMENT_CATEGORY_GMD`, `RES_ID_STAMPBONUS_GMD` |
 
-Counted over the client dump (build 02030004); who loads what is a rendered body.
+The counts are over the PC client's files, build 02030004. Which function loads which file is read from a rendered body.
 
 **Data classes.** The classes these files hold are under [GUI and text](../../reference/data-classes/gui-and-text/index.md) ([`cAchievementData`](../../reference/data-classes/gui-and-text/cAchievementData.md), [`cAchievementHeaderData`](../../reference/data-classes/gui-and-text/cAchievementHeaderData.md)) and [Shared](../../reference/data-classes/shared/index.md) ([`cUIResource`](../../reference/data-classes/shared/cUIResource.md)).
 
@@ -83,7 +85,7 @@ Putting the pieces together, each side decides its own part of an achievement, a
 
 - **The client decides** which achievements exist, their names, categories, targets and trophies, which count on the card (the header), and how the card, the stamp card and the boards look.
 - **The server decides** every count and completion, every reward and when it may be taken, the stamps and their bonuses, and the boards and their ranks; no C2S packet reports an achievement's progress, so the server counts from what it already sees (kills, quests, logins) *(inferred)*. The ELF holds no server code.
-- **Where the evidence stops:** no DWARF enum names an achievement's category, trophy or reward type (`m_ucType`); the dump is build 02030004, newer than the ELF's 02020005.
+- **Where the evidence stops:** no DWARF enum names an achievement's category, trophy or reward type (`m_ucType`); the client's files are of build 02030004, newer than the ELF's 02020005.
 
 ## Two achievements, file by file
 
@@ -103,5 +105,5 @@ Two achievements make the rest concrete: one for a quest cleared and one for a c
 ## Sources and method
 
 - The classes, members, enums and parameter names: the exported headers, [`recompilation/src/DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/) (`rAchievement.h`, `sGUIExt.h`, `uGUIArisenCard.h`, `uGUIArisenCardPop.h`, `uGUILoginBonus.h`, `uGUIRankingBoard.h`, `rEvaluationTable.h`, `cEvaluation.h`, `Protocol/PacketData/Achievement.h`, `StampBonus.h`, `Ranking.h`, `Protocol/UserSession/S2C.h`, `C2S.h`).
-- The bodies and their counts: the reconstruction the [Home](../../index.md) page names. IDA 9.5 on a private copy of the database, read-only: the cross-references to `RES_ID_ACHIEVEMENT_ACV` and `RES_ID_ACHIEVEMENT_NAME_GMD` (`sGUIExt::loadResidentResource`) and `RES_ID_STAMPBONUS_GMD` (`uGUILoginBonus::loadResource`).
+- The bodies and their counts: the reconstruction the [Home](../../index.md) page names. IDA 9.5: the cross-references to `RES_ID_ACHIEVEMENT_ACV` and `RES_ID_ACHIEVEMENT_NAME_GMD` (`sGUIExt::loadResidentResource`) and `RES_ID_STAMPBONUS_GMD` (`uGUILoginBonus::loadResource`).
 - The packets: DWARF's packet classes whose names belong to the feature. The files: `achievement.acv` and both `AchievementTotalInfo.ach` of the [PC client](../../reference/glossary.md#pc-client)'s files (build 02030004) through [ddon-extractor](../../reference/glossary.md#ddon-extractor)'s JSON; the category names and the English texts are the extractor's, from the message packages.

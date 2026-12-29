@@ -1,6 +1,29 @@
 # About these docs
 
-The conventions every page here follows, for anyone who reads or writes them. They rest on [Diátaxis](https://diataxis.fr/) for the kinds of page, [arc42](https://docs.arc42.org/) for the architecture's sections and [Zensical](https://zensical.org/) for the site.
+How far the reconstruction of the client goes, how the pages mark what is missing or uncertain, and the conventions that every page follows. For anyone who reads or writes these pages; [Home](index.md) says what they are about.
+
+The conventions rest on [Diátaxis](https://diataxis.fr/) for the kinds of page, [arc42](https://docs.arc42.org/) for the architecture's sections and [Zensical](https://zensical.org/) for the site.
+
+## How far the reconstruction goes
+
+The PS4 client's debug information describes 81,692 functions with machine code. 1,282 of them belong to a licensed library, the web browser that opens inside the game, which was left out of the work. The other 80,410 are the game's own, its engine included:
+
+| The game's functions | Functions | Proven | Not proven | Proven share of their machine code |
+| --- | ---: | ---: | ---: | ---: |
+| under 2 KB | 78,913 | 77,071 | 1,842 | 89.8 % |
+| 2 KB and more | 1,497 | 486 | 1,011 | 30.7 % |
+| all | 80,410 | 77,557 (96.5 %) | 2,853 | 71.2 % |
+
+So nearly every small function is proven, and most of the large ones are not. The large ones are few, but they hold three quarters of the machine code that is not proven. The [table of functions](/recompilation/data/functions.tsv) names each one with its state.
+
+**Proven** means that the function's C++, compiled with the compiler release that built the game, was compared with the game's machine code and does the same. It leaves two things open:
+
+- **The original source.** The names of classes, members, functions and most local variables come from the debug information. Any other name, a cast or a comment is the reconstruction's own.
+- **The running game.** Nothing here starts the client. Only the functions that a load or a save of a resource file reaches have been run.
+
+A function that is not proven can still have a body. That body may differ from the game in what it does.
+
+The reconstruction rests at this state. There is no date for more and no promise of any. Anyone may fork the repository and go on from here; changes are not merged back.
 
 ## The kinds of page (Diátaxis)
 
@@ -34,41 +57,21 @@ The architecture is arc42 9.1, adapted to a client that is reverse-engineered ra
 | 11 Risks and technical debt | not kept for the client | The reconstruction's own gaps are the disclaimers on each page, not the client's risks. |
 | 12 Glossary | [Glossary](reference/glossary.md) | |
 
-## How far the reconstruction goes
+## How a page marks what is missing
 
-The PS4 client's debug information describes 81,692 functions with machine code. 1,282 of them belong to a licensed library, the web browser that opens inside the game, which was left out of the work. The other 80,410 are the game's own, its engine included:
-
-| The game's functions | Functions | Proven | Not proven | Proven share of their machine code |
-| --- | ---: | ---: | ---: | ---: |
-| under 2 KB | 78,913 | 77,071 | 1,842 | 89.8 % |
-| 2 KB and more | 1,497 | 486 | 1,011 | 30.7 % |
-| all | 80,410 | 77,557 (96.5 %) | 2,853 | 71.2 % |
-
-So nearly every small function is proven, and most of the large ones are not. The large ones are few, but they hold three quarters of the machine code that is not proven. The [table of functions](/recompilation/data/functions.tsv) names each one with its state.
-
-**Proven** means that the function's C++, compiled with the compiler release that built the game, was compared with the game's machine code and does the same. It does not mean more than that:
-
-- It is not the original text. The names of classes, members, functions and most local variables come from the debug information; any other name, a cast or a comment is the reconstruction's own.
-- It is not a running game. Nothing here starts the client. Only the functions that a load or a save of a resource file reaches have been run.
-- A function that is not proven can still have a body. That body may differ from the game in what it does.
-
-The reconstruction rests at this state. There is no date for more and no promise of any. Anyone may fork the repository and go on from here; changes are not merged back.
-
-## Disclaimers for partial reconstruction
-
-The reconstruction is not complete, so a page or section whose subsystem is only partly reconstructed opens with an admonition:
+A page or section whose subsystem is only partly reconstructed opens with an admonition:
 
 ```text
 !!! warning "Partial"
     Whether the section rests on bodies or only on names and structure, and which of the functions it names have no body.
 ```
 
-- **One reconstruction.** The totals on these pages come from one reconstruction of the client, exported to [`recompilation/src/`](/recompilation/src/); they are the reconstruction's own, from the export's records in `recompilation/data/`. This page and the [Home](index.md) page name its date once, in the paragraph below, which is generated from those records; no other page repeats it.
+- **One reconstruction.** The totals on these pages come from one reconstruction of the client: the sources in [`recompilation/src/`](/recompilation/src/) and their records in `recompilation/data/`. The paragraph below gives its date and its totals. It counts every function that the debug information describes, the licensed library's too, while the table above counts the game's own.
 
     --8<-- "export-totals.md"
 
     To count a subsystem yourself, search [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) for its classes: it gives each function's name, address, size, state and file.
-- **Telling the tiers apart.** In the exported sources, a body that opens with `// Approximate from the ELF` was derived by rule (an [approximate body](reference/glossary.md#approximate-body)), and one that holds `DDON_STUB("…")` is a [stub](reference/glossary.md#stub). A body without a mark is not always proven, so the table decides: [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives each function the state `proven`, `written`, `stub`, `missing` or `no-debug-info`.
+- **Telling the bodies apart.** In the sources, a body that opens with `// Approximate from the ELF` was derived by rule (an [approximate body](reference/glossary.md#approximate-body)), and one that holds `DDON_STUB("…")` is a [stub](reference/glossary.md#stub). A body without a mark is not always proven, so the table decides: [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives each function the state `proven`, `written` (a body that is not proven), `stub`, `missing` (no definition) or `no-debug-info`.
 - **The reconstruction's scope.** It defines nearly every function that the debug information describes, in every part of the game. A function without debug information appears only by its name, address and size.
 - **Names and structure.** A section whose bodies are mostly stubs says that it rests on declarations (classes, members, enumerators, vtable slots) and not on code.
 

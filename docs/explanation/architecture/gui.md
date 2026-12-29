@@ -3,7 +3,9 @@
 Every screen of the game, from the title to the game menu, is drawn by one GUI framework. A screen is a unit like any other, built from a layout file into trees of objects and instances, and its texts and fonts are resources of their own. This page explains how those parts work together, then how the game builds its menus on top and which code opens which screen. It assumes [units](game-logic.md#units-and-move-lines) and the [resource system](../resources/lifecycle.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names come from the [ELF](../../reference/glossary.md#elf)'s debug information ([DWARF](../../reference/glossary.md#dwarf)), so they are facts. Most functions of this subject have a [rendered body](../../reference/glossary.md#rendered-body) (code the reconstruction recovered) in [`recompilation/src/`](/recompilation/src/); [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Where this page cites [IDA](../../reference/glossary.md#ida)'s decompilation, or marks a statement *[inferred](../../reference/glossary.md#inferred)*, it has not been compared with that body; where they differ, a body marked `proven` is right. How a frame lays out and draws a screen rests mostly on structure.
+    Most functions of this part of the client have a [rendered body](../../reference/glossary.md#rendered-body), C++ that the reconstruction recovered, in [`recompilation/src/`](/recompilation/src/). [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. How a frame lays out and draws a screen rests mostly on structure.
+
+    The names of classes, members, enums and parameters are facts: they come from the [ELF](../../reference/glossary.md#elf)'s debug information ([DWARF](../../reference/glossary.md#dwarf)). A statement that cites [IDA](../../reference/glossary.md#ida)'s decompilation or is marked *[inferred](../../reference/glossary.md#inferred)* was not compared with the bodies; where the two differ, a body whose state is `proven` is right.
 
 ## The pieces
 
@@ -35,7 +37,7 @@ The system, `sGUI`, owns what screens share: up to eight fonts (`mpFontArray[8]`
 
 ## The game's screens
 
-The game puts its interface in `uGUIBase` subclasses (179 `uGUI*` classes that the export defines in [`DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/)) and drives menus through `cMenuBase` (190 `cMenu*` classes, among them the session menus `cMenuCreateGameSession` and `cMenuJoinGameSession`). `uGUIBaseExt : uGUIBase` is the game's extension point. Executors such as `cGUIContentsExecutor`, `cGUIClanExecutor` and `cGUIControlMgr` derive from `cUIObject`.
+The game puts its interface in `uGUIBase` subclasses (179 `uGUI*` classes that the reconstruction defines in [`DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/)) and drives menus through `cMenuBase` (190 `cMenu*` classes, among them the session menus `cMenuCreateGameSession` and `cMenuJoinGameSession`). `uGUIBaseExt : uGUIBase` is the game's extension point. Executors such as `cGUIContentsExecutor`, `cGUIClanExecutor` and `cGUIControlMgr` derive from `cUIObject`.
 
 ### Who opens a screen
 
@@ -55,7 +57,7 @@ Legend: green, the game's classes ([`DD_ONLINE/prog`](/recompilation/src/DD_ONLI
 
 ### The screen catalogue
 
-The screens and their bases come to 232 `uGUI*` classes with a [DTI](../../reference/glossary.md#dti), the game's and the framework's; the export defines them. 40 of the 232 have an opener in a rendered body: 27 proven, and 13 only *[inferred](../../reference/glossary.md#inferred)* (an [approximate body](../../reference/glossary.md#approximate-body), or a factory that returns the screen to a caller not identified). `uGUIAnnounce`, for example, is opened by `sGUIExt::createEntryReadyAnnounce`. Of the other 192, 132 have a lead, a call to the screen's constructor or a load of its DTI in a function that had no body when the openers were looked up, and 60 have none. The [screen catalogue](../../reference/gui/screens.md) lists each class with its header and its opener.
+The screens and their bases come to 232 `uGUI*` classes with a [DTI](../../reference/glossary.md#dti), the game's and the framework's; the reconstruction defines them. 40 of the 232 have an opener in a rendered body: 27 proven, and 13 only *[inferred](../../reference/glossary.md#inferred)* (an [approximate body](../../reference/glossary.md#approximate-body), or a factory that returns the screen to a caller not identified). `uGUIAnnounce`, for example, is opened by `sGUIExt::createEntryReadyAnnounce`. Of the other 192, 132 have a lead: a function whose body was not examined for openers calls the screen's constructor or loads its DTI. The other 60 have none. The [screen catalogue](../../reference/gui/screens.md) lists each class with its header and its opener.
 
 ## Resources
 

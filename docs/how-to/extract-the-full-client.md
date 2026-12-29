@@ -65,7 +65,15 @@ The commands are PowerShell. They write `ddon-client-explorer`: run them from th
 
 5. **Remove the extracted entries** once the exports are done: `Remove-Item -Recurse "$W\rom", "$W\sa"`. Keep `$W\logs` as long as you want the run's record.
 
-The result is about 342,000 documents and other files and about 70 GB: 22 GB of documents as the published dump had them before its numeric arrays were elided, about 8 GB more for the inline byte fields it cut (5.9 GB of bytes, written as base64), and 40 GB of pixels. The published dump was made with these commands, split into 2,603 batches (one per archive under `EM` and `om`, one per folder under `stage`, one per other top-level folder, one per top-level archive) run eight at a time: about 11 minutes on a 16-core machine. Unlike the published dump, every document is whole, so `import` and `pack` can read it back.
+The result is about 342,000 documents and other files and about 70 GB:
+
+- 22 GB of documents, with the numeric arrays that the published dump leaves out;
+- about 8 GB for the inline byte fields that the published dump cuts (5.9 GB of bytes, written as base64);
+- 40 GB of pixels.
+
+Unlike in the published dump, every document is whole, so `import` and `pack` can read it back.
+
+To save time, run the commands for parts of the client side by side: one per archive under `EM` and `om`, one per folder under `stage`, one per other top-level folder and one per top-level archive. Eight at a time took about 11 minutes on a 16-core machine.
 
 ## If you use the published dump instead
 

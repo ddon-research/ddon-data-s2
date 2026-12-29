@@ -3,7 +3,9 @@
 How a surface gets its look. A model's mesh names a material for each draw call; the material picks a shading technique, sets the switches and constants the technique reads, and names the textures it samples. This page explains what a material holds, how it prepares a draw, the shading models the material classes stand for, the game's own controller that changes materials during play, and the texture container. It belongs to the [Rendering](index.md) section; the files' fields are on the class pages of [rMaterial](../../../reference/resource-classes/texture-and-material/rMaterial.md) and [rTexture](../../../reference/resource-classes/texture-and-material/rTexture.md), and [Models, materials and textures](../../resources/models-and-materials.md) shows how the three files nest.
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names come from the [ELF](../../../reference/glossary.md#elf)'s debug information ([DWARF](../../../reference/glossary.md#dwarf)), so they are facts. Most functions of this subject have a [rendered body](../../../reference/glossary.md#rendered-body) (code the reconstruction recovered) in [`recompilation/src/`](/recompilation/src/); [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Where this page cites [IDA](../../../reference/glossary.md#ida)'s decompilation, or marks a statement *[inferred](../../../reference/glossary.md#inferred)*, it has not been compared with that body; where they differ, a body marked `proven` is right. Still [stubs](../../../reference/glossary.md#stub), without a body: `nDraw::MaterialStd::setDeferredLightingState` and `beginDraw`. `rTexture::load` has a body that loads the game's files and is not proven.
+    Most functions of this part of the client have a [rendered body](../../../reference/glossary.md#rendered-body), C++ that the reconstruction recovered, in [`recompilation/src/`](/recompilation/src/). [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Without a body ([stubs](../../../reference/glossary.md#stub)): `nDraw::MaterialStd::setDeferredLightingState` and `beginDraw`. `rTexture::load` has a body that loads the game's files and is not proven.
+
+    The names of classes, members, enums and parameters are facts: they come from the [ELF](../../../reference/glossary.md#elf)'s debug information ([DWARF](../../../reference/glossary.md#dwarf)). A statement that cites [IDA](../../../reference/glossary.md#ida)'s decompilation or is marked *[inferred](../../../reference/glossary.md#inferred)* was not compared with the bodies; where the two differ, a body whose state is `proven` is right.
 
 ## From a mesh to a material
 
@@ -45,7 +47,7 @@ The material classes differ in their technique, and most add no members, so the 
 | `nDraw::MaterialNull` | `Material` | `TMaterialNull` | the null material `sShader2` makes for draws without one; overrides `setState` |
 | `nDraw::DDMrlStdEstObj` | `MaterialStdEst` | `TDDMaterialStdEstObj` | the game's own; overrides `update` and `setDrawState` and reads a constant table |
 
-Subsurface scattering is the light that enters skin or wax and leaves it beside where it entered, which softens the shading. `MaterialSSS` keeps six diffuse lighting textures with six blend weights, so it blurs the lit diffuse image at six widths and weights them per colour channel *(inferred from the member names; the bodies were not read for this page)*. What `Est`, `PN` and `DM` stand for the classes do not say. The effect file also has a `TMaterialStdPH` technique with no class of that name, and a `TMaterialStdCafeTes` technique, a tessellating variant for the Wii U, which the PS4 does not use.
+Subsurface scattering is the light that enters skin or wax and leaves it beside where it entered, which softens the shading. `MaterialSSS` keeps six diffuse lighting textures with six blend weights, so it blurs the lit diffuse image at six widths and weights them per colour channel *(inferred from the member names, not checked against the bodies)*. What `Est`, `PN` and `DM` stand for the classes do not say. The effect file also has a `TMaterialStdPH` technique with no class of that name, and a `TMaterialStdCafeTes` technique, a tessellating variant for the Wii U, which the PS4 does not use.
 
 ## The game's material controller
 
@@ -61,7 +63,7 @@ Detail is scaled at load. `rTexture::load` reads the scene's texture detail for 
 
 ## What is still unknown
 
-The code and the files read for this page leave these points open:
+These points are open:
 
 - What the `Est`, `PN`, `DM` and `PH` shading models compute, and how `DDMrlStdEstObj::update` uses its constants.
 - Which shader states a typical `.mrl` sets, read as named switches of the effect file.

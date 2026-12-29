@@ -8,8 +8,8 @@ The library opens a file as the engine's stream, creates the file's class throug
 
 The files come from the PC client of season 2, build 02030004. The file `dlinfo/versionlist` in the client's folder holds that number. Most of the files lie inside `.arc` archives.
 
-1. Download the [client explorer](https://github.com/ddon-research/ddon-client-explorer/releases/latest), a separate program that reads the archives, and unpack it. Its command line is `ddon-client-explorer.exe`; on Linux, `ddon-client-explorer`.
-2. In that folder, unpack the archives beside themselves, so that `base.arc` gives the folder `base`:
+1. Download the [client explorer](https://github.com/ddon-research/ddon-client-explorer/releases/latest), a separate program that reads the archives, and unpack it. The command-line program in it is `ddon-client-explorer.exe`; on Linux, `ddon-client-explorer`.
+2. In the folder of that program, unpack the archives beside themselves, so that `base.arc` gives the folder `base`:
 
    ```sh
    rom=/c/Games/DDON/nativePC/rom

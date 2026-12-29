@@ -3,7 +3,9 @@
 How the game's protocol is built from packets: the [packet](../../../reference/glossary.md#packet) classes and how they are named, the numbers that identify them on the wire, how a received packet reaches its handler, how the game sends a request and waits for its answer, and which packets serve which feature. It belongs to the [Network](index.md) section, after [The connection](connection.md), which tells how the bytes travel.
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names come from the [ELF](../../../reference/glossary.md#elf)'s debug information ([DWARF](../../../reference/glossary.md#dwarf)), so they are facts. Most functions of this subject have a [rendered body](../../../reference/glossary.md#rendered-body) (code the reconstruction recovered) in [`recompilation/src/`](/recompilation/src/); [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Where this page cites [IDA](../../../reference/glossary.md#ida)'s decompilation, or marks a statement *[inferred](../../../reference/glossary.md#inferred)*, it has not been compared with that body; where they differ, a body marked `proven` is right. Still [stubs](../../../reference/glossary.md#stub), without a body: 9 of the 802 readers, `cSeedGameSvConnection::OnPacket_<name>` and `cSeedLoginSvConnection::OnPacket_<name>`.
+    Most functions of this part of the client have a [rendered body](../../../reference/glossary.md#rendered-body), C++ that the reconstruction recovered, in [`recompilation/src/`](/recompilation/src/). [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Without a body ([stubs](../../../reference/glossary.md#stub)): 9 of the 802 readers, `cSeedGameSvConnection::OnPacket_<name>` and `cSeedLoginSvConnection::OnPacket_<name>`.
+
+    The names of classes, members, enums and parameters are facts: they come from the [ELF](../../../reference/glossary.md#elf)'s debug information ([DWARF](../../../reference/glossary.md#dwarf)). A statement that cites [IDA](../../../reference/glossary.md#ida)'s decompilation or is marked *[inferred](../../../reference/glossary.md#inferred)* was not compared with the bodies; where the two differ, a body whose state is `proven` is right.
 
 ## Packet classes
 
@@ -57,7 +59,7 @@ The other features' packets are named on their feature pages. The split follows 
 
 ## Logging in
 
-The login session's packet names give its order. The diagram follows a client from its start to the game server. Each arrow is a packet from the list; the order is *[inferred](../../../reference/glossary.md#inferred)* from the names, since the flows' bodies were not read for this page.
+The login session's packet names give its order. The diagram follows a client from its start to the game server. Each arrow is a packet from the list; the order is *[inferred](../../../reference/glossary.md#inferred)* from the names, not checked against the flows' bodies.
 
 ```mermaid
 --8<-- "diagrams/architecture-login-sequence.mmd"
@@ -67,6 +69,6 @@ The list also has `L2C_LOGIN_WAIT_NUM_NTC` (a queue position, by its name) and `
 
 ## What is still unknown
 
-- The numbers of the packets the PS4 client sends: each `Send_<name>` writes one, but no table names them. In the [PC client](../../../reference/glossary.md#pc-client) the numbers are known: every sender passes its packet's group, id and sub as constants to one packet writer, which puts them in the header, so its 501 client packets each have their number (sub 1 for a request, 2 for a client's answer, 16 for a notice). The PS4 senders were not read for the same constants.
+- The numbers of the packets the PS4 client sends: each `Send_<name>` writes one, but no table names them. In the [PC client](../../../reference/glossary.md#pc-client) the numbers are known: every sender passes its packet's group, id and sub as constants to one packet writer, which puts them in the header, so its 501 client packets each have their number (sub 1 for a request, 2 for a client's answer, 16 for a notice). This page does not give the PS4 senders' constants.
 - What the game does after a request times out beyond marking its slot: the timeout path aborts the session commands and changes the connection's state for one slot, number 3, and reports a client time-out error for the others, which is not followed further here.
-- How a reader marks its request as done when one answer serves several requests: not read here.
+- How a reader marks its request as done when one answer serves several requests.

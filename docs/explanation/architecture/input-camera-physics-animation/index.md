@@ -3,7 +3,9 @@
 Four subsystems that turn the player's hands into movement on the screen: input reads the pads, the keyboard and the mouse; the camera follows the player and frames the action; physics and collision keep bodies on the ground and out of walls, and let loose objects fall; animation plays the motions of every body and bends them to the world. This page is the overview of their section, with one child page for each. For readers who know [units](../game-logic.md#units-and-move-lines) and the [frame order](../main-loop/frame.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names come from the [ELF](../../../reference/glossary.md#elf)'s debug information ([DWARF](../../../reference/glossary.md#dwarf)), so they are facts. Most functions of this subject have a [rendered body](../../../reference/glossary.md#rendered-body) (code the reconstruction recovered) in [`recompilation/src/`](/recompilation/src/); [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Where this page cites [IDA](../../../reference/glossary.md#ida)'s decompilation, or marks a statement *[inferred](../../../reference/glossary.md#inferred)*, it has not been compared with that body; where they differ, a body marked `proven` is right. Still [stubs](../../../reference/glossary.md#stub), without a body: `sDDOMain::move`.
+    Most functions of this part of the client have a [rendered body](../../../reference/glossary.md#rendered-body), C++ that the reconstruction recovered, in [`recompilation/src/`](/recompilation/src/). [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Without a body ([stubs](../../../reference/glossary.md#stub)): `sDDOMain::move`.
+
+    The names of classes, members, enums and parameters are facts: they come from the [ELF](../../../reference/glossary.md#elf)'s debug information ([DWARF](../../../reference/glossary.md#dwarf)). A statement that cites [IDA](../../../reference/glossary.md#ida)'s decompilation or is marked *[inferred](../../../reference/glossary.md#inferred)* was not compared with the bodies; where the two differ, a body whose state is `proven` is right.
 
 ## The section
 
@@ -47,4 +49,4 @@ Each child page names its files; their headers, read on the [PC client](../../..
 ## What is still unknown
 
 - Under which conditions the frame skips one of these steps ([The order of a frame](../main-loop/frame.md#what-is-still-unknown)).
-- How the physics solver computes each pair's impulse, and how a body caught between several surfaces is resolved ([Physics and collision](physics-and-collision.md#what-is-still-unknown)). The physics system's own thread is now read: `begin` wakes it for one simulation step and `end` waits for it.
+- How the physics solver computes each pair's impulse, and how a body caught between several surfaces is resolved ([Physics and collision](physics-and-collision.md#what-is-still-unknown)). The physics system runs on a thread of its own: `begin` wakes it for one simulation step and `end` waits for it.

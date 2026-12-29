@@ -1,11 +1,21 @@
 # DDON client documentation
 
-These pages describe the Dragon's Dogma Online client itself: how the PS4 build 02020005 is put together, which framework owns which concern, how a frame runs, and how the client loads its resource files; what each of the game's features (quests, pawns, items, parties and the rest) holds and reads; and, for lookup, the class behind each kind of file, the meaning of the fields inside it, and the name behind an id. They are for reverse engineers and C++ programmers who want to read or reuse the reconstructed client. Start with [About these docs](about.md) for the conventions, then the [architecture overview](explanation/architecture/index.md).
+These pages explain how the client of Dragon's Dogma Online works, the program that runs on the player's machine. They describe its PS4 build 02020005, of season 2. They are for reverse engineers and C++ programmers who want to understand the client, read its files or reuse its code.
+
+The pages rest on a reconstruction of the client: C++ written back from the machine code and the debug information of the PS4 executable. Here you can
+
+- read how the client is built, how a frame runs, and what each of the game's features (quests, pawns, items, parties and the rest) holds and reads;
+- look up the class behind each kind of file, the meaning of the fields inside it, and the name behind an id;
+- build the C++ sources in [`recompilation/`](/recompilation/), load the game's files with them, and change a function.
+
+Nothing here starts the game.
 
 !!! warning "Partial"
-    The reconstruction is not complete. It defines nearly every function that the game's debug information describes; most have a body and the rest are [stubs](reference/glossary.md#stub). Of the functions without debug information only the name, the address and the size are known. Every one of the 528 client-to-server and 781 server-to-client packet classes is defined. Each page says what its subsystem lacks, and [About these docs](about.md#how-far-the-reconstruction-goes) says how far the whole goes.
+    The reconstruction is not complete. A function is *proven* when its C++, compiled with the compiler release that built the game, does the same as the game's machine code. [How far the reconstruction goes](about.md#how-far-the-reconstruction-goes) counts small and large functions apart and says what a proof leaves open. Each page says what its subsystem lacks.
 
     --8<-- "export-totals.md"
+
+    Every one of the 528 client-to-server and 781 server-to-client packet classes is defined.
 
 For the differences between the PS4 build and the two playable Windows clients,
 see [Why keep the PC binaries?](explanation/pc-binaries.md).
@@ -23,6 +33,7 @@ The program that wrote the sources is private. A page here names the evidence a 
 
 | You want to | Read |
 | --- | --- |
+| know how far the reconstruction goes and how the pages mark what is uncertain | [About these docs](about.md) |
 | understand the client as a whole | [Architecture overview](explanation/architecture/index.md) |
 | see which framework owns a concern | [Frameworks and their boundary](explanation/architecture/frameworks.md) |
 | follow one frame | [Main loop and threads](explanation/architecture/main-loop/index.md) |
@@ -37,7 +48,3 @@ The program that wrote the sources is private. A page here names the evidence a 
 | find a class in the reconstructed sources | [Find a class](how-to/find-a-class.md) |
 | turn the PC client's files into text | [Extract the full client](how-to/extract-the-full-client.md) |
 | look up a term | [Glossary](reference/glossary.md) |
-
-## Building these pages
-
-`bash tools/docs/check.sh` checks the navigation, renders every Mermaid diagram with mermaid-cli and runs the strict Zensical build into `tools/docs/site/`.

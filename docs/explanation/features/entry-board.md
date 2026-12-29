@@ -3,7 +3,9 @@
 How the client finds strangers to play a content with: the entry board, where a player posts a recruitment for a scheduled content and others join it; the quick party, where the server matches players for a main [quest](../../reference/glossary.md#quest) or an area; and the raid boss's notices. All three end in a [party](parties.md) and use its request mechanism (a wrapper, a request slot, a reader, a handler); this page names their own classes, [packets](../../reference/glossary.md#packet) and steps. For readers who know the [game logic](../architecture/game-logic.md), the [network layers](../architecture/network/index.md) and [Quests](quests.md), whose cycle and end contents the board recruits for.
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names come from the [ELF](../../reference/glossary.md#elf)'s debug information ([DWARF](../../reference/glossary.md#dwarf)), so they are facts. Most functions of this subject have a [rendered body](../../reference/glossary.md#rendered-body) (code the reconstruction recovered) in [`recompilation/src/`](/recompilation/src/); [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Where this page cites [IDA](../../reference/glossary.md#ida)'s decompilation, or marks a statement *[inferred](../../reference/glossary.md#inferred)*, it has not been compared with that body; where they differ, a body marked `proven` is right. Still [stubs](../../reference/glossary.md#stub), without a body: `uGUIEntryBoard::setup` and 13 more of the menus' functions.
+    Most functions of this part of the client have a [rendered body](../../reference/glossary.md#rendered-body), C++ that the reconstruction recovered, in [`recompilation/src/`](/recompilation/src/). [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Without a body ([stubs](../../reference/glossary.md#stub)): `uGUIEntryBoard::setup` and 13 more of the menus' functions.
+
+    The names of classes, members, enums and parameters are facts: they come from the [ELF](../../reference/glossary.md#elf)'s debug information ([DWARF](../../reference/glossary.md#dwarf)). A statement that cites [IDA](../../reference/glossary.md#ida)'s decompilation or is marked *[inferred](../../reference/glossary.md#inferred)* was not compared with the bodies; where the two differ, a body whose state is `proven` is right.
 
 ## At a glance
 
@@ -84,7 +86,7 @@ Putting the pieces together, each side decides its own part of the matching, as 
 
 - **The client decides** which content it opens a board for, what it shows, and what it asks: the terms of a recruitment, the filter of a search, ready or not.
 - **The server decides** which boards and recruitments exist, who may join (the password, the level and item-rank terms are sent to it, `in_strPassword`, `in_Param`), how long a recruitment and a ready check last (`m_usTimeOut`, `m_usTimeoutSec`), when a board is full, which strangers a quick party matches and how many pawns fill it (`m_unPawnNum`), and a raid boss's vitality per region. The ELF holds no server code: the matching's rules are outside it *(inferred from the request and answer members)*.
-- **Where the evidence stops:** the order in which an answer's members are read was not taken from the readers' bodies, so it is DWARF's declaration order; the raid boss's upload payload has no definition in DWARF; the board's NPC and the cycle contents' schedules are the quest manager's ([Quests](quests.md)).
+- **Where the evidence stops:** an answer's members stand here in DWARF's declaration order, not checked against the order in which its reader takes them; the raid boss's upload payload has no definition in DWARF; the board's NPC and the cycle contents' schedules are the quest manager's ([Quests](quests.md)).
 
 ## Two recruitments, packet by packet
 
@@ -106,5 +108,5 @@ Two recruitments make the rest concrete, one from each side of the board.
 ## Sources and method
 
 - The classes, members, enums and parameter names: the exported headers under [`recompilation/src/DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/) (`cMenuEntryBoard.h`, `cNetGameServer.h`, `nNet.h`, `sNetworkExt.h`, `uGUIEntryBoard*.h`, `uGUIQuickParty.h`, `uGUIPopPartyList.h`, `Protocol/PacketData/EntryBoard.h`, `QuickParty.h`, `RaidBoss.h`, `Quest.h`, `Protocol/UserSession/S2C.h`); [the packets](../../reference/entry-board/packets.md) and [the enums](../../reference/entry-board/enums.md).
-- The bodies and their counts: the reconstruction the [Home](../../index.md) page names. IDA 9.5's decompilation of the ELF on a private copy, read-only, for `initContentsExecutor`.
+- The bodies and their counts: the reconstruction the [Home](../../index.md) page names. IDA 9.5's decompilation of the ELF, for `initContentsExecutor`.
 - The GUI files: the raw client's file names.

@@ -3,7 +3,7 @@
 How a [stage](../../reference/glossary.md#stage) says what stands in it: where enemies spawn, where NPCs wait, and where the doors, warps, chests and gathering points are. For readers who know the [resource lifecycle](lifecycle.md); the fields are on the [layout data class pages](../../reference/data-classes/stage-and-map/layout.md).
 
 !!! note "Evidence"
-    The classes, fields and load order are [DWARF](../../reference/glossary.md#dwarf)'s and the export's bodies (`rLayout::load`, `rLayout::SetInfo::load`, each `cSetInfo*::load` and `applyParam`). The counts are the 13,648 `.lot` files of the [PC client](../../reference/glossary.md#pc-client), build 02030004, decoded the way that code reads them. What a field is *for* rests mostly on its DWARF name and its values; the class pages mark each such meaning *[inferred](../../reference/glossary.md#inferred)* with its source.
+    The classes, fields and load order are [DWARF](../../reference/glossary.md#dwarf)'s and the reconstruction's bodies (`rLayout::load`, `rLayout::SetInfo::load`, each `cSetInfo*::load` and `applyParam`). The counts are the 13,648 `.lot` files of the [PC client](../../reference/glossary.md#pc-client), build 02030004, decoded the way that code reads them. What a field is *for* rests mostly on its DWARF name and its values; the class pages mark each such meaning *[inferred](../../reference/glossary.md#inferred)* with its source.
 
 ## A stage is many small files
 

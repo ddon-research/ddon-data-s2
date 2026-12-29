@@ -3,7 +3,9 @@
 As a player meets new parts of the game, the client opens tutorial guides: illustrated help pages that the player collects and can read again in the menu. This page explains what opens each guide, the files the guides read, how they are named, and what the client keeps against what the server holds. The tutorial *[quests](../../reference/glossary.md#quest)* are quests and have their own section in [Quests](quests.md#types-and-categories); this page links them rather than repeating them. It assumes the [game logic](../architecture/game-logic.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names come from the [ELF](../../reference/glossary.md#elf)'s debug information ([DWARF](../../reference/glossary.md#dwarf)), so they are facts. Most functions of this subject have a [rendered body](../../reference/glossary.md#rendered-body) (code the reconstruction recovered) in [`recompilation/src/`](/recompilation/src/); [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Where this page cites [IDA](../../reference/glossary.md#ida)'s decompilation, or marks a statement *[inferred](../../reference/glossary.md#inferred)*, it has not been compared with that body; where they differ, a body marked `proven` is right. Still [stubs](../../reference/glossary.md#stub), without a body: `sQuestManagerExt::move`.
+    Most functions of this part of the client have a [rendered body](../../reference/glossary.md#rendered-body), C++ that the reconstruction recovered, in [`recompilation/src/`](/recompilation/src/). [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Without a body ([stubs](../../reference/glossary.md#stub)): `sQuestManagerExt::move`.
+
+    The names of classes, members, enums and parameters are facts: they come from the [ELF](../../reference/glossary.md#elf)'s debug information ([DWARF](../../reference/glossary.md#dwarf)). A statement that cites [IDA](../../reference/glossary.md#ida)'s decompilation or is marked *[inferred](../../reference/glossary.md#inferred)* was not compared with the bodies; where the two differ, a body whose state is `proven` is right.
 
 ## At a glance
 
@@ -11,7 +13,7 @@ As a player meets new parts of the game, the client opens tutorial guides: illus
 | --- | --- | --- |
 | Which guides exist, their category, order and opening quest | `tutorial_guide_list.tlt` (rTutorialList), 174 guides | |
 | A guide's pages, images and texts | `tguide/tutorial_guide_<n>.arc`: `.tdm` (rTutorialDialogMessage) and `.gmd` | |
-| Which guides a character has opened | the character's data, `cCharacterData::stTutorialGuide` (`mFinishTutorial[16]`, `mLatestTutorial[5]`) | where it is stored is not read *(below)* |
+| Which guides a character has opened | the character's data, `cCharacterData::stTutorialGuide` (`mFinishTutorial[16]`, `mLatestTutorial[5]`) | where it is stored stays open *(below)* |
 | When a guide opens | the clear of its opening quest; a quest's `resultTutorialDialog` | the quests' clears and their commands ([Quests](quests.md)) |
 
 ## The construction
@@ -65,7 +67,7 @@ A guide's files are found from its number. A guide is one number, `cTutorialNode
 The guides are sorted in the menu by category, and the files say which guide falls in which.
 
 - **The category** is `mCategory`, a number from 0 to 9; its names are in the category message package (`RES_ID_TUTORIAL_GUIDE_CATEGORY_GMD`). The extractor prints them: 0 "The Arisen" (19 guides), 1 "Adventuring Basics" (23), 2 "Job Roles" (33), 3 "About Quests" (13), 4 "Establishments and Locations" (30), 5 "Menu Functions" (12), 6 "Pawns" (9), 7 "Crafting Basics" (5), 8 "Dungeons" (23), 9 "Scenarios" (7). No DWARF enum names them.
-- **The opening quest** groups the guides by the [quest number's leading places](quests.md#quest-numbers): main quests `0000` (52 guides) and `0002` (19), the [vocation](../../reference/glossary.md#job) trials `6000` (61), the region trials `6001` to `6005` (11), season 2's tutorials `6020` (14) and `6021` (1), end contents `5020` (4), and cycle contents `9000` (8) and `9002` (4): 74 different quests. The code's three checks name the main, end-contents and tutorial lists; how a `9000` quest's clear reaches one of them is not read.
+- **The opening quest** groups the guides by the [quest number's leading places](quests.md#quest-numbers): main quests `0000` (52 guides) and `0002` (19), the [vocation](../../reference/glossary.md#job) trials `6000` (61), the region trials `6001` to `6005` (11), season 2's tutorials `6020` (14) and `6021` (1), end contents `5020` (4), and cycle contents `9000` (8) and `9002` (4): 74 different quests. The code's three checks name the main, end-contents and tutorial lists; how a `9000` quest's clear reaches one of them stays open.
 - **The pages:** 380 in the 174 files (43 files of one page, 82 of two, 32 of three, up to one of seven), with 243 different images.
 - The only enum the guide headers declare is `cOpenGuideNo`'s state, outside the GUI ([files and enums](../../reference/tutorials/files.md#enums)).
 
@@ -75,7 +77,7 @@ Putting the pieces together, each side decides its own part of a guide, as far a
 
 - **The client decides** which guides exist, what opens each (the quest named in its node, or a quest command), the pages, and the announcement.
 - **The server decides** the clears that open guides (the quest lists and completions it sends; [Quests](quests.md#client-side-and-server-side)) and sends the commands that name a guide. No packet of the exported headers names a guide.
-- **Where the evidence stops:** the open guides are a bit set in the character's data (`cCharacterData::stTutorialGuide`, reached as `sGame`'s `mCharData.mCharData.mTutorialGuide` in IDA's decompilation), which `registerGuideFromSavedata` reads back. Whether the client saves it locally or the server keeps it is not read here *(the character data the server sends at login would be the place to look)*. The ELF holds no server code.
+- **Where the evidence stops:** the open guides are a bit set in the character's data (`cCharacterData::stTutorialGuide`, reached as `sGame`'s `mCharData.mCharData.mTutorialGuide` in IDA's decompilation), which `registerGuideFromSavedata` reads back. This page does not say whether the client saves it locally or the server keeps it *(the character data the server sends at login would be the place to look)*. The ELF holds no server code.
 
 ## Two guides, file by file
 

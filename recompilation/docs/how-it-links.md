@@ -40,7 +40,11 @@ Most stubs are weak symbols, so a full definition of the same function elsewhere
 
 ## The game's own `new` and `delete`
 
-The game replaces the global `operator new` and `operator delete`: its versions, in `src/MT/MtMemory.cpp`, ask the game's allocators for the memory. In a program on Windows or Linux they would run too early: the host's C++ library allocates before those allocators stand. There, `CMakeLists.txt` compiles the file with the others, so that an error in it shows, but leaves its object out of the library. The program keeps the host's `new` and `delete`, and a stand-in hands out the engine's memory ([below](#the-stand-ins)), so an edit to `MtMemory.cpp` changes nothing in it. The two PS4 builds, which run nothing, keep the object.
+The game replaces the global `operator new` and `operator delete`. Its versions, in `src/MT/MtMemory.cpp`, ask the game's allocators for the memory. In a program on Windows or Linux they would run too early, because the host's C++ library allocates memory before those allocators exist.
+
+On Windows and Linux the build therefore compiles `MtMemory.cpp`, so that an error in it shows, but leaves its object out of the library. The program keeps the host's `new` and `delete`, and a stand-in hands out the engine's memory ([below](#the-stand-ins)). An edit to `MtMemory.cpp` changes nothing in the program.
+
+The two PS4 builds run nothing and keep the object.
 
 ## The stand-ins
 
@@ -64,4 +68,7 @@ Two rules hold for a stand-in:
 - **It reads no byte of a file.** The classes do that.
 - **It never replaces a function that the reconstruction has.** A body in `src/` is a strong symbol, so a second definition stops the link.
 
-For a change of yours this means that an edit in `src/` reaches the program, with one exception: the virtual functions of the managers in the table above. Their objects carry a function table of the library's own, so an edit to `sResource::create` in `src/` has no effect here.
+For a change of yours this means that an edit in `src/` reaches the program, with two exceptions:
+
+- **`MtMemory.cpp`,** whose object the program does not hold ([above](#the-games-own-new-and-delete)).
+- **The virtual functions of the managers** in the table above. Their objects carry a function table of the library's own, so an edit to `sResource::create` in `src/` has no effect here.

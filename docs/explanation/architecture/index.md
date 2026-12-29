@@ -3,7 +3,7 @@
 An overview of the Dragon's Dogma Online PS4 client, build 02020005, in the shape of an arc42 document: what the client is, the constraints it was built under, what it talks to, the strategy its code shows, and its layers. It is for readers who want the whole before a subsystem; each subsystem has its own page, linked from [section 5](#5-building-blocks-level-1). [About these docs](../../about.md) says which arc42 sections are kept and why.
 
 !!! warning "Partial"
-    The layers and their classes rest on [DWARF](../../reference/glossary.md#dwarf): the compile units, source paths, classes and inheritance. The behaviour described rests on bodies only where a subsystem page says so. [Home](../../index.md) says how much of the client has a [rendered body](../../reference/glossary.md#rendered-body) (real code in place of an empty stub).
+    The layers and their classes rest on [DWARF](../../reference/glossary.md#dwarf): the compile units, source paths, classes and inheritance. The behaviour described rests on bodies only where a subsystem page says so. [About these docs](../../about.md#how-far-the-reconstruction-goes) says how much of the client has a [rendered body](../../reference/glossary.md#rendered-body) (real code in place of an empty stub).
 
 ## 1 Introduction and goals
 

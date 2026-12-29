@@ -156,7 +156,7 @@ After a mistake in a header that many files include, thousands of errors stand a
 
   The option stays on for this build folder until you configure with `OFF`.
 
-Compiler warnings are off for `src/`, whose texts have the form that the game's machine code needs. They are on for `library/`, `samples/` and `tests/`.
+Compiler warnings are off for `src/`, whose C++ has the form that the game's machine code needs. They are on for `library/`, `samples/` and `tests/`.
 
 ## Set up an editor
 

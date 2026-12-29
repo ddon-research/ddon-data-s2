@@ -34,7 +34,7 @@ A function that the game's compiler inlined everywhere has no address and no lin
 
 The table describes the project as published. Your changes do not alter it: a stub that you have written stays a `stub` there.
 
-## 2. Read its text
+## 2. Read its code
 
 A member function stands in the `.cpp` that the table names. An inline function and a template stand in the header, after their class. Comments in the class give each member's offset and each virtual function's slot in the vtable.
 
@@ -97,7 +97,7 @@ No check covers a function that no load or save reaches. Call it from [a program
 
 ## 5. Compare it with the game's machine code
 
-The project has no command that proves a text again. You can compare one function by hand if you have the game's executable (`DDOORBIS.elf` of build 02020005) and Orbis SDK 2.500, whose compiler built the game.
+The project has no command that proves a function again. You can compare one function by hand if you have the game's executable (`DDOORBIS.elf` of build 02020005) and Orbis SDK 2.500, whose compiler built the game.
 
 1. Compile the function's file with the options that the comparison used:
 
@@ -125,9 +125,9 @@ The project has no command that proves a text again. You can compare one functio
    "$sdk/host_tools/bin/orbis-objdump.exe" -d --start-address=0x6c2940 --stop-address=0x6c2b33 DDOORBIS.elf > game.txt
    ```
 
-4. Read them side by side. The linker filled in the game's addresses, so the targets of calls and the addresses of data differ, and a `mov` that loads an address may be a `lea` in the game. Any other difference comes from the text.
+4. Read them side by side. The linker filled in the game's addresses, so the targets of calls and the addresses of data differ, and a `mov` that loads an address may be a `lea` in the game. Any other difference comes from the C++.
 
-Do this with the unchanged text first. A few `proven` functions have another length than the game's even unchanged. What your change did is only what differs beyond that.
+Do this with the unchanged function first. A few `proven` functions have another length than the game's even unchanged. What your change did is only what differs beyond that.
 
 Set `SCE_ORBIS_SDK_DIR` back to SDK 12.000 before you build the `ps4` preset again.
 

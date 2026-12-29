@@ -3,7 +3,9 @@
 The game's people, from the shopkeepers to the [quest](../../reference/glossary.md#quest) givers, are built and voiced by the client alone: no [packet](../../reference/glossary.md#packet) names an NPC. Each NPC is a number that recurs across the files, in a ledger, in its conversations and in its voice. This page explains how an NPC and a conversation are held in memory, how a talk advances from the player's touch to the NPC's line or menu, the files it reads, what the NPC number means and where it recurs, and why the server never needs to know. It assumes the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network/index.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names come from the [ELF](../../reference/glossary.md#elf)'s debug information ([DWARF](../../reference/glossary.md#dwarf)), so they are facts. Most functions of this subject have a [rendered body](../../reference/glossary.md#rendered-body) (code the reconstruction recovered) in [`recompilation/src/`](/recompilation/src/); [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Where this page cites [IDA](../../reference/glossary.md#ida)'s decompilation, or marks a statement *[inferred](../../reference/glossary.md#inferred)*, it has not been compared with that body; where they differ, a body marked `proven` is right. Still [stubs](../../reference/glossary.md#stub), without a body: `sNpcManager::isEnableFunction`, `nTalk::getNextState`, `funcId2TalkState` and `talkState2FuncId`, `cpTalk::getSituationTalkIdx`.
+    Most functions of this part of the client have a [rendered body](../../reference/glossary.md#rendered-body), C++ that the reconstruction recovered, in [`recompilation/src/`](/recompilation/src/). [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Without a body ([stubs](../../reference/glossary.md#stub)): `sNpcManager::isEnableFunction`, `nTalk::getNextState`, `funcId2TalkState` and `talkState2FuncId`, `cpTalk::getSituationTalkIdx`.
+
+    The names of classes, members, enums and parameters are facts: they come from the [ELF](../../reference/glossary.md#elf)'s debug information ([DWARF](../../reference/glossary.md#dwarf)). A statement that cites [IDA](../../reference/glossary.md#ida)'s decompilation or is marked *[inferred](../../reference/glossary.md#inferred)* was not compared with the bodies; where the two differ, a body whose state is `proven` is right.
 
 ## At a glance
 
@@ -47,7 +49,7 @@ This section follows a conversation from the player touching an NPC to the NPC's
 --8<-- "diagrams/feature-npc-talk.mmd"
 ```
 
-The order of the steps is *inferred* from the states' names and IDA's decompilation of `nTalk::getNextState`, since the drivers' bodies were not read for this page:
+The order of the steps is *inferred* from the states' names and IDA's decompilation of `nTalk::getNextState`, not checked against the drivers' bodies:
 
 1. **Placement.** A quest's `rQuestList` set, a stage's layout or an event places NPC number *n*; `sNpcManager::createUnit` makes its unit, a `uNpc`, and `applyNpcInfo(NpcId, pNpc, pCtrl)` gives it the job of its ledger entry, or job 1 when the entry names none from 1 to 10. Its archive `npc\n%04d` brings the base talk triple `ui\00_message\npc\base\n%04d` (`.gmd`, `.mss`, `.smc`).
 2. **The start.** Touching the NPC starts the talk at `TALK_STATE_START_FLOW`. `getNextState` creates the next state's object: from the start, `GREETING`, `BASE`, `QUEST` (the quest wants this NPC: `checkTalkNpc`), `PAWN`, `PAWN_REVIVE`, `PARTNER_PAWN` or `CLAN_BASE_RELEASE` (IDA's decompilation).
@@ -106,7 +108,7 @@ Putting the pieces together, each side decides its own part of an NPC, as far as
 
 - **The client decides** who every NPC is, what it offers, where it waits (the meeting places), what it says and which line fits the story: the ledger, the conversations and the situation windows are all files, and the talk's states run on the client.
 - **The server decides** none of that directly. No packet the exported headers name is about an NPC, so an NPC has no server-side state of its own. The server reaches an NPC only through what other features send: the quest flags and layout flags (which open a function and place an NPC), the cleared main quests (which move the situation windows), the cycle contents' periods, the clan's state, and the packets of each function once it opens (a shop's goods, an inn's price). *Inferred from the absence:* a server only has to keep those features' state for every NPC to behave as in the client; an NPC number in a request (a quest's talk check) is the client's report, not a server fact.
-- **Where the evidence stops:** the exported headers define every [C2S](../../reference/glossary.md#packet-direction) and S2C class DWARF declares, and none has `NPC` in its name; `applyNpcInfo` takes only the job from the ledger, and where the unit's look comes from is not read here.
+- **Where the evidence stops:** the exported headers define every [C2S](../../reference/glossary.md#packet-direction) and S2C class DWARF declares, and none has `NPC` in its name; `applyNpcInfo` takes only the job from the ledger, and this page does not say where the unit's look comes from.
 
 ## Two NPCs, file by file
 

@@ -24,7 +24,7 @@ The mesh is a list of primitives, and each primitive is one draw call over a ran
 
 ## Levels of detail
 
-A model can carry three versions of itself in one mesh. The level-of-detail mask of a primitive is a set of bits from `rModel::LOD` (`LOD_HIGH` 1, `LOD_MID` 2, `LOD_LOW` 4), so a primitive can belong to one level or to several. The model's settings (`rModel::MODEL_INFO`) give the two distances where the levels change, `middist` and `lowdist`, and the unit picks the current level from the distance: `uBaseModel::getLODLevel` returns `LOD_LOW` past the low distance (`mLODLowDist`), `LOD_MID` past the middle one (`mLODMidDist`) and `LOD_HIGH` nearer, unless the unit is held at one level (`mLODType`). `uBaseModel::drawModel` then leaves out each primitive whose mask does not hold that level. A swaying model reads the same distances (`uOmSwingModel::updateLodDistance` names `lowdist`). The same settings name the model's light group (`light_group`), which ties it to the lights of one group ([Lighting and shadows](lighting-and-shadows.md)).
+A model can carry three versions of itself in one mesh. The level-of-detail mask of a primitive is a set of bits from `rModel::LOD` (`LOD_HIGH` 1, `LOD_MID` 2, `LOD_LOW` 4), so a primitive can belong to one level or to several. The model's settings (`rModel::MODEL_INFO`) give the two distances where the levels change, `middist` and `lowdist`, and the unit picks the current level from the distance: `uBaseModel::getLODLevel` returns `LOD_LOW` past the low distance (`mLODLowDist`), `LOD_MID` past the middle one (`mLODMidDist`) and `LOD_HIGH` nearer, unless the unit is held at one level (`mLODType`). `uBaseModel::drawModel` then leaves out each primitive whose mask does not hold that level. A swaying model reads the same distances (`uOmSwingModel::updateLodDistance` names `lowdist`). Of the PC client's 4,877 distinct models, 4,116 keep `middist` 1000 and `lowdist` 3000, and the rest set other pairs, most often 3000 and 6000 (the first pair, for example, in [`m_cm01_00_00.mod.json`](/client/02030004-v2/EM/EM010100/effect/mod/cm/m_cm01_00/m_cm01_00_00.mod.json)). The same settings name the model's light group (`light_group`), which ties it to the lights of one group ([Lighting and shadows](lighting-and-shadows.md)).
 
 ## The skeleton
 
@@ -44,7 +44,7 @@ The layouts' names show the families of vertices:
 
 What the letters stand for is not written anywhere in DWARF: T, B, N, C, L and A read as tangent, binormal, normal, colour, light map and alpha *(inferred from the names)*.
 
-On the PS4, `nDraw::InputLayout` keeps both the file's elements and the GPU's description of them (`mGPUElements`, typed `D3D11_INPUT_ELEMENT_DESC` even on this machine), and it can convert between formats as the GPU fetches a vertex: `FETCH_DECODER` lists conversions such as an unsigned normalized byte read as a signed one (`FD_U8N_TO_S8N`) or a packed normal unpacked (`FD_SCMP3N`) *(how the fetch uses them is not read here: `InputLayout`'s constructor is a [stub](../../../reference/glossary.md#stub), a body not recovered, and `addVertexElement` has a body that is not proven)*. `InputLayout::read` and `write` convert one element to and from floats, which the game's tools and its deformers can use *([inferred](../../../reference/glossary.md#inferred) from their parameters: both are stubs)*.
+On the PS4, `nDraw::InputLayout` keeps both the file's elements and the GPU's description of them (`mGPUElements`, typed `D3D11_INPUT_ELEMENT_DESC` even on this machine), and it can convert between formats as the GPU fetches a vertex: `FETCH_DECODER` lists conversions such as an unsigned normalized byte read as a signed one (`FD_U8N_TO_S8N`) or a packed normal unpacked (`FD_SCMP3N`) *(how the fetch uses them is open: `InputLayout`'s constructor is a [stub](../../../reference/glossary.md#stub), a body not recovered, and `addVertexElement` has a body that is not proven)*. `InputLayout::read` and `write` convert one element to and from floats, which the game's tools and its deformers can use *([inferred](../../../reference/glossary.md#inferred) from their parameters: both are stubs)*.
 
 ## From a model to its draws
 
@@ -52,6 +52,6 @@ A model unit records a model the way any unit records its draw ([Rendering](inde
 
 ## What is still unknown
 
-- How a model unit chooses its level of detail from `middist` and `lowdist`, and what a primitive's `shape`, `bridge` and `connect_id` change. The values themselves are read: of the PC client's 4,877 distinct models, 4,116 keep `middist` 1000 and `lowdist` 3000, and the rest set other pairs, most often 3000 and 6000 (the first pair, for example, in [`m_cm01_00_00.mod.json`](/client/02030004-v2/EM/EM010100/effect/mod/cm/m_cm01_00/m_cm01_00_00.mod.json)).
+- What a primitive's `shape`, `bridge` and `connect_id` change.
 - What the letters of the layout names stand for, read from the elements of each layout in the effect file.
 - How the fetch decoders are applied on the PS4.

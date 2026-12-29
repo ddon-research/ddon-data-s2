@@ -3,7 +3,7 @@
 How the game finds and loads its resources in bulk: the archives that pack them, the archive lists that let code ask for a resource by a name instead of a path, and the table that swaps a resource for its localised twin. For readers who know the [resource lifecycle](lifecycle.md).
 
 !!! note "Evidence"
-    The classes and members are [DWARF](../../reference/glossary.md#dwarf)'s; the reads are the export's bodies (`rArchive::load` and its streams, `rArchiveListArray::load`, `sArchiveManager::createRes` and `getArchivePath`). The counts are the [PC client](../../reference/glossary.md#pc-client)'s files, build 02030004.
+    The classes and members are [DWARF](../../reference/glossary.md#dwarf)'s; the reads come from the reconstructed bodies (`rArchive::load` and its streams, `rArchiveListArray::load`, `sArchiveManager::createRes` and `getArchivePath`). The counts are the [PC client](../../reference/glossary.md#pc-client)'s files, build 02030004.
 
 ## An archive brings a set
 

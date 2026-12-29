@@ -3,7 +3,9 @@
 How the client shows and runs a [clan](../../reference/glossary.md#clan): the clan's two halves (what its members set and what the server keeps), joining by request, by invitation and by the scout board, the ranks and permissions, the emblem, and the clan base with its shop, concierge and partner [pawns](../../reference/glossary.md#pawn). Like a [party](parties.md), a clan lives on the server; every clan action is one request of the party page's mechanism (a `cNetGameServer` wrapper, a request slot that tracks the request, a reader, a handler). For readers who know the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network/index.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names come from the [ELF](../../reference/glossary.md#elf)'s debug information ([DWARF](../../reference/glossary.md#dwarf)), so they are facts. Most functions of this subject have a [rendered body](../../reference/glossary.md#rendered-body) (code the reconstruction recovered) in [`recompilation/src/`](/recompilation/src/); [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Where this page cites [IDA](../../reference/glossary.md#ida)'s decompilation, or marks a statement *[inferred](../../reference/glossary.md#inferred)*, it has not been compared with that body; where they differ, a body marked `proven` is right. Still [stubs](../../reference/glossary.md#stub), without a body: the readers of `S2C_CLAN_GET_MY_INFO_RES` and `S2C_CLAN_SHOP_BUY_ITEM_NTC`.
+    Most functions of this part of the client have a [rendered body](../../reference/glossary.md#rendered-body), C++ that the reconstruction recovered, in [`recompilation/src/`](/recompilation/src/). [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Without a body ([stubs](../../reference/glossary.md#stub)): the readers of `S2C_CLAN_GET_MY_INFO_RES` and `S2C_CLAN_SHOP_BUY_ITEM_NTC`.
+
+    The names of classes, members, enums and parameters are facts: they come from the [ELF](../../reference/glossary.md#elf)'s debug information ([DWARF](../../reference/glossary.md#dwarf)). A statement that cites [IDA](../../reference/glossary.md#ida)'s decompilation or is marked *[inferred](../../reference/glossary.md#inferred)* was not compared with the bodies; where the two differ, a body whose state is `proven` is right.
 
 ## At a glance
 
@@ -45,7 +47,7 @@ A player joins a clan in one of three ways, and each is a short chain of request
 2. **By direct invitation.** An officer invites a character (`C2S_CLAN_INVITE_REQ(in_CharacterId)`, slot 306); the character gets `S2C_CLAN_INVITE_NTC` (`m_unClanId`, `m_wstrClanName`, the inviter) and accepts (`C2S_CLAN_INVITE_ACCEPT_REQ(in_ClanId)`, slot 307).
 3. **By the scout board.** A clanless player posts a scout entry (`C2S_CLAN_SCOUT_ENTRY_REGISTER_REQ(in_Param)`, slot 296: `CDataClanScoutEntryParam` with the wished level, members, motto, days, hours, characteristic and a comment); clans search the entries (`..._SEARCH_REQ`, slot 298) and invite (`..._INVITE_REQ(in_ScoutEntryID)`, slot 300); the player sees the invitations (`..._GET_INVITED_LIST_REQ`, slot 303) and approves one (`..._APPROVE_INVITED_REQ(in_InviteID, in_IsApprove)`, slot 304).
 
-Whichever way, the server sends the new member `S2C_CLAN_JOIN_SELF_NTC` (`m_ClanParam`, `m_SelfInfo`, `m_MemberList`) and the others `S2C_CLAN_JOIN_MEMBER_NTC`. The reader of the first (IDA at 0x3193c0) calls the rendered `ReadPacket`, then stores the clan and the members (`cNetGameServer::setMyClanParam`, `setMyClanMemberList`) and writes a line through `sChat` with a GUI message (IDA, read no further).
+Whichever way, the server sends the new member `S2C_CLAN_JOIN_SELF_NTC` (`m_ClanParam`, `m_SelfInfo`, `m_MemberList`) and the others `S2C_CLAN_JOIN_MEMBER_NTC`. The reader of the first (IDA at 0x3193c0) calls the rendered `ReadPacket`, then stores the clan and the members (`cNetGameServer::setMyClanParam`, `setMyClanMemberList`) and writes a line through `sChat` with a GUI message (IDA; this page does not follow it further).
 
 Leaving is `C2S_CLAN_LEAVE_MEMBER_REQ` (slot 290, `quitClan`); expelling `C2S_CLAN_EXPEL_MEMBER_REQ(in_CharacterID)` (slot 291); handing over the master `C2S_CLAN_NEGOTIATE_MASTER_REQ(in_CharacterID)` (slot 292); setting a rank and its permissions `C2S_CLAN_SET_MEMBER_RANK_REQ(in_CharacterID, in_Rank, in_Permission)`, which every member hears as `S2C_CLAN_SET_MEMBER_RANK_NTC` (`m_unClanID`, `m_unCharacterID`, `m_unRank`, `m_unPermission`; rendered).
 
@@ -72,7 +74,7 @@ The counts come from the raw client's file names: 136 files whose path names a c
 
 ## Naming
 
-A clan is a number, `CDataClanServerParam::m_unID` (`in_ClanID` in the requests), with a name and a short name (`m_wstrName`, `m_wstrShortName`). The emblem is four small numbers: a mark (`m_ucEmblemMarkType`, `nNet::CLAN_EMBLEM_MARK`: default 1, max 20), a base shape (`m_ucEmblemBaseType`, `CLAN_EMBLEM_BASE`: max 20), and the base's main and sub colours (`m_ucEmblemBaseMainColor`, `m_ucEmblemBaseSubColor`, `CLAN_EMBLEM_COLOR`: main default 1, sub default 2, max 128). The colour table has 32 rows and the mark folder 33 textures; how a number picks a row or a texture was not read for this page.
+A clan is a number, `CDataClanServerParam::m_unID` (`in_ClanID` in the requests), with a name and a short name (`m_wstrName`, `m_wstrShortName`). The emblem is four small numbers: a mark (`m_ucEmblemMarkType`, `nNet::CLAN_EMBLEM_MARK`: default 1, max 20), a base shape (`m_ucEmblemBaseType`, `CLAN_EMBLEM_BASE`: max 20), and the base's main and sub colours (`m_ucEmblemBaseMainColor`, `m_ucEmblemBaseSubColor`, `CLAN_EMBLEM_COLOR`: main default 1, sub default 2, max 128). The colour table has 32 rows and the mark folder 33 textures; this page does not say how a number picks a row or a texture.
 
 ## Types and categories
 
@@ -89,7 +91,7 @@ Putting the pieces together, each side decides its own part of a clan, as far as
 
 - **The client decides** what its members type and choose (the user half of the clan), which screens show what, and, in the base, which parts to show open from the released ids.
 - **The server decides** whether a clan may be created (`C2S_CLAN_CAN_CREATE_REQ`), its id, its level and points, who is in it and at what rank, what each rank may do, the history (`S2C_CLAN_GET_HISTORY_RES`: per entry a date, a type, a name and three values), what the shop offers and costs, what the base has bought, and the pawn expedition. The ELF holds no server code: how points are earned, the level thresholds and the shop's catalogue are outside it *(inferred from the members)*.
-- **Where the evidence stops:** the readers' bodies were not read for this page; `CDataClanHistoryElement::m_ucType` and `CDataClanValueInfo::m_ucType` have no enum in DWARF; the partner pawns' requests (`C2S_CLAN_PARTNER_PAWN_LIST_GET_REQ`, `..._DATA_GET_REQ(in_PawnID)`) have no rendered wrapper.
+- **Where the evidence stops:** this page does not describe the readers' bodies; `CDataClanHistoryElement::m_ucType` and `CDataClanValueInfo::m_ucType` have no enum in DWARF; the partner pawns' requests (`C2S_CLAN_PARTNER_PAWN_LIST_GET_REQ`, `..._DATA_GET_REQ(in_PawnID)`) have no rendered wrapper.
 
 ## Two clans, packet by packet
 
@@ -106,5 +108,5 @@ Two exchanges make the rest concrete, each followed packet by packet.
 ## Sources and method
 
 - The classes, members, enums and parameter names: the exported headers under [`recompilation/src/DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/) (`cNetGameServer.h`, `cMenuBaseClan.h`, `cGUIClanExecutor.h`, `sClanKyoten.h`, `uGUIClan*.h`, `uGUIBase.h`, `nNet.h`, `rEmblemColorTable.h`, `Protocol/PacketData/Clan.h`, `Protocol/UserSession/S2C.h`); [the packets](../../reference/clans/packets.md) and [the enums](../../reference/clans/enums.md).
-- The bodies and their counts: the reconstruction the [Home](../../index.md) page names. IDA 9.5's decompilation of the ELF on a private copy, read-only, for `initKyoten` and the join notice's reader.
+- The bodies and their counts: the reconstruction the [Home](../../index.md) page names. IDA 9.5's decompilation of the ELF, for `initKyoten` and the join notice's reader.
 - The files: the raw client's file names.

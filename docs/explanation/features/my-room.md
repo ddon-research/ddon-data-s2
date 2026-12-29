@@ -3,7 +3,9 @@
 My Room is the player's own room, which they furnish and share with their partner [pawn](../../reference/glossary.md#pawn). The client knows every piece of furniture and where it may stand; the server keeps which pieces the player owns and where they put them. This page explains the [stage](../../reference/glossary.md#stage) unit that holds the room, how a furniture layout is chosen and saved, what the player and the pawn wear in the room and the bath, the files the room reads, and which side decides what. It assumes the [game logic](../architecture/game-logic.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names come from the [ELF](../../reference/glossary.md#elf)'s debug information ([DWARF](../../reference/glossary.md#dwarf)), so they are facts. Most functions of this subject have a [rendered body](../../reference/glossary.md#rendered-body) (code the reconstruction recovered) in [`recompilation/src/`](/recompilation/src/); [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Where this page cites [IDA](../../reference/glossary.md#ida)'s decompilation, or marks a statement *[inferred](../../reference/glossary.md#inferred)*, it has not been compared with that body; where they differ, a body marked `proven` is right. Still [stubs](../../reference/glossary.md#stub), without a body: `cFurniture::sendFurniture`.
+    Most functions of this part of the client have a [rendered body](../../reference/glossary.md#rendered-body), C++ that the reconstruction recovered, in [`recompilation/src/`](/recompilation/src/). [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Without a body ([stubs](../../reference/glossary.md#stub)): `cFurniture::sendFurniture`.
+
+    The names of classes, members, enums and parameters are facts: they come from the [ELF](../../reference/glossary.md#elf)'s debug information ([DWARF](../../reference/glossary.md#dwarf)). A statement that cites [IDA](../../reference/glossary.md#ida)'s decompilation or is marked *[inferred](../../reference/glossary.md#inferred)* was not compared with the bodies; where the two differ, a body whose state is `proven` is right.
 
 ## At a glance
 
@@ -94,7 +96,7 @@ Putting the pieces together, each side decides its own part of the room, as far 
 
 - **The client decides** what furniture exists, which slot an item fills, where each object stands, what the cameras show, what the pawn wears in the room, the bath and bed, and how it moves.
 - **The server decides** what the character owns and has set (the furniture list), whether a layout is accepted (`S2C_FURNITURE_LAYOUT_RES`), the music, and whether the room is open: a quest result `resultReleaseMyRoom` asks the server (`reqMyRoomRelease`, a rendered body), and the check `checkIsReleaseMyRoom` reads `sQuestManagerExt::isEnableMyRoom` (a rendered body). The furniture rewards of achievements come with `S2C_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_RES`. The ELF holds no server code.
-- **Where the evidence stops:** the request is `C2S_FURNITURE_LAYOUT_REQ` (`m_LayoutList`, a `CDataFurnitureLayoutData` per piece), which `cNetGameServer::setFurnitureLayout` sends through `Send_C2S_FURNITURE_LAYOUT_REQ` (a rendered body); the client's code has no function that reads the request, so how the list is written on the wire is not described here.
+- **Where the evidence stops:** the request is `C2S_FURNITURE_LAYOUT_REQ` (`m_LayoutList`, a `CDataFurnitureLayoutData` per piece), which `cNetGameServer::setFurnitureLayout` sends through `Send_C2S_FURNITURE_LAYOUT_REQ` (a rendered body); how the list is written on the wire is not described here.
 
 ## Two pieces, file by file
 

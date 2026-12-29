@@ -3,7 +3,9 @@
 How the client moves a body: the motion files and the packed keys they store, how a model picks a motion by number, plays it on one of eight layers and blends into the next, the sequence flags that time what happens during a motion, and the constraints and secondary motion that bend the result to the world. It belongs to the [input, camera, physics and animation](index.md) section. What each motion-related file holds is told on [Character animation](../../resources/character-animation.md); this page tells how the engine plays it.
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names come from the [ELF](../../../reference/glossary.md#elf)'s debug information ([DWARF](../../../reference/glossary.md#dwarf)), so they are facts. Most functions of this subject have a [rendered body](../../../reference/glossary.md#rendered-body) (code the reconstruction recovered) in [`recompilation/src/`](/recompilation/src/); [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Where this page cites [IDA](../../../reference/glossary.md#ida)'s decompilation, or marks a statement *[inferred](../../../reference/glossary.md#inferred)*, it has not been compared with that body; where they differ, a body marked `proven` is right. Still [stubs](../../../reference/glossary.md#stub), without a body: `uModel::setMotionEx` and `updateMotionJointParamEx`, `nMotion::calcMotionKey` and `calcCurveKey`.
+    Most functions of this part of the client have a [rendered body](../../../reference/glossary.md#rendered-body), C++ that the reconstruction recovered, in [`recompilation/src/`](/recompilation/src/). [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Without a body ([stubs](../../../reference/glossary.md#stub)): `uModel::setMotionEx` and `updateMotionJointParamEx`, `nMotion::calcMotionKey` and `calcCurveKey`.
+
+    The names of classes, members, enums and parameters are facts: they come from the [ELF](../../../reference/glossary.md#elf)'s debug information ([DWARF](../../../reference/glossary.md#dwarf)). A statement that cites [IDA](../../../reference/glossary.md#ida)'s decompilation or is marked *[inferred](../../../reference/glossary.md#inferred)* was not compared with the bodies; where the two differ, a body whose state is `proven` is right.
 
 ## The motion file
 
@@ -49,8 +51,8 @@ Some parts of a body or the world move by simulation rather than by animation. A
 
 ## What is still unknown
 
-The code and the files read for this page leave these points open:
+These points are open:
 
 - How the second way to combine the layers differs from the one above: `updateMotionJointParamEx` is a stub.
-- How each packed key format is decoded, beyond its record layout. How the keys are walked is now read (IDA, PS4, `nMotion::calcMotionKey`, called by the model's joint and null steps and the motion camera): a table holds one `MotionKeyFunction` per format, with the key's record size, a function that reads a key's length in frames and one that reads its value; the walk steps through the keys, adding their lengths, until it reaches the current frame, and asks the format for the value at the fraction of the key that has passed. Its counterpart for curves, `nMotion::calcCurveKey`, and the per-format value functions are not read here.
+- How each packed key format is decoded, beyond its record layout. How the keys are walked is known (IDA, PS4, `nMotion::calcMotionKey`, called by the model's joint and null steps and the motion camera): a table holds one `MotionKeyFunction` per format, with the key's record size, a function that reads a key's length in frames and one that reads its value; the walk steps through the keys, adding their lengths, until it reaches the current frame, and asks the format for the value at the fraction of the key that has passed. Its counterpart for curves, `nMotion::calcCurveKey`, and the per-format value functions are not covered here.
 - Which game flags each sequence page carries for each kind of body.

@@ -103,7 +103,7 @@ The words these pages use that a reader of the game's data cannot assume: the ga
 
 | Term | Meaning | In depth |
 | --- | --- | --- |
-| <a id="approximate-body"></a>Approximate body | a [body](#body) derived from the ELF's machine code by a rule that does not prove it. In the exported sources it opens with the line `// Approximate from the ELF`. `recompilation/data/functions.tsv` gives its state: `proven` where its compiled code was compared with the game's and found equivalent, else `written` | [Body](#body) |
+| <a id="approximate-body"></a>Approximate body | a [body](#body) derived from the ELF's machine code by a rule that does not prove it. In the exported sources it opens with the line `// Approximate from the ELF`. The line stands only on a body that is not proven; `recompilation/data/functions.tsv` gives each function's state | [Body](#body) |
 | <a id="base-chain"></a>Base chain | a class's bases from itself to the root, as DWARF's inheritance gives them: `rAIPathConsecutive : cResource : MtObject` | [Resource classes](resource-classes/index.md) |
 | <a id="body"></a>Body | the code of one function. A *reconstructed* body is C++ written back from the ELF's machine code; an [approximate](#approximate-body) body is derived by a rule that does not prove it, and its compiled code is still compared with the game's; a [recorded](#recorded-body) body is one written by hand and checked against the ELF or by loading the files; a *proven* body compiles to code equivalent to the ELF's | [Rendered body](#rendered-body) |
 | <a id="bundle"></a>Bundle | the reconstructor's output for one run: the `.h` and `.cpp` files with their sidecars; [`recompilation/src/`](/recompilation/src/) is exported from one | |

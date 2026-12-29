@@ -3,7 +3,9 @@
 How buying and selling are built in the client: the NPC shops, the bazaar where players sell to each other, the gacha and box gacha, and the [GP](../../reference/glossary.md#gp) shop and courses bought with real money. The client holds the menus and the item catalogue; the server holds almost everything else, so this page leans on the [packets](../../reference/glossary.md#packet) and says where the client's knowledge ends. Item ids are the [items page](items.md#item-ids)'s; this page does not repeat them. For readers who know the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network/index.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names come from the [ELF](../../reference/glossary.md#elf)'s debug information ([DWARF](../../reference/glossary.md#dwarf)), so they are facts. Most functions of this subject have a [rendered body](../../reference/glossary.md#rendered-body) (code the reconstruction recovered) in [`recompilation/src/`](/recompilation/src/); [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Where this page cites [IDA](../../reference/glossary.md#ida)'s decompilation, or marks a statement *[inferred](../../reference/glossary.md#inferred)*, it has not been compared with that body; where they differ, a body marked `proven` is right. Still [stubs](../../reference/glossary.md#stub), without a body: `sItemManager::cShop::setGoodsList`.
+    Most functions of this part of the client have a [rendered body](../../reference/glossary.md#rendered-body), C++ that the reconstruction recovered, in [`recompilation/src/`](/recompilation/src/). [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Without a body ([stubs](../../reference/glossary.md#stub)): `sItemManager::cShop::setGoodsList`.
+
+    The names of classes, members, enums and parameters are facts: they come from the [ELF](../../reference/glossary.md#elf)'s debug information ([DWARF](../../reference/glossary.md#dwarf)). A statement that cites [IDA](../../reference/glossary.md#ida)'s decompilation or is marked *[inferred](../../reference/glossary.md#inferred)* was not compared with the bodies; where the two differ, a body whose state is `proven` is right.
 
 ## At a glance
 
@@ -32,7 +34,7 @@ The open shop is a **`sItemManager::cShop`**. It knows its number (`mShopNo : u3
 
 Each line on sale is a **`cShopGoods : MtObject`** (`rShopGoods.h`). It points into the catalogue by category and item id (`mCategory : u8`, a `CATEGORY_TYPE`; `mID : u32`) and gives the price and the currency (`mPrice : u64`, `mGoldType : u8`). The server numbers the lines itself (`mGoodsIndex : u32`, which the file does not hold), and the purchase refers to that number. The rest says when and to whom the line is sold: how it is sold (`mSaleType`, a `SALE_TYPE`), the favour it requires (`mRequiedFavorite : u16`), its sale window (`mStartDate`, `mEndDate`), its stock and how it refills (`mStockNum`, `mMaxStockNum`, `mReplenishRate`, `mReplenishType`, `mInGameDays`), and `mRealDate`. The file form is an **`rShopGoods : rTable`**, a table of `cShopGoods` read by `loadData` (a [recorded body](../../reference/glossary.md#recorded-body), written by hand and checked against the ELF's code); the [class page](../../reference/resource-classes/game-data-tables/rShopGoods.md) has its layout.
 
-The player sees the shop through **`uGUIShopBuy`**, the buy and sell menu, whose `loadResource` takes `RES_ID_SHOP_BUY_GUI` and `RES_ID_SHOP_GMD`. Its setup and the money display are recovered (`setupBuy`, `setupSell`, `setBuy`, `updateMoney` and `sellCallBack` are rendered), while `initBuy`, `setInfoBuy` and `setDecide` were not read for this page. `checkEnableUse` says whether the player can use a weapon, a piece of armour or a job item: it tests the sex, the job and the level that the catalogue asks for. Above it, `uGUIShop` and `uGUIShopTitle` head the shop (the ELF names `RES_ID_SHOP_GUI` and `RES_ID_SHOP_TITLE_GMD`), and `uGUIShopTitle` shows the wallet (`changeMoneyType`, `updateMoney`).
+The player sees the shop through **`uGUIShopBuy`**, the buy and sell menu, whose `loadResource` takes `RES_ID_SHOP_BUY_GUI` and `RES_ID_SHOP_GMD`. Its setup and the money display have rendered bodies (`setupBuy`, `setupSell`, `setBuy`, `updateMoney` and `sellCallBack`); this page does not cover `initBuy`, `setInfoBuy` and `setDecide`. `checkEnableUse` says whether the player can use a weapon, a piece of armour or a job item: it tests the sex, the job and the level that the catalogue asks for. Above it, `uGUIShop` and `uGUIShopTitle` head the shop (the ELF names `RES_ID_SHOP_GUI` and `RES_ID_SHOP_TITLE_GMD`), and `uGUIShopTitle` shows the wallet (`changeMoneyType`, `updateMoney`).
 
 **The bazaar.** Players trade with each other through **`sBazaarManager : cSystem`** (`sBazaarManager.h`), which keeps a control object for each view of the market:
 
@@ -69,7 +71,19 @@ This section follows a purchase from talking to a shopkeeper to the item landing
 
 ### The bazaar
 
-The bazaar follows the same pattern through `sBazaarManager`, whose requests are rendered and whose answers' bodies were not read for this page: `reqGetAnExhibitItemList` (the items on sale, `S2C_BAZAAR_GET_ITEM_LIST_RES`: `CDataBazaarItemNumOfExhibitionInfo`, an item id and how many offers), `reqGetAnExhibitItemInfo` (one item's offers, `GET_ITEM_INFO_RES`: `CDataBazaarItemInfo`, `m_ullBazaarId`, `m_usSequence`, the item, number and price, `m_llExhibitionTime`), `reqGetAnExhibitItemHistory` (`GET_ITEM_HISTORY_INFO_RES`, the past sales), `reqGetPrimLimit` (`GET_ITEM_PRICE_LIMIT_RES`, the lowest and highest price the server allows), `reqBazaarCharList` (one's own exhibits, `GET_CHARACTER_LIST_RES`: `CDataBazaarCharacterInfo`, `m_ucState`, `m_unProceeds`, `m_llExpire`), `reqStartExhibitItem`, `reqReStartExhibitItem`, `reqCancelExhibitItem` (`EXHIBIT_RES` returns the new `m_ullBazaarId`), and `reqGetBazaarProceeds` (`PROCEEDS_RES`; `C2S_BAZAAR_PROCEEDS_REQ` names the exhibit, the item and the storages to receive into). A purchase is `cNetGameServer::purchaseBazaarItem`. The prices, the limits, the expiry and the proceeds are all the server's; the client checks a price against `mLow_pri` and `mHigh_pri` before it asks: `reqStartExhibitItem` and `reqReStartExhibitItem` send nothing for a price outside them, while `setExhibitItemPrice` keeps any price. Two GP course effects lengthen and shorten the exhibits (`GP_COURSE_EFFECT_BAZAAR_EXHIBIT_EXTEND` 9, `BAZAAR_RE_EXHIBIT_SHORTEN` 10).
+The bazaar follows the same pattern through `sBazaarManager`. Its requests have rendered bodies; this page does not describe the bodies that take the answers. The answers' names begin with `S2C_BAZAAR_`, as the first shows:
+
+| Request | What it asks for | Answer |
+| --- | --- | --- |
+| `reqGetAnExhibitItemList` | the items on sale | `S2C_BAZAAR_GET_ITEM_LIST_RES`: `CDataBazaarItemNumOfExhibitionInfo`, an item id and how many offers |
+| `reqGetAnExhibitItemInfo` | one item's offers | `GET_ITEM_INFO_RES`: `CDataBazaarItemInfo`, `m_ullBazaarId`, `m_usSequence`, the item, number and price, `m_llExhibitionTime` |
+| `reqGetAnExhibitItemHistory` | the past sales | `GET_ITEM_HISTORY_INFO_RES` |
+| `reqGetPrimLimit` | the lowest and highest price the server allows | `GET_ITEM_PRICE_LIMIT_RES` |
+| `reqBazaarCharList` | one's own exhibits | `GET_CHARACTER_LIST_RES`: `CDataBazaarCharacterInfo`, `m_ucState`, `m_unProceeds`, `m_llExpire` |
+| `reqStartExhibitItem`, `reqReStartExhibitItem`, `reqCancelExhibitItem` | to start, restart or cancel an exhibit | for a new exhibit, `EXHIBIT_RES` returns its new `m_ullBazaarId` |
+| `reqGetBazaarProceeds` | the proceeds; `C2S_BAZAAR_PROCEEDS_REQ` names the exhibit, the item and the storages to receive into | `PROCEEDS_RES` |
+
+A purchase is `cNetGameServer::purchaseBazaarItem`. The prices, the limits, the expiry and the proceeds are all the server's. The client checks a price against `mLow_pri` and `mHigh_pri` before it asks: `reqStartExhibitItem` and `reqReStartExhibitItem` send nothing for a price outside them, while `setExhibitItemPrice` keeps any price. Two GP course effects lengthen and shorten the exhibits (`GP_COURSE_EFFECT_BAZAAR_EXHIBIT_EXTEND` 9, `BAZAAR_RE_EXHIBIT_SHORTEN` 10).
 
 ### The gacha, the box gacha and GP
 
@@ -118,7 +132,7 @@ Putting the pieces together, each side decides its own part of a purchase, as fa
 
 - **The client decides** how a shop and the bazaar look, which tab a line goes in (from the catalogue's kind), which currency a shop is shown in (gold, or orbs for the dogma shops), the most of a line one buys at once (999), and, before it asks, whether the bag has room and the wallet enough *(the last two are inferred: `canBuy` has no code in the ELF, and `buyGoodsFunc` tests neither)*.
 - **The server decides** which lines a shop has, their prices, stock and favour; what a sale fetches; everything in the bazaar (the offers, the limits, the expiry, the proceeds); every gacha's contents, odds and prices; the GP balance and which courses a character holds. The ELF holds no server code: all of it is *inferred* from the packets.
-- **Where the evidence stops:** of the steps that apply an answer, `setGoodsList` is a stub, and the bodies of the bazaar's `set...ToServer` were not read; this page takes them from their DWARF locals and IDA's decompilation; which NPC opens which shop number is not in the client's code.
+- **Where the evidence stops:** this page takes the steps that apply an answer from their DWARF locals and IDA's decompilation, not from bodies: `setGoodsList` is a stub, and the bazaar's `set...ToServer` were not compared with their bodies. Which NPC opens which shop number is not in the client's code.
 
 ## Two purchases, file by file
 
@@ -140,6 +154,6 @@ Two purchases make the rest concrete: one at an ordinary shop and one at a dogma
 ## Sources and method
 
 - The classes, members, enums and parameter names: the exported headers, [`recompilation/src/DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/) (`sItemManager.h`, `rShopGoods.h`, `sBazaarManager.h`, `uGUIShopBuy.h`, `uGUIBoxGachaInfo.h`, `uGUIGameMenu.h`, `Protocol/PacketData/Shop.h`, `Bazaar.h`, `Gacha.h`, `BoxGacha.h`, `GP.h`, `Character.h`, `Protocol/UserSession/S2C.h`, `C2S.h`), and [`generated/shared/GpCourse.h`](/recompilation/src/generated/shared/GpCourse.h), `GpCourseEffect.h`.
-- The bodies and their counts: the reconstruction the [Home](../../index.md) page names. IDA 9.5 on a private copy of the database, read-only, decompiled `sItemManager::cShop::setGoodsList` (0x7cf8a0) and `sItemManager::getGoodsListFunc` (0x7d8b10), as corroboration.
+- The bodies and their counts: the reconstruction the [Home](../../index.md) page names. IDA 9.5's decompilation of `sItemManager::cShop::setGoodsList` (0x7cf8a0) and `sItemManager::getGoodsListFunc` (0x7d8b10), as corroboration.
 - The packets: DWARF's packet classes whose names belong to the feature. The files: the seven tables and the catalogue of the [PC client](../../reference/glossary.md#pc-client)'s files (build 02030004) through [ddon-extractor](../../reference/glossary.md#ddon-extractor)'s JSON.
 - The ELF's strings: the `RES_ID_` names, `ITEM_NOTICE_TYPE_SHOP_GOODS_BUY`, and the absence of any `goods_` path.

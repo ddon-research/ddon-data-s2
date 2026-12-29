@@ -30,7 +30,7 @@ On Linux, Windows and OpenOrbis, `host/sdk/` replaces the few headers of the PS4
 2. Add the presets to `CMakePresets.json`, with the names that the other platforms have: configure, build, test and workflow.
 3. Compile `tests/layout.cpp` first, with `cmake --build --preset <name> --target layout`. It holds the size of each checked class to the game's with `static_assert`, so it fails while the data model is wrong.
 4. Run `cmake --workflow --preset <name>-check`, whose last lines name every file that does not compile.
-5. Where programs run, `CMakeLists.txt` leaves `src/MT/MtMemory.cpp` out of the library ([why](how-it-links.md#the-games-own-new-and-delete)). Set `DDON_ROM` and run the whole workflow. Linux and Windows give the same results for the game's files, and a port should too.
+5. Where programs run, set `DDON_ROM` and run the whole workflow. Linux and Windows give the same results for the game's files, and a port should too. On such a platform `CMakeLists.txt` leaves `src/MT/MtMemory.cpp` out of the library ([why](how-it-links.md#the-games-own-new-and-delete)).
 
 ## Android
 

@@ -1,6 +1,10 @@
 # Check a suspected PC client fault
 
-Use the matching playable executable, analysis image and IDA database for one build.
+Find out whether something that looks wrong in the PC client is a fault of the game's code,
+of the playable rebuild or only of IDA's decompilation.
+[Why PC functions can look broken in IDA](../explanation/pc-client-analysis.md) explains the files and the reasons.
+
+You need three files of one build: the playable executable, the analysis image and the IDA database.
 March uses resource version `02030004` and May uses `02030010`.
 The files named here are not in the repository. [`tools/unpack-pc`](https://github.com/ddon-research/ddon-data-s2/tree/main/tools/unpack-pc)
 makes them from your own copy of the client.
@@ -26,4 +30,3 @@ makes them from your own copy of the client.
 | Both clients fail at the same step | Shared assets, server settings and the failing game path |
 
 Keep the working executable unchanged while investigating a decompiler warning.
-For context, see [why PC functions can look broken in IDA](../explanation/pc-client-analysis.md).

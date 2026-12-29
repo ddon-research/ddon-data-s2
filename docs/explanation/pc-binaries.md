@@ -12,7 +12,7 @@ table or a successful C++ build cannot settle.
 | Evidence | What it establishes | Where it stops |
 | --- | --- | --- |
 | PS4 `02020005`, Season 2.2 | DWARF records the declared types, signatures, member offsets and source locations. The ELF contains the compiled implementation for that build. | A PS4 address or member offset needs independent confirmation on Windows. |
-| [Reconstructed C++](../index.md) | The recovered resource loaders and packet writers make specific operations readable and testable. Layout checks compare the reconstructed types with PS4 records. | The reconstruction covers part of the program. It cannot run the original launcher, platform services and game loop together. |
+| [Reconstructed C++](../index.md) | The recovered resource loaders and packet writers make specific operations readable and testable. Layout checks compare the reconstructed types with PS4 records. | The reconstruction holds nearly every function of the PS4 client, but it cannot run the original launcher, platform services and game loop together. |
 | March PC `02030004`, Season 2.3 | The executable, packet list and `nativePC` files provide a common reference for the Windows data set and local server tests. | A finding for March needs a second check before applying it to May. |
 | May PC `02030010`, Season 2.3 | The newest Season 2 PC client available here gives us a later game executable and resource set, plus a second runnable client for comparison. | A successful playtest covers the paths exercised with that server configuration. |
 
